@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#431c6d">
+<title>Domi Cerimonial · Monte o Seu Grande Dia</title>
+<meta name="description" content="Monte o casamento dos seus sonhos em poucos minutos com a Domi Cerimonial.">
+<link rel="icon" href="assets/monograma.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<!-- Lucide Icons (versão fixada) -->
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ===== Identidade Domi (cores tiradas do PDF de apresentação) ===== */
+:root{
+  --roxo:#431c6d;--roxo2:#5b2a8f;--roxo3:#2a1046;--roxo4:#1d0a33;
+  --ouro:#d6ad55;--ouro2:#f2dba0;--ouro3:#a97b28;
+  --prata:#e7e4ee;--prata2:#b6b0c6;
+  --txt:#fff;--suave:#cdbde6;--ok:#7ee2b8;--no:#ff8fa0;
+  --r:16px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--roxo4);color:var(--txt);font-family:'Nunito Sans',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;touch-action:manipulation}
+button,.card{-webkit-user-select:none;user-select:none}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Layout ===== */
+#app{position:relative;max-width:440px;height:100%;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(130% 60% at 50% -5%,var(--roxo2) 0%,var(--roxo) 42%,var(--roxo3) 80%,var(--roxo4) 100%)}
+#app::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:22px 22px}
+#sparkles{position:absolute;inset:0;pointer-events:none;opacity:.6}
+.top{padding:calc(10px + env(safe-area-inset-top)) 16px 4px;position:relative;z-index:3;display:none}
+.top.on{display:block}
+.bar-row{display:flex;align-items:center;gap:10px}
+.back{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ouro2);border:1px solid rgba(214,173,85,.35);font-size:18px;transition:background .2s}
+.back:active{background:rgba(255,255,255,.1)}
+.back[hidden]{visibility:hidden;display:grid}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(214,173,85,.3)}
+.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--ouro3),var(--ouro),var(--ouro2));border-radius:99px;transition:width .9s var(--ease);box-shadow:0 0 12px rgba(214,173,85,.7)}
+.pct{font-weight:800;color:var(--ouro2);font-size:14px;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+#stage{flex:1;position:relative;z-index:2;overflow-y:auto;overflow-x:hidden;padding:4px 18px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
+#stage::-webkit-scrollbar{display:none}
+.screen{animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;line-height:1.02;text-align:center}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1.05;margin:6px 0 4px}
+.lead{color:var(--suave);font-size:15px;line-height:1.42}
+.gold{color:var(--ouro2)}
+.center{text-align:center}
+.step-k{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.18em;color:var(--ouro2);font-weight:800;margin-top:2px;padding:4px 10px;border-radius:99px;background:rgba(214,173,85,.12);border:1px solid rgba(214,173,85,.3)}
+.step-k .ic{font-size:13px}
+
+/* Botões */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:var(--roxo3);font-weight:800;font-size:16px;margin-top:12px;box-shadow:0 8px 22px rgba(214,173,85,.3),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s,opacity .2s}
+.btn .ic{font-size:19px}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--prata);border:1.5px solid rgba(255,255,255,.25);box-shadow:none}
+.btn.silver{background:linear-gradient(180deg,#fff,var(--prata2));box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.wa{background:linear-gradient(180deg,#62e391,#25d366)!important;color:#05351a!important;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.35)!important}
+
+/* ===== Portas ===== */
+.logo{display:block;margin:0 auto;width:80px;height:80px;border-radius:28px;object-fit:cover;
+  -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
+.doors{display:grid;grid-template-columns:repeat(2,118px);justify-content:center;gap:32px 34px;margin-top:6px}
+.door{position:relative;height:144px;border-radius:72px 72px 10px 10px;background:linear-gradient(180deg,#fff6e0,#e8cd86 60%,#b88a35);padding:5px;perspective:700px;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.door .inside{position:absolute;inset:5px;border-radius:67px 67px 7px 7px;background:radial-gradient(circle at 50% 42%,#fff9e3,#ecc35a 55%,#9c6d1c);display:grid;place-items:center;color:var(--roxo);font-size:46px}
+.door .leaf{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);background:linear-gradient(180deg,var(--roxo2),var(--roxo) 70%,var(--roxo3));transition:transform .9s cubic-bezier(.6,0,.3,1);border:1px solid rgba(214,173,85,.55);display:flex;align-items:center}
+.door .leaf::after{content:"";position:absolute;inset:16px 8px;border:1px solid rgba(214,173,85,.25);border-radius:inherit}
+.door .l{left:5px;border-radius:67px 0 0 7px;transform-origin:left center;justify-content:flex-end;padding-right:6px}
+.door .r{right:5px;border-radius:0 67px 7px 0;transform-origin:right center;padding-left:6px}
+.door .knob{width:7px;height:7px;border-radius:50%;background:var(--ouro);box-shadow:0 0 6px var(--ouro)}
+.door.open .l{transform:rotateY(-105deg)}
+.door.open .r{transform:rotateY(105deg)}
+.door .em{position:absolute;top:26px;left:0;right:0;display:grid;place-items:center;z-index:2;pointer-events:none;transition:opacity .4s}
+.door .em span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(29,10,51,.45);border:1px solid rgba(214,173,85,.6);color:var(--ouro2);font-size:24px}
+.door.open .em{opacity:0}
+.door .name{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.02em}
+.door:not(.main){filter:saturate(.7) brightness(.92)}
+.door.main{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 12px 26px rgba(0,0,0,.4),0 0 26px rgba(242,219,160,.45)}}
+.doors-wrap{padding-bottom:8px}
+.slogan{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--ouro2);margin-top:30px;opacity:.9}
+
+/* ===== Componentes ===== */
+.field{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:16px;margin-top:10px;outline:none;transition:border-color .2s,background .2s}
+.field:focus{border-color:var(--ouro);background:rgba(255,255,255,.1)}
+.field::placeholder{color:#b6a5d4}
+select.field option{color:#222}
+.amp{text-align:center;font-size:36px;margin:0 0 -8px;line-height:1}
+.couple{display:flex;justify-content:center;align-items:center;gap:0;margin:8px 0 2px;animation:bob 2.6s ease-in-out infinite}
+.couple .ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ouro);color:var(--ouro2);font-size:28px;background:radial-gradient(circle,rgba(214,173,85,.22),rgba(214,173,85,0) 70%)}
+.couple .ring+.ring{margin-left:-18px;border-color:var(--prata2);color:var(--prata)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opt{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);text-align:left;font-weight:700;font-size:15px;display:flex;gap:12px;align-items:center;transition:background .2s,border-color .2s,transform .15s}
+.opt:active{transform:scale(.98)}
+.opt .e{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(214,173,85,.14);color:var(--ouro2);font-size:21px;flex:none;transition:.2s}
+.opt.sel{background:rgba(214,173,85,.2);border-color:var(--ouro);box-shadow:0 0 0 3px rgba(214,173,85,.16)}
+.opt.sel .e{background:var(--ouro);color:var(--roxo3)}
+.opt.col{gap:8px;padding:8px 9px;font-size:14px;line-height:1.2}
+.opt.col .e{width:30px;height:30px;font-size:17px;border-radius:10px}
+.opt .chk{margin-left:auto;font-size:18px;color:var(--ouro2);opacity:0;transition:.2s}
+.opt.sel .chk{opacity:1}
+
+/* Dica da Domi */
+.tip{margin-top:10px;display:flex;flex-direction:column-reverse;align-items:center;animation:in .5s var(--ease) both}
+.tip .carla{position:relative;margin-top:2px;height:244px;width:100%;display:flex;justify-content:center}
+.tip .carla::before{content:'';position:absolute;left:50%;top:10%;height:82%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,219,160,.3),transparent)}
+.tip .carla img{position:relative;display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);transform-origin:50% 100%;animation:carlaIn .55s var(--ease) both,carlaBob 3.2s ease-in-out infinite .55s}
+@keyframes carlaIn{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes carlaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tip .bubble{flex:none;width:100%;border-radius:18px;transform-origin:50% 100%}
+.tip .bubble::before{left:50%;top:auto;bottom:-11px;margin-left:-10px;border-width:12px 10px 0 10px;border-color:#fbf4ea transparent transparent transparent}
+.bubble{position:relative;flex:1;min-width:0;background:#fbf4ea;color:var(--roxo3);border-radius:18px 18px 18px 6px;padding:12px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.28);transform-origin:0 30px;animation:bubbleIn .45s var(--ease) both .1s}
+.bubble::before{content:'';position:absolute;left:-8px;top:20px;border-width:8px 10px 8px 0;border-style:solid;border-color:transparent #fbf4ea transparent transparent}
+@keyframes bubbleIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.bubble .who{display:flex;align-items:center;gap:6px;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro3)}
+.bubble .who .ic{width:14px;height:14px}
+.bubble p{font-size:14px;line-height:1.5;margin-top:5px;color:#2a1046}
+.bubble .dots{display:inline-flex;gap:4px;padding:8px 2px 4px}
+.bubble .dots i{width:7px;height:7px;border-radius:50%;background:var(--roxo2);opacity:.35;animation:dot 1s infinite}
+.bubble .dots i:nth-child(2){animation-delay:.15s}.bubble .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{opacity:1;transform:translateY(-3px)}}
+.bubble .more{color:var(--roxo2)}
+.bubble .qa{border-top-color:rgba(91,42,143,.3)}
+.bubble .qa details{border-bottom-color:rgba(91,42,143,.15)}
+.bubble .qa summary{color:var(--roxo3)}
+.bubble .qa details p{color:#5a4a6e;margin-left:24px}
+.bubble .qa summary .ic{color:var(--ouro3)}
+.more{margin-top:8px;color:var(--ouro2);font-weight:800;font-size:13px;padding:4px 0;display:inline-flex;align-items:center;gap:4px}
+.more .ic{transition:transform .25s}
+.more.on .ic{transform:rotate(180deg)}
+.qa{display:none;margin-top:6px;border-top:1px dashed rgba(214,173,85,.4);padding-top:4px}
+.qa.on{display:block}
+.qa details{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.qa details:last-child{border-bottom:0}
+.qa summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ic{color:var(--ouro);font-size:16px;margin-top:2px;transition:transform .2s}
+.qa details[open] summary .ic{transform:rotate(45deg)}
+.qa details p{color:var(--suave);font-size:13px;margin:4px 0 0 24px}
+
+/* Swipe */
+.deck{position:relative;height:340px;margin-top:10px}
+.card{position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.45);touch-action:none;cursor:grab;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid rgba(255,255,255,.3)}
+.card .art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:96px}
+.card .art::before{content:"";position:absolute;inset:0;opacity:.25;background:radial-gradient(circle at 20% 15%,#fff 0 2px,transparent 3px) 0 0/38px 38px}
+.card .medal{position:relative;width:128px;height:128px;border-radius:50%;display:grid;place-items:center;font-size:58px;color:#fff;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);box-shadow:0 0 0 10px rgba(255,255,255,.1),0 0 0 22px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.2)}
+.card .medal .ic{filter:drop-shadow(0 4px 8px rgba(0,0,0,.2));stroke-width:1.5}
+.card .info{position:relative;background:linear-gradient(0deg,rgba(29,10,51,.94),rgba(29,10,51,.6) 60%,rgba(29,10,51,0));padding:64px 18px 18px}
+.card .info h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600}
+.card .info p{font-size:14px;color:#eee;line-height:1.4}
+.stamp{position:absolute;top:24px;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:21px;opacity:0;z-index:3;letter-spacing:.06em;display:flex;gap:6px;align-items:center;background:rgba(29,10,51,.35)}
+.stamp.y{left:16px;color:var(--ok);transform:rotate(-14deg)}
+.stamp.n{right:16px;color:var(--no);transform:rotate(14deg)}
+.sw-btns{display:flex;justify-content:center;gap:30px;margin-top:12px}
+.sw-btns button{width:58px;height:58px;border-radius:50%;font-size:28px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .15s}
+.sw-btns button:active{transform:scale(.9)}
+.sw-btns .no{color:#d9485f}.sw-btns .yes{color:#c33d86}
+.sw-btns .yes .ic{fill:currentColor}
+
+/* Susto */
+.alarm{margin-top:10px;border-radius:22px;background:linear-gradient(160deg,#ff7088,#b8306a);padding:16px 16px;text-align:center;animation:shake .5s ease 2,pulse 1.6s ease-in-out infinite .9s}
+@keyframes shake{20%,60%{transform:translateX(-8px) rotate(-1deg)}40%,80%{transform:translateX(8px) rotate(1deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,112,136,.55)}70%{box-shadow:0 0 0 16px rgba(255,112,136,0)}}
+.alarm .big{width:60px;height:60px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);font-size:30px}
+.alarm h3{font-family:'Cormorant Garamond',serif;font-size:30px;margin:4px 0 2px}
+.alarm.done{padding:8px 14px;animation:none;opacity:.75}
+.alarm.done .big,.alarm.done p{display:none}
+.alarm.done h3{font-size:22px;margin:0;text-decoration:line-through;text-decoration-thickness:2px}
+.alarm p{font-size:15px;line-height:1.45}
+.fail{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.45;animation:in .4s both;display:flex;gap:10px}
+.fail .ic{font-size:22px;color:var(--no);margin-top:1px}
+.hero{text-align:center;margin-top:10px;animation:in .5s both}
+.team{display:flex;justify-content:center}
+.team span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:var(--roxo3);font-size:18px;border:2px solid var(--roxo);margin-left:-10px;animation:pop .45s var(--ease) both}
+.team span:first-child{margin-left:0}
+.team span:nth-child(2){animation-delay:.08s}.team span:nth-child(3){animation-delay:.16s}.team span:nth-child(4){animation-delay:.24s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.hero h3{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1;color:var(--ouro2);margin-top:4px}
+
+/* Convidados */
+.hall{position:relative;height:118px;margin-top:10px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(214,173,85,.4);overflow:hidden}
+.hall .lights{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-around;color:var(--ouro2);font-size:13px;opacity:.85}
+.hall .lights .ic{animation:twinkle 1.8s ease-in-out infinite}
+.hall .lights .ic:nth-child(even){animation-delay:.9s}
+@keyframes twinkle{50%{opacity:.3}}
+.guest{position:absolute;font-size:17px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform:scale(0)}
+.guest.on{transform:scale(1)}
+.gnum{text-align:center;font-family:'Cormorant Garamond',serif;font-size:50px;color:var(--ouro2);margin-top:6px;line-height:1;font-weight:600}
+.gnum small{display:block;font-family:'Nunito Sans',sans-serif;font-size:15px;line-height:1.5;color:var(--suave);font-weight:400;margin-top:2px}
+input[type=range]{width:100%;margin-top:6px;accent-color:var(--ouro);height:30px}
+
+/* Gate + resultado */
+.preview{position:relative;margin-top:10px;border-radius:18px;overflow:hidden;border:1px solid rgba(214,173,85,.5)}
+.preview .blur{filter:blur(7px);padding:18px;background:linear-gradient(160deg,#fff4dc,#e9cdf2);color:var(--roxo);text-align:center;min-height:110px}
+.preview .blur .icons{display:flex;justify-content:center;gap:10px;font-size:28px;margin:10px 0}
+.preview .lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(40,15,70,.25)}
+.seal{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d96b8a,#8f1f47);color:#ffe7ee;font-size:30px;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:seal 1.8s ease-in-out infinite}
+@keyframes seal{50%{transform:scale(1.1) rotate(-6deg)}}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--suave);line-height:1.45}
+.consent input{width:20px;height:20px;accent-color:var(--ouro);flex:none;margin-top:1px}
+.err{color:var(--no);font-size:13px;margin-top:8px;min-height:18px;display:flex;gap:6px;align-items:center}
+.result-card{margin-top:6px;border-radius:24px;background:linear-gradient(170deg,#fffaf0,#f3e5ff);color:var(--roxo3);padding:16px 16px 10px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.result-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(169,123,40,.35);border-radius:18px;pointer-events:none}
+.result-card .mono{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ouro);margin:0 auto 6px;display:block}
+.result-card h2{color:var(--roxo);font-size:36px;margin:4px 0 2px}
+.result-card .names{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ouro3);font-weight:600}
+.rows{text-align:left;margin-top:6px;font-size:14px}
+.rows div{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid rgba(91,42,143,.12);align-items:flex-start}
+.rows div:last-child{border-bottom:0}
+.rows .ic{color:var(--ouro3);font-size:17px;margin-top:1px}
+.rows b{min-width:84px;color:var(--roxo2)}
+.palette{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.palette i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.row2{display:flex;align-items:center;gap:10px;margin-top:12px}
+.row2 .wa{flex:1;margin:0;font-size:15px;padding:14px 10px}
+.btn.icon{width:50px;height:50px;padding:0;border-radius:50%;margin:0}
+.btn.icon .ic{font-size:24px}
+.opt.nudge{animation:shake .35s ease}
+.confetti{position:absolute;top:-12px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <canvas id="sparkles"></canvas>
+  <div class="top" id="top">
+    <div class="bar-row">
+      <button class="back" id="back" aria-label="Voltar"></button>
+      <div class="bar"><i id="barFill"></i></div><div class="pct" id="pct">20%</div>
+    </div>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO
+   ===================================================================== */
+const CONFIG = {
+  WHATS: '5531987592400',
+  INSTAGRAM: 'https://instagram.com/domicerimonial',
+  // URL para salvar o lead (Google Apps Script, Supabase, CRM...). Vazio = só demo.
+  LEAD_ENDPOINT: '',
+  LOGO: 'assets/logo-domi.jpg',
+  MONO: 'assets/monograma.jpg',
+  // Carla, dona da Domi, fala as dicas. Troque a ilustração por uma foto real (quadrada) quando tiver.
+  CARLA: { nome: 'Carla', sprites: {
+    'boas-vindas':  'assets/carla/boas-vindas.webp',
+    'planejamento': 'assets/carla/planejamento.webp',
+    'escolhas':     'assets/carla/escolhas.webp',
+    'celebracao':   'assets/carla/celebracao.webp' } },
+  CONSENT_TEXT: 'Aceito receber meu resultado e o contato da Domi Cerimonial pelo WhatsApp. Posso pedir para parar quando quiser.'
+};
+
+/* =====================================================================
+   ÍCONES LUCIDE → SVG inline (sem emojis)
+   ===================================================================== */
+const pascal = n => n.replace(/(^|-)([a-z0-9])/g,(_,__,c)=>c.toUpperCase());
+function I(name, extra=''){
+  const L = window.lucide && lucide.icons && lucide.icons[pascal(name)];
+  if(!L){ console.warn('[ícone ausente]', name); return `<svg class="ic ${extra}" viewBox="0 0 24 24"></svg>`; }
+  const kids = Array.isArray(L[0]) ? L : L[2];
+  const body = kids.map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('');
+  return `<svg class="ic ${extra}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+/* =====================================================================
+   DADOS DO JOGO
+   ===================================================================== */
+const lead = {};
+let ORIGEM='direto';
+try{ const u=new URLSearchParams(location.search); ORIGEM=['utm_source','utm_medium','utm_campaign'].map(k=>u.get(k)).filter(Boolean).join(' / ')||'direto'; }catch(e){}
+function resetLead(tipo, extra){ for(const k in lead) delete lead[k]; Object.assign(lead,{tipo,data:'',nome:'',whatsapp:'',consentimento:null,origem:ORIGEM},extra||{}); }
+
+const ESTILOS = [
+  {id:'Romântico Clássico', i:'heart',     d:'Rosas, velas, candelabros e muito branco', bg:'linear-gradient(160deg,#ffd6e0,#c4708f)', pal:['#f7e1e6','#d98fa8','#ffffff','#c9a45c']},
+  {id:'Minimalista Chic',   i:'feather',   d:'Menos é mais: linhas limpas e tons neutros', bg:'linear-gradient(160deg,#f1eee7,#a9a293)', pal:['#f4f1ea','#d9d3c5','#8f8a7e','#ffffff']},
+  {id:'Barroco com Pérolas',i:'shell',     d:'Espelhos, pérolas, drapeados e dourado', bg:'linear-gradient(160deg,#ffefc8,#a87b22)', pal:['#fff5dc','#d8b25a','#7a5a1c','#f2efe9']},
+  {id:'Boho no Campo',      i:'wheat',     d:'Macramê, flores secas e pôr do sol', bg:'linear-gradient(160deg,#f5d6b8,#ab6a3f)', pal:['#f3dcc2','#c98b5b','#8a9a6b','#fffaf1']},
+  {id:'Jardim Secreto',     i:'leaf',      d:'Muito verde, flores do campo e luzinhas', bg:'linear-gradient(160deg,#cdebc7,#4f8c5c)', pal:['#e4f3df','#7fb07a','#2f5d3a','#fdf6ee']},
+  {id:'Urbano Moderno',     i:'building-2',d:'Rooftop, neon suave e drinks autorais', bg:'linear-gradient(160deg,#cfd3ff,#43479a)', pal:['#dfe2ff','#5b5fc7','#1d1f45','#f6c36b']},
+];
+const TRAJES = [
+  {id:'Vestido Princesa',      i:'crown',   d:'Saia volumosa, cintura marcada, efeito conto de fadas', bg:'linear-gradient(160deg,#fff,#e8c4dc)'},
+  {id:'Vestido Sereia',        i:'waves',   d:'Justinho até o joelho e abre em cauda: puro glamour', bg:'linear-gradient(160deg,#efe8ff,#9f86d6)'},
+  {id:'Slip Dress Minimalista',i:'moon',    d:'Cetim fluido, sem bordados, elegância silenciosa', bg:'linear-gradient(160deg,#faf8f2,#c9c1b0)'},
+  {id:'Boho com Renda',        i:'flower-2',d:'Renda, mangas leves e cabelo solto ao vento', bg:'linear-gradient(160deg,#fff3e0,#d9ad73)'},
+  {id:'Terno Clássico',        i:'shirt',   d:'Corte impecável, gravata ou borboleta', bg:'linear-gradient(160deg,#e6e9f3,#4e5978)'},
+  {id:'Look Moderno',          i:'zap',     d:'Macacão, terninho ou duas peças: fora da caixa', bg:'linear-gradient(160deg,#ffe5ef,#d6779c)'},
+];
+const FORMATOS = [
+  {id:'Igreja + salão de festas', i:'church'},
+  {id:'Tudo ao ar livre',         i:'trees'},
+  {id:'Mini wedding',             i:'wine'},
+  {id:'Destination / praia',      i:'tree-palm'},
+];
+const MOMENTOS = [['music','Valsa'],['wine','Brinde'],['flower-2','Buquê'],['clapperboard','Clipe'],['mic','Homenagens'],['guitar','Show ao vivo'],['flower','Chuva de pétalas'],['cake-slice','Corte do bolo']];
+const PREOC = [['handshake','Escolher fornecedores certos'],['hourglass','Falta de tempo para organizar'],['zap','Imprevistos no grande dia'],['users-round','Palpites da família'],['clipboard-list','Controlar convidados e confirmações']];
+
+/* =====================================================================
+   MOTOR
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const stage = $('#stage');
+let step = 0;
+let steps = [];   // {pct, lbl, render(w)} do fluxo atual
+const hist = [];
+
+function setBar(p){ $('#barFill').style.width=p+'%'; $('#pct').textContent=Math.round(p)+'%'; }
+/* feedback sem texto: a opção balança quando o limite foi atingido */
+function nudge(el){ el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); }
+function go(i, isBack){
+  if(!isBack && steps[step] && i!==step && i>0) hist.push(step);
+  lastGo=Date.now(); step=i; const s=steps[i]; stage.scrollTop=0; stage.innerHTML='';
+  const w=document.createElement('div'); w.className='screen'; stage.appendChild(w);
+  setBar(s.pct,s.lbl); $('#back').hidden = i<=1 || s.noBack; s.render(w);
+  fitObs.disconnect(); fitObs.observe(w); fit();
+  track((lead.tipo||'portas')+'_etapa_'+i);
+}
+let lastGo=0;   // toque duplo rápido não pula etapa
+/* Cabe na tela sem scroll: a Carla ocupa o espaço que sobra (120 a 244px);
+   se ainda faltar espaço, a tela inteira diminui um pouco (até 80%). */
+const CARLA_MIN=120, CARLA_MAX=244;
+function fit(){
+  const w=stage.querySelector('.screen'); if(!w) return;
+  w.style.zoom=''; const cs=[...w.querySelectorAll('.tip .carla')]; cs.forEach(c=>c.style.height='');
+  const over=()=>stage.scrollHeight-stage.clientHeight;
+  let o=over();
+  if(o>0 && cs.length){ const c=cs[cs.length-1]; c.style.height=Math.max(CARLA_MIN, CARLA_MAX-o)+'px'; o=over(); }
+  if(o>0 && !w.querySelector('.qa.on')){   // com o "Saber mais" aberto, rolar é aceitável
+    const pad=parseFloat(getComputedStyle(stage).paddingTop)+parseFloat(getComputedStyle(stage).paddingBottom);
+    w.style.zoom=Math.max(.8,Math.floor(((stage.clientHeight-pad-2)/(stage.scrollHeight-pad))*1000)/1000);
+  }
+}
+const fitObs=new ResizeObserver(()=>requestAnimationFrame(fit));
+addEventListener('resize',()=>requestAnimationFrame(fit));
+function next(){ if(Date.now()-lastGo<450 || step+1>=steps.length) return; go(step+1); }
+function back(){ const p=hist.pop(); if(p!=null) go(p,true); }
+const h = html => { const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){ try{ localStorage.setItem('domi_lead', JSON.stringify(lead)); }catch(e){} }
+function track(ev){ (window.dataLayer=window.dataLayer||[]).push({event:'domi_jogo',etapa:ev}); }
+
+/* Envia o lead ao servidor ANTES de abrir o WhatsApp (o navegador do Instagram pode perder o estado) */
+async function sendLead(){
+  save(); console.log('[Domi lead]', lead);
+  if(!CONFIG.LEAD_ENDPOINT) return true;
+  try{
+    await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)});
+    return true;
+  }catch(e){ console.warn('Falha ao enviar lead',e); return false; }
+}
+
+/* Dica da Domi: a Carla fala em um balão, com "Saber mais" */
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* pose: boas-vindas | planejamento | escolhas | celebracao (sprites em assets/carla/) */
+function tip(parent, texto, qas, pose='planejamento', titulo='Dica da Domi'){
+  const C = CONFIG.CARLA;
+  const el = h(`<div class="tip pose-${pose}">
+    <div class="carla"><img src="${C.sprites[pose]||C.sprites.planejamento}" alt="${C.nome}, da Domi Cerimonial"></div>
+    <div class="bubble" role="note"><div class="who">${I('sparkles')}${titulo}</div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="say" hidden><p>${texto}</p>
+      ${qas?`<button class="more">Saber mais ${I('chevron-down')}</button><div class="qa">${qas.map(q=>`<details><summary>${I('plus')}<span>${q[0]}</span></summary><p>${q[1]}</p></details>`).join('')}</div>`:''}</div>
+    </div></div>`);
+  const say=el.querySelector('.say'), dots=el.querySelector('.dots');
+  const falar=()=>{ dots.remove(); say.hidden=false; say.style.animation='in .35s both'; };
+  if(REDUZ) falar(); else setTimeout(falar, 750);   // "digitando..." antes da fala
+  if(qas){ const b=el.querySelector('.more'), qa=el.querySelector('.qa');
+    b.onclick=()=>{ const on=qa.classList.toggle('on'); b.classList.toggle('on',on); b.firstChild.textContent=on?'Fechar ':'Saber mais '; track('saber_mais'); }; }
+  parent.appendChild(el); return el;
+}
+
+/* Swipe estilo "match" */
+function swipeDeck(parent, items, onDone){
+  const deck = h('<div class="deck"></div>'); parent.appendChild(deck);
+  const btns = h(`<div class="sw-btns"><button class="no" aria-label="Não é a gente">${I('x')}</button><button class="yes" aria-label="Amei">${I('heart')}</button></div>`);
+  parent.appendChild(btns);
+  const yes=[], no=[];
+  const cards = items.map((it,k)=>{
+    const c = h(`<div class="card" style="background:${it.bg}">
+      <div class="stamp y">${I('heart')} AMEI</div><div class="stamp n">${I('x')} NÃO</div>
+      <div class="art"><div class="medal">${I(it.i)}</div></div>
+      <div class="info"><h3>${it.id}</h3><p>${it.d}</p></div></div>`);
+    c.style.zIndex=items.length-k; c._it=it; return c; });
+  cards.slice().reverse().forEach(c=>deck.appendChild(c));
+  let idx=0;
+  function restack(){ cards.forEach((c,i)=>{ if(i<idx) return; const d=Math.min(i-idx,3); c.style.transition='transform .3s'; c.style.transform=`scale(${1-d*0.045}) translateY(${d*11}px)`; }); }
+  restack();
+  function fly(dir){
+    const c=cards[idx]; if(!c) return;
+    (dir>0?yes:no).push(c._it.id);
+    c.style.transition='transform .45s ease, opacity .45s'; c.style.transform=`translate(${dir*520}px,-40px) rotate(${dir*28}deg)`; c.style.opacity=0;
+    idx++; restack();
+    if(idx>=cards.length) setTimeout(()=>{ deck.remove(); btns.remove(); onDone(yes,no); },380);
+  }
+  btns.querySelector('.yes').onclick=()=>fly(1); btns.querySelector('.no').onclick=()=>fly(-1);
+  cards.forEach(c=>{
+    let sx=0,dx=0,drag=false;
+    c.addEventListener('pointerdown',e=>{ if(c!==cards[idx])return; drag=true; sx=e.clientX; c.setPointerCapture(e.pointerId); c.style.transition='none'; });
+    c.addEventListener('pointermove',e=>{ if(!drag)return; dx=e.clientX-sx; c.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`;
+      c.querySelector('.stamp.y').style.opacity=Math.max(0,dx/90); c.querySelector('.stamp.n').style.opacity=Math.max(0,-dx/90); });
+    const end=()=>{ if(!drag)return; drag=false; if(Math.abs(dx)>90) fly(Math.sign(dx)); else { c.style.transition='transform .3s'; c.style.transform='none'; c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);} dx=0; };
+    c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end);
+  });
+}
+
+
+/* Susto do planejamento */
+function susto(w, cfg){
+  w.innerHTML = `<div class="step-k">${I('triangle-alert')}${cfg.k}</div>
+    <div class="alarm"><div class="big">${I(cfg.icon)}</div><h3>${cfg.titulo}</h3><p>${cfg.texto}</p></div>
+    <div class="opts" id="so"><button class="opt" data-a="eu"><span class="e">${I('frown')}</span><span>${cfg.eu}</span></button>
+    <button class="opt" data-a="domi"><span class="e">${I('phone-call')}</span><span>Chamar a Domi!</span></button></div><div id="sr"></div>`;
+  w.querySelectorAll('#so .opt').forEach(b=>b.onclick=()=>{
+    track('susto_'+b.dataset.a);
+    w.querySelector('#so').remove(); w.querySelector('.alarm').classList.add('done'); const r=w.querySelector('#sr');
+    if(b.dataset.a==='eu') r.appendChild(h(`<div class="fail">${I('circle-x')}<span>${cfg.falha}</span></div>`));
+    setTimeout(()=>{
+      r.appendChild(h(`<div class="hero"><div class="team">${['user-round','user-round','user-round','user-round'].map(x=>`<span>${I(x)}</span>`).join('')}</div><h3>${cfg.heroi}</h3></div>`));
+      tip(r, cfg.servico, cfg.qa);
+      const bt=h(`<button class="btn">Ufa! Continuar ${I('arrow-right')}</button>`); bt.onclick=next; r.appendChild(bt);
+      r.scrollIntoView({behavior:'smooth',block:'start'});
+    }, b.dataset.a==='eu'?1100:200);
+  });
+}
+
+function optList(w, list, cls, onPick, multi, max){
+  const box=h(`<div class="opts ${cls||''}"></div>`); w.appendChild(box);
+  const picked=new Set();
+  list.forEach(o=>{ const b=h(`<button class="opt ${cls==='g2'?'col':''}"><span class="e">${I(o.i)}</span><span>${o.id}</span>${cls!=='g2'?`<span class="chk">${I('circle-check')}</span>`:''}</button>`);
+    b.onclick=()=>{
+      if(multi){ if(picked.has(o.id)){picked.delete(o.id);b.classList.remove('sel');} else { if(picked.size>=max){nudge(b);return;} picked.add(o.id);b.classList.add('sel'); } onPick([...picked]); }
+      else { box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); onPick(o.id); }
+    }; box.appendChild(b); });
+  return box;
+}
+</script>
+
+<script>
+/* =====================================================================
+   COMPONENTES DE FASE (reaproveitados pelos 4 fluxos)
+   ===================================================================== */
+const NEXT = (label='Próximo') => h(`<button class="btn">${label} ${I('arrow-right')}</button>`);
+function head(w, k, icon, title, sub){ w.innerHTML=`<div class="step-k">${I(icon)}${k}</div><h2>${title}</h2>${sub?`<p class="lead">${sub}</p>`:''}`; }
+const call = v => typeof v==='function' ? v() : v;
+const SEASONS=[{id:'Primavera',i:'flower'},{id:'Verão',i:'sun'},{id:'Outono',i:'leaf'},{id:'Inverno',i:'snowflake'}];
+const BRAND_PAL=['#431c6d','#d6ad55','#e7e4ee','#ffffff'];
+
+/* Tela de abertura com dois anéis + campos */
+function introHead(w, icons, title, text){
+  w.innerHTML=`<div class="couple">${icons.map(x=>`<span class="ring">${I(x)}</span>`).join('')}</div>
+  <h2 class="center">${title}</h2><p class="lead center">${text}</p>`;
+}
+
+/* Data: "já temos" (mês/ano) ou "ainda pensando" (opções vagas) */
+function S_date(c){ return {lbl:c.lbl||'A DATA', render(w){
+  head(w,c.k,'calendar-heart',call(c.title));
+  const yes=c.yes||'Já temos data!', area=h('<div></div>'), ok=NEXT(); ok.disabled=true;
+  optList(w,[{id:yes,i:'calendar-days'},{id:c.no||'Ainda estamos sonhando',i:'cloud'}],'g2',v=>{
+    area.innerHTML='';
+    if(v===yes){
+      const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'], y=new Date().getFullYear();
+      area.innerHTML=`<div style="display:flex;gap:10px"><select class="field" id="m" aria-label="Mês">${meses.map(m=>`<option>${m}</option>`).join('')}</select>
+        <select class="field" id="y" aria-label="Ano">${[y,y+1,y+2,y+3].map(a=>`<option${a===y+1?' selected':''}>${a}</option>`).join('')}</select></div>`;
+    } else {
+      area.appendChild(h(`<p class="lead" style="margin-top:14px">${c.vagueQ||'Qual estação combina com vocês?'}</p>`));
+      optList(area,c.vague||SEASONS,'g2',s=>{ lead.data=(c.vaguePrefix||'Sonhando: ')+s; ok.disabled=false; });
+    }
+    ok.disabled = v!==yes;
+    if(!w.querySelector('.tip')) tip(w,c.tip,c.qa);
+    w.appendChild(ok);
+  });
+  w.appendChild(area); w.appendChild(ok);
+  ok.onclick=()=>{ const m=w.querySelector('#m'); if(m) lead.data=m.value+'/'+w.querySelector('#y').value; save(); next(); };
+}}; }
+
+/* Swipe de cards */
+function S_swipe(c){ return {lbl:c.lbl, render(w){
+  head(w,c.k,c.icon,call(c.title),c.sub);
+  swipeDeck(w, c.items, (y,n)=>{
+    lead[c.key]=y; if(c.keyNo) lead[c.keyNo]=n;
+    const lista = y.length>1 ? y.slice(0,-1).join(', ')+' e '+y.at(-1) : y[0];
+    w.appendChild(h(`<p class="lead" style="margin-top:14px">${y.length?`${c.yesTxt} <b class="gold">${esc(lista)}</b>.`:c.noTxt}</p>`));
+    tip(w,c.tip,c.qa,'escolhas');
+    const b=NEXT(c.btn); b.onclick=()=>{save();next();}; w.appendChild(b);
+  });
+}}; }
+
+/* Lista de opções (única ou múltipla) */
+function S_opts(c){ return {lbl:c.lbl, render(w){
+  head(w,c.k,c.icon,call(c.title),c.sub);
+  const b=NEXT(c.btn); b.disabled=true;
+  if(c.multi) lead[c.key]=[];
+  optList(w,c.list,c.cls||'',v=>{
+    lead[c.key]=v; b.disabled = c.multi ? v.length<1 : false;
+    if(c.tip && c.tipAfter && !w.querySelector('.tip')) tip(w,c.tip,c.qa,'escolhas');
+    w.appendChild(b);
+  }, c.multi, c.max);
+  if(c.tip && !c.tipAfter) tip(w,c.tip,c.qa,'escolhas');
+  w.appendChild(b); b.onclick=()=>{save();next();};
+}}; }
+
+/* Contador de pessoas (salão que enche) */
+function S_count(c){ return {lbl:c.lbl||'QUEM VAI CELEBRAR', render(w){
+  if(lead[c.key]==null) lead[c.key]=c.def;
+  head(w,c.k,'users',c.title);
+  w.insertAdjacentHTML('beforeend',`<div class="hall"><div class="lights">${I('sparkle').repeat(7)}</div></div>
+  <div class="gnum">${lead[c.key]}<small>${c.unit||'convidados'}</small></div>
+  <input type="range" min="${c.min}" max="${c.max}" step="${c.step||10}" value="${lead[c.key]}" aria-label="Quantidade de ${c.unit||'convidados'}">`);
+  const hall=w.querySelector('.hall'), cols=['#f2dba0','#e7e4ee','#ff9ec4','#c9a0ff','#7ee2b8','#ffd08a'], ics=['user-round','user-round','user','user-round'];
+  const dots=[]; for(let i=0;i<60;i++){ const g=h(`<span class="guest">${I(ics[i%ics.length])}</span>`); g.style.color=cols[i%cols.length]; g.style.left=(5+Math.random()*88)+'%'; g.style.top=(22+Math.random()*66)+'%'; hall.appendChild(g); dots.push(g); }
+  const upd=v=>{ lead[c.key]=+v; w.querySelector('.gnum').firstChild.textContent=v; const n=Math.max(1,Math.round(v/c.max*60)); dots.forEach((d,i)=>d.classList.toggle('on',i<n)); };
+  const r=w.querySelector('input[type=range]'); r.oninput=()=>upd(r.value); setTimeout(()=>upd(lead[c.key]),100);
+  tip(w,c.tip,c.qa);
+  const b=NEXT(c.btn||'Que festa! Próximo'); b.onclick=()=>{save();next();}; w.appendChild(b);
+}}; }
+
+/* Susto do planejamento */
+function S_susto(c){ return {lbl:'SUSTO DO PLANEJAMENTO!', render(w){ susto(w,c); }}; }
+
+/* Gate: pede nome + WhatsApp para liberar o resultado */
+function S_gate(c){ return {lbl:c.lbl||'SEU CONVITE ESTÁ PRONTO', render(w){
+  w.innerHTML=`<div class="step-k">${I('mail-open')}${c.kicker}</div><h2>${call(c.title)}</h2>
+  <div class="preview"><div class="blur"><div class="serif" style="font-size:26px">${esc(call(c.pTitle))}</div><div class="icons">${call(c.pIcons).map(x=>I(x)).join('')}</div><p>${esc(call(c.pLine))}</p></div><div class="lock"><span class="seal">${I('lock')}</span></div></div>
+  <p class="lead" style="margin-top:14px">${c.ask||'Para quem a gente entrega o convite?'}</p>
+  <input class="field" id="nm" placeholder="Seu nome" autocomplete="name" value="${esc(lead.nome||call(c.defName)||'')}"><input class="field" id="wp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD (31) 9...">
+  <label class="consent"><input type="checkbox" id="ck"><span>${CONFIG.CONSENT_TEXT}</span></label>
+  <div class="err" id="er"></div><button class="btn" id="b">${I('lock-open')} ${c.btn||'Abrir meu convite'}</button>`;
+  const wp=w.querySelector('#wp'), er=w.querySelector('#er');
+  wp.oninput=()=>{ let d=wp.value.replace(/\D/g,'').slice(0,11); wp.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d; };
+  const err=t=>{ er.innerHTML=I('circle-alert')+t; };
+  w.querySelector('#b').onclick=async()=>{
+    const nm=w.querySelector('#nm').value.trim(), d=wp.value.replace(/\D/g,'');
+    if(!nm) return err('Conta pra gente seu nome.');
+    if(d.length<10) return err('Confere o WhatsApp com DDD?');
+    if(!w.querySelector('#ck').checked) return err('Marque a caixinha para receber seu resultado pelo WhatsApp.');
+    const bt=w.querySelector('#b'); if(bt.disabled) return; bt.disabled=true;   // evita envio duplo
+    lead.nome=nm; lead.whatsapp=d; lead.consentimento={aceito:true,texto:CONFIG.CONSENT_TEXT,em:new Date().toISOString()};
+    await sendLead(); track(lead.tipo+'_lead_enviado'); next();
+  };
+}}; }
+
+/* Resultado: cartão + WhatsApp + imagem para Stories */
+function S_result(c){ return {lbl:c.lbl, noBack:true, render(w){
+  const r=c.data();
+  w.innerHTML=`<div class="result-card">
+    <img class="mono" src="${CONFIG.MONO}" alt="">
+    <div class="names">${esc(r.names)}</div>
+    <h2>${esc(r.title)}</h2>
+    <div class="palette">${r.pal.map(col=>`<i style="background:${col}"></i>`).join('')}</div>
+    <div class="rows">${r.rows.map(x=>`<div>${I(x[0])}<b>${x[1]}</b><span>${esc(x[2])}</span></div>`).join('')}</div></div>`;
+  const a=h(`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATS}?text=${encodeURIComponent(r.msg)}">${I('message-circle')} Chamar no WhatsApp</a>`);
+  a.onclick=()=>track(lead.tipo+'_clique_whatsapp');
+  const fim={Casamento:'celebracao',Bodas:'celebracao'}[lead.tipo]||'escolhas';
+  tip(w, `<b>${r.h2}</b> Me chama no WhatsApp: as suas respostas já vão escritas e a gente continua daqui.`, null, fim, 'Recado da Carla');
+  const row=h(`<div class="row2"><button class="btn silver icon" aria-label="Salvar imagem para os Stories" title="Imagem para os Stories">${I('download')}</button><button class="btn ghost icon" aria-label="Jogar de novo" title="Jogar de novo">${I('rotate-ccw')}</button></div>`);
+  row.prepend(a); w.appendChild(row);
+  const [st,ag]=row.querySelectorAll('button');
+  st.onclick=()=>storyImage(r); ag.onclick=()=>go(0);
+  confetti();
+}}; }
+
+const lines = arr => arr.filter(x=>x[1]).map(([k,v])=>`- ${k}: ${v}`).join('\n');
+const iconOf = (list,id,def) => (list.find(x=>x.id===id||x[1]===id)||{}).i || (list.find(x=>x[1]===id)||[])[0] || def;
+
+/* =====================================================================
+   PORTAS (tela inicial)
+   ===================================================================== */
+const DOOR_LIST=[['casamento','gem','Casamento'],['bodas','heart-handshake','Bodas'],['aniversario','cake','Aniversário'],['corporativo','briefcase-business','Corporativo']];
+const DOOR={pct:0, render(w){
+  $('#top').classList.remove('on'); hist.length=0;
+  w.className+=' doors-wrap';
+  w.innerHTML = `<img class="logo" src="${CONFIG.LOGO}" alt="Domi Cerimonial">
+  <h1>Qual sonho vamos<br>realizar hoje?</h1>
+  <div class="doors">
+    ${DOOR_LIST.map(d=>`
+    <button class="door main" data-t="${d[0]}" aria-label="${d[2]}">
+      <div class="inside">${I(d[1])}</div><div class="leaf l"><span class="knob"></span></div><div class="leaf r"><span class="knob"></span></div>
+      <div class="em"><span>${I(d[1])}</span></div><div class="name">${d[2]}</div></button>`).join('')}
+  </div>
+  <p class="slogan">Transformamos sonhos em realidade...</p>`;
+  const oi=tip(w,'Oi, eu sou a <b>Carla</b>, da Domi! Escolha uma porta e monte a sua celebração em poucos minutos. Eu acompanho você em cada passo.',null,'boas-vindas','Boas-vindas');
+  oi.classList.add('hello'); w.insertBefore(oi, w.querySelector('.doors'));
+  w.querySelectorAll('.door').forEach(d=>d.onclick=()=>{
+    if(w._busy) return; w._busy=true;
+    d.classList.add('open'); track('porta_'+d.dataset.t);
+    setTimeout(()=>startFlow(d.dataset.t),950);
+  });
+}};
+function startFlow(tipo){
+  const f=FLOWS[tipo], n=f.length;
+  f.forEach((s,k)=>s.pct=Math.round(20+80*k/(n-1)));   // barra sempre começa em 20%
+  steps=[DOOR,...f];
+  resetLead(FLOW_NAMES[tipo]);
+  $('#top').classList.add('on'); go(1);
+}
+const FLOW_NAMES={casamento:'Casamento',bodas:'Bodas',aniversario:'Aniversário',corporativo:'Corporativo'};
+
+/* =====================================================================
+   FLUXO 1 · CASAMENTO
+   ===================================================================== */
+const CASAMENTO=[
+  {lbl:'VOCÊS JÁ DERAM O PRIMEIRO PASSO', render(w){
+    introHead(w,['heart','heart'],'Vocês disseram <span class="gold">SIM!</span>','O pedido já aconteceu, por isso a barra já começa em <b class="gold">20%</b>. Agora é só montar o resto do sonho. Como vocês se chamam?');
+    w.insertAdjacentHTML('beforeend',`<input class="field" id="n1" placeholder="Seu primeiro nome" autocomplete="given-name" maxlength="30" value="${esc(lead.nome1||'')}"><div class="amp serif gold">&amp;</div>
+    <input class="field" id="n2" placeholder="Nome do seu amor" maxlength="30" value="${esc(lead.nome2||'')}">`);
+    const b=NEXT('Começar nossa história'); w.appendChild(b);
+    const n1=w.querySelector('#n1'), n2=w.querySelector('#n2'), chk=()=>b.disabled=!(n1.value.trim()&&n2.value.trim()); n1.oninput=n2.oninput=chk; chk();
+    b.onclick=()=>{ lead.nome1=n1.value.trim(); lead.nome2=n2.value.trim(); save(); next(); };
+  }},
+  S_date({lbl:'O GRANDE DIA',k:'FASE 1 · O DIA',title:()=>`${esc(lead.nome1)} &amp; ${esc(lead.nome2)}, quando vai ser?`,
+    tip:'Com a Domi, vocês recebem um <b>aplicativo com checklist</b> de tudo o que precisa ser feito, e quando, até a data do casamento.',
+    qa:[['Preciso já ter a data para chamar a Domi?','Não! Muitos casais chegam ainda escolhendo. A gente ajuda a pensar data, estação e espaço juntos.'],
+        ['Como funciona o aplicativo?','Ele traz o passo a passo do planejamento com prazos, para vocês nunca se perderem no que vem a seguir.']]}),
+  S_swipe({lbl:'O ESTILO DE VOCÊS',k:'FASE 2 · DECORAÇÃO',icon:'palette',title:'Deem match no estilo de vocês',sub:'Não precisa saber o nome de nada: é só sentir.',
+    items:ESTILOS,key:'estilos',keyNo:'estilosNao',yesTxt:'Vocês deram match com:',noTxt:'Exigentes, hein? A Domi adora um desafio.',btn:'Amei! Próximo',
+    tip:'Com base no estilo de vocês, a Domi <b>indica fornecedores adequados ao perfil</b> do casal: decoração, flores, buffet, música.',
+    qa:[['E se a gente não souber o estilo ainda?','Normal! Começamos com um questionário e uma reunião de briefing para descobrir juntos o que tem a cara de vocês.'],
+        ['Posso misturar estilos?','Pode e deve. Os casamentos mais lindos costumam ter um pouco de cada sonho.']]}),
+  S_susto({k:'SUSTO DO PLANEJAMENTO #1',icon:'scroll-text',titulo:'Cláusula escondida!',
+    texto:'O contrato do espaço tem uma multa enorme escondida na página 7, em letra miudinha…',
+    eu:'Assinar assim mesmo, deve estar tudo bem',
+    falha:'Opa… vocês assinaram sem ler e a multa veio junto. Calma: vamos voltar no tempo e chamar quem entende.',
+    heroi:'Os advogados da Domi leram tudo antes!',
+    servico:'Na equipe da Domi temos <b>advogados que analisam os contratos dos fornecedores</b>, para vocês não caírem em armadilhas.',
+    qa:[['Vocês leem todos os contratos?','Sim, os contratos com fornecedores passam pela análise da nossa equipe antes da assinatura.'],['E as reuniões?','A Domi marca reuniões de suporte com o casal ao longo do planejamento: vocês nunca ficam sozinhos.']]}),
+  S_swipe({lbl:'O LOOK DO SIM',k:'FASE 3 · O LOOK',icon:'sparkles',title:'Qual look faz o coração disparar?',sub:'Deslizem nos looks: vale para os dois!',
+    items:TRAJES,key:'trajes',yesTxt:'Looks favoritos:',noTxt:'Ainda procurando o look perfeito? A gente ajuda!',
+    tip:'No grande dia, a Domi <b>recebe quem vai entrar</b>, ajuda a descer do carro e cuida do <b>vestido, véu e buquê</b> antes da entrada.',
+    qa:[['Quem arruma a cauda na hora da entrada?','A equipe Domi: posicionamos vestido e véu e orientamos sobre o buquê para a entrada ficar perfeita.'],
+        ['E os padrinhos e pajens?','Orientamos pais, padrinhos, damas e pajens sobre o cortejo e o lugar de cada um.']]}),
+  S_opts({lbl:'ONDE VAI SER',k:'FASE 4 · O LUGAR',icon:'map-pin',title:'Onde vocês se imaginam dizendo SIM?',list:FORMATOS,key:'formato',tipAfter:true,
+    tip:'Seja onde for, a Domi faz a <b>conferência da montagem</b>: buffet, decoração, DJ, banda e todos os fornecedores.',
+    qa:[['Vocês atendem fora de BH?','Conversa com a gente pelo WhatsApp que a Domi avalia o seu local e formato.'],['E a cerimônia religiosa?','Orientamos todos conforme as normas e o protocolo da celebração.']]}),
+  S_count({k:'FASE 5 · CONVIDADOS',title:'Quantas pessoas vão celebrar com vocês?',key:'convidados',def:120,min:20,max:300,
+    tip:'30 dias antes, a Domi inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
+    qa:[['E na porta da festa?','Orientamos manobristas, seguranças e portaria conforme a lista de presença ou convite individual.'],['E o site do casamento?','O casal ganha 3 sites de casamento com um ano grátis e melhores taxas.']]}),
+  S_susto({k:'SUSTO DO PLANEJAMENTO #2',icon:'siren',titulo:'Pânico na festa!',
+    texto:'O bem-casado não chegou, o fotógrafo sumiu na hora das fotos com a família e a banda quer cobrar hora extra!',
+    eu:'Resolver eu mesmo(a), de roupa de festa',
+    falha:'Correndo de salto pelo salão… e perdendo a própria festa. Não foi pra isso que vocês sonharam tanto!',
+    heroi:'A equipe Domi já estava no controle',
+    servico:'No grande dia trabalhamos com <b>no mínimo 4 profissionais</b>: conferimos itens dos fornecedores, auxiliamos o fotógrafo e fazemos o <b>controle de horas extras</b>.',
+    qa:[['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.'],['Quem cuida do buffet?','A Domi coordena o serviço de buffet para os convidados serem bem atendidos, além da supervisão de toalete.'],['E no fim da festa?','Fechamos o número de convidados presentes e conferimos quebras e sobras, guardando tudo para vocês.']]}),
+  S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolham 3 momentos que não podem faltar',list:MOMENTOS.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,max:3,
+    tip:'A Domi <b>coordena todos os momentos especiais</b>: corte do bolo, brinde, valsa, clipe, homenagens, jogada do buquê e mais.',
+    qa:[['Quem avisa a hora de cada momento?','A gente! Cuidamos do cronograma e chamamos cada pessoa no tempo certo.'],['E a saída da igreja?','Organizamos o cortejo de saída, a distribuição de bombons ou lembrancinhas e levamos o casal até o carro.']]}),
+  S_opts({lbl:'QUASE LÁ',k:'FASE 7 · CORAÇÃO',icon:'moon',title:'Sendo sinceros… o que mais tira o sono de vocês?',sub:'Prometemos: nenhuma resposta é errada.',list:PREOC.map(p=>({i:p[0],id:p[1]})),key:'preocupacao',btn:'Ver nosso casamento'}),
+  S_gate({kicker:'O CASAMENTO ESTÁ MONTADO!',title:()=>`O convite de ${esc(lead.nome1)} &amp; ${esc(lead.nome2)} está pronto`,
+    pTitle:()=>'Casamento '+(lead.estilos[0]||'Do Jeitinho de Vocês'),pIcons:['gem','flower-2','wine','music','sparkles'],pLine:()=>`${lead.convidados} convidados · ${lead.formato}`,defName:()=>lead.nome1}),
+  S_result({lbl:'CASAMENTO 100% MONTADO!', data(){
+    const e=ESTILOS.find(s=>s.id===lead.estilos[0]), est=e?e.id:'Do Jeitinho de Vocês';
+    const outro=lead.nome1===lead.nome?lead.nome2:lead.nome1;
+    return {names:`${lead.nome1} & ${lead.nome2}`,title:'Casamento '+est,
+      icons:[e?e.i:'gem',iconOf(FORMATOS,lead.formato,'church'),...lead.momentos.map(m=>iconOf(MOMENTOS,m,'sparkles'))],
+      pal:e?e.pal:['#f2dba0','#5b2a8f','#ffffff','#e7e4ee'],
+      rows:[['calendar-days','Quando',lead.data],['map-pin','Onde',lead.formato],['users','Convidados',lead.convidados+' pessoas'],['sparkles','Look',lead.trajes.join(', ')||'A descobrir juntos',true],['party-popper','Momentos',lead.momentos.join(', ')]],
+      h2:'Esse casamento já existe no coração de vocês.',p:'Agora deixa a Domi transformar ele em realidade, com leveza, diversão e <b class="gold">amor aos detalhes</b>.',
+      msg:`Oi, Domi! Sou ${lead.nome} e joguei o "Monte o Seu Grande Dia" com ${outro}.\n\n`+lines([['Estilo',lead.estilos.join(', ')||'a descobrir'],['Look',lead.trajes.join(', ')||'a descobrir'],['Data',lead.data],['Formato',lead.formato],['Convidados','cerca de '+lead.convidados],['Momentos',lead.momentos.join(', ')],['O que mais nos preocupa',lead.preocupacao]])+'\n\nQuero conversar sobre o nosso casamento!'};
+  }}),
+];
+
+/* =====================================================================
+   FLUXO 2 · BODAS
+   ===================================================================== */
+const BODAS={1:'Papel',2:'Algodão',3:'Couro',4:'Flores',5:'Madeira',6:'Açúcar',7:'Lã',8:'Barro',9:'Cerâmica',10:'Estanho',11:'Aço',12:'Seda',13:'Renda',14:'Marfim',15:'Cristal',20:'Porcelana',25:'Prata',30:'Pérola',35:'Coral',40:'Rubi',45:'Safira',50:'Ouro',55:'Esmeralda',60:'Diamante',70:'Vinho'};
+const BODAS_PAL={Prata:['#e7e4ee','#b6b0c6','#ffffff','#5b2a8f'],Ouro:['#f2dba0','#d6ad55','#a97b28','#fffaf0'],Pérola:['#fbf7f0','#eae2d6','#cfc6b8','#ffffff'],Rubi:['#9b1b30','#d9485f','#f7e1e6','#f2dba0'],Esmeralda:['#0f6b4f','#5fb08f','#e4f3df','#f2dba0'],Diamante:['#ffffff','#dfe7f2','#a9b8cc','#5b2a8f'],Cristal:['#eef6ff','#cfe3f7','#ffffff','#9fb6d3'],Porcelana:['#ffffff','#e8edf5','#3c5a9a','#f2dba0'],Safira:['#1f3b8a','#5b7fd6','#e6ecff','#f2dba0'],Coral:['#ff8a73','#ffc2b3','#fff2ee','#d6ad55']};
+const bodaTitle = () => lead.boda ? `Bodas de ${lead.boda}` : `${lead.anos} anos de amor`;
+const CELEBRA_BODAS=[
+  {id:'Renovação de votos com cerimônia',i:'heart-handshake'},
+  {id:'Festa para família e amigos',i:'party-popper'},
+  {id:'Jantar íntimo',i:'utensils-crossed'},
+  {id:'Viagem + celebração',i:'plane'},
+];
+const MOMENTOS_BODAS=[['heart','Renovação dos votos'],['gem','Troca de novas alianças'],['clapperboard','Retrospectiva em vídeo'],['users-round','Homenagem dos filhos e netos'],['music','Valsa'],['wine','Brinde'],['cake-slice','Corte do bolo'],['guitar','Show ao vivo']];
+
+const BODAS_FLOW=[
+  {lbl:'UMA HISTÓRIA DE AMOR', render(w){
+    introHead(w,['heart','heart'],'Vocês continuam dizendo <span class="gold">SIM!</span>','Uma história bonita já foi escrita, por isso a barra começa em <b class="gold">20%</b>. Agora é hora de celebrar. Como vocês se chamam?');
+    w.insertAdjacentHTML('beforeend',`<input class="field" id="n1" placeholder="Seu primeiro nome" autocomplete="given-name" maxlength="30" value="${esc(lead.nome1||'')}"><div class="amp serif gold">&amp;</div>
+    <input class="field" id="n2" placeholder="Nome do seu amor" maxlength="30" value="${esc(lead.nome2||'')}">`);
+    const b=NEXT('Celebrar nossa história'); w.appendChild(b);
+    const n1=w.querySelector('#n1'), n2=w.querySelector('#n2'), chk=()=>b.disabled=!(n1.value.trim()&&n2.value.trim()); n1.oninput=n2.oninput=chk; chk();
+    b.onclick=()=>{ lead.nome1=n1.value.trim(); lead.nome2=n2.value.trim(); save(); next(); };
+  }},
+  {lbl:'ANOS DE HISTÓRIA', render(w){
+    if(!lead.anos) lead.anos=25;
+    head(w,'FASE 1 · A HISTÓRIA','hourglass',`${esc(lead.nome1)} &amp; ${esc(lead.nome2)}, há quantos anos vocês estão juntos?`);
+    w.insertAdjacentHTML('beforeend',`<div class="couple" style="margin-top:18px"><span class="ring" id="bi">${I('gem')}</span></div>
+      <div class="gnum"><span id="an">${lead.anos}</span><small id="bn"></small></div>
+      <input type="range" id="r" min="1" max="70" step="1" value="${lead.anos}" aria-label="Anos juntos">`);
+    const upd=v=>{ lead.anos=+v; lead.boda=BODAS[v]||''; w.querySelector('#an').textContent=v+(v==1?' ano':' anos'); w.querySelector('#bn').textContent=lead.boda?'Bodas de '+lead.boda:'de muita história juntos'; };
+    const r=w.querySelector('#r'); r.oninput=()=>upd(r.value); upd(lead.anos);
+    tip(w,'Celebrar bodas também merece cuidado: a Domi tem <b>equipe treinada</b> para ajudar nas dúvidas e soluções, com <b>reuniões de suporte</b> ao longo do planejamento.',[
+      ['A Domi faz bodas de qualquer ano?','Sim! De bodas de papel a bodas de diamante, toda história merece ser celebrada.'],
+      ['Dá para fazer surpresa para os pais?','Dá sim. Muitos filhos organizam as bodas dos pais com a Domi. Conta pra gente no WhatsApp.']]);
+    const b=NEXT(); b.onclick=()=>{save();next();}; w.appendChild(b);
+  }},
+  S_opts({lbl:'COMO CELEBRAR',k:'FASE 2 · A CELEBRAÇÃO',icon:'sparkles',title:'Como vocês querem celebrar?',list:CELEBRA_BODAS,key:'formato',tipAfter:true,
+    tip:'Na renovação de votos, a Domi organiza o <b>cortejo de entrada</b>, orienta filhos, netos e padrinhos e segue as <b>normas e o protocolo</b> da celebração.',
+    qa:[['Os filhos e netos podem entrar no cortejo?','Claro! Orientamos cada um sobre a entrada e o lugar no altar ou no salão.'],['E se for um jantar pequeno?','A Domi cuida do mesmo jeito: fornecedores certos, cronograma e cada detalhe no lugar.']]}),
+  S_swipe({lbl:'O ESTILO DE AGORA',k:'FASE 3 · DECORAÇÃO',icon:'palette',title:'Qual estilo tem a cara de vocês hoje?',sub:'Os anos mudam o gosto, e isso é lindo. Deem match!',
+    items:ESTILOS,key:'estilos',yesTxt:'Vocês deram match com:',noTxt:'Nenhum? A Domi descobre junto com vocês.',
+    tip:'A Domi <b>indica fornecedores adequados ao perfil</b> do casal, e na equipe temos <b>advogados que analisam os contratos</b> antes da assinatura.',
+    qa:[['Podemos repetir o estilo do nosso casamento?','Podem! Recriar a decoração do primeiro SIM é uma homenagem linda.'],['E se a gente já tiver fornecedores?','Sem problema. A Domi conversa com eles e coordena tudo no dia.']]}),
+  S_date({lbl:'A DATA',k:'FASE 4 · A DATA',title:'Quando vai ser a celebração?',no:'Ainda estamos pensando',
+    tip:'Com a Domi, vocês recebem um <b>aplicativo com checklist</b> com tudo o que precisa ser feito até a data.',
+    qa:[['Precisa ser na data exata do casamento?','Não. Muitos casais escolhem o fim de semana mais próximo ou uma estação especial.']]}),
+  S_count({k:'FASE 5 · CONVIDADOS',title:'Quem vai celebrar essa história com vocês?',key:'convidados',def:80,min:10,max:300,
+    tip:'30 dias antes, a Domi inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
+    qa:[['E a lista na portaria?','Orientamos manobristas, seguranças e portaria conforme a lista de presença ou convite individual.']]}),
+  S_susto({k:'SUSTO DO PLANEJAMENTO',icon:'cake',titulo:'O bolo chegou errado!',
+    texto:'O bolo veio com o nome errado, o telão da retrospectiva não liga e os primeiros convidados já estão chegando!',
+    eu:'Correr atrás de tudo antes de me arrumar',
+    falha:'Ufa, de cabelo molhado e celular na mão… Não era assim que vocês queriam lembrar desse dia!',
+    heroi:'A equipe Domi conferiu tudo antes',
+    servico:'A Domi faz a <b>conferência da montagem e dos itens entregues pelos fornecedores</b>, com <b>no mínimo 4 profissionais</b> no dia.',
+    qa:[['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.'],['E se um fornecedor passar do horário?','Fazemos o controle de horas extras dos fornecedores contratados.']]}),
+  S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolham 3 momentos que não podem faltar',list:MOMENTOS_BODAS.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,max:3,
+    tip:'A Domi <b>coordena todos os momentos especiais</b>: votos, brinde, valsa, homenagens, corte do bolo e mais.',
+    qa:[['Quem avisa a hora de cada momento?','A gente! Cuidamos do cronograma e chamamos cada pessoa no tempo certo.']]}),
+  S_gate({kicker:'AS BODAS ESTÃO MONTADAS!',title:()=>`O convite de ${esc(lead.nome1)} &amp; ${esc(lead.nome2)} está pronto`,
+    pTitle:bodaTitle,pIcons:['gem','heart','wine','music','sparkles'],pLine:()=>`${lead.convidados} convidados · ${lead.formato}`,defName:()=>lead.nome1}),
+  S_result({lbl:'BODAS 100% MONTADAS!', data(){
+    const e=ESTILOS.find(s=>s.id===lead.estilos[0]);
+    return {names:`${lead.nome1} & ${lead.nome2}`,title:bodaTitle()+(lead.boda?` · ${lead.anos} anos`:''),
+      icons:['gem',iconOf(CELEBRA_BODAS,lead.formato,'heart-handshake'),...lead.momentos.map(m=>iconOf(MOMENTOS_BODAS,m,'sparkles'))],
+      pal:BODAS_PAL[lead.boda]||(e?e.pal:BRAND_PAL),
+      rows:[['heart-handshake','Celebração',lead.formato],['calendar-days','Quando',lead.data],['users','Convidados',lead.convidados+' pessoas'],['palette','Estilo',lead.estilos.join(', ')||'A descobrir juntos',true],['party-popper','Momentos',lead.momentos.join(', ')]],
+      h2:'Uma história assim merece ser celebrada.',p:'Deixa a Domi cuidar de cada detalhe, para vocês só reviverem o amor, com <b class="gold">amor aos detalhes</b>.',
+      msg:`Oi, Domi! Sou ${lead.nome} e montei as bodas de ${lead.nome1} e ${lead.nome2} no jogo da Domi.\n\n`+lines([['Bodas',bodaTitle()+` (${lead.anos} anos)`],['Celebração',lead.formato],['Estilo',lead.estilos.join(', ')||'a descobrir'],['Data',lead.data],['Convidados','cerca de '+lead.convidados],['Momentos',lead.momentos.join(', ')]])+'\n\nQuero conversar sobre a nossa celebração!'};
+  }}),
+];
+
+/* =====================================================================
+   FLUXO 3 · ANIVERSÁRIO
+   ===================================================================== */
+const TEMAS=[
+  {id:'Tropical',i:'tree-palm',d:'Folhagens, frutas, cores vivas e drinks gelados',bg:'linear-gradient(160deg,#d9f7d0,#2f9a6a)',pal:['#ffd166','#06d6a0','#ef476f','#fff8e7']},
+  {id:'Balada Neon',i:'disc-3',d:'Pista cheia, luzes neon e DJ até tarde',bg:'linear-gradient(160deg,#ffc6f5,#6a2bd1)',pal:['#ff3cac','#784ba0','#2b86c5','#1d0a33']},
+  {id:'Jantar Elegante',i:'wine',d:'Mesa posta, luz baixa e menu assinado',bg:'linear-gradient(160deg,#f6ead8,#7a5230)',pal:['#f6ead8','#c9a45c','#3b2a1a','#ffffff']},
+  {id:'Boteco Chique',i:'beer',d:'Petiscos, samba e aquele clima de encontro',bg:'linear-gradient(160deg,#ffe8b8,#c26a1b)',pal:['#ffcf70','#c26a1b','#2f5d3a','#fffaf1']},
+  {id:'Baile à Fantasia',i:'venetian-mask',d:'Máscaras, figurinos e muito mistério',bg:'linear-gradient(160deg,#e8d5ff,#5b2a8f)',pal:['#5b2a8f','#d6ad55','#1d0a33','#e8d5ff']},
+  {id:'Conto de Fadas',i:'castle',d:'Castelos, flores e um toque de magia',bg:'linear-gradient(160deg,#ffe3f1,#c98bb9)',pal:['#ffe3f1','#c98bb9','#f2dba0','#ffffff']},
+];
+const LOCAIS_ANIV=[{id:'Salão de festas',i:'building-2'},{id:'Casa ou sítio',i:'house'},{id:'Restaurante ou bar',i:'utensils-crossed'},{id:'Espaço ao ar livre',i:'trees'}];
+const MOMENTOS_ANIV=[['cake','Parabéns'],['sparkles','Entrada especial'],['clapperboard','Vídeo de homenagem'],['disc-3','Pista de dança'],['guitar','Show ao vivo'],['wine','Brinde'],['music','Valsa'],['gift','Lembrancinhas']];
+const faseIdade = n => n<13?'Festa infantil':n===15?'Debutante':n<18?'Adolescência':n===18?'Maioridade':(n%10===0?'Idade redonda':'Mais um ano incrível');
+const quem = () => lead.paraMim ? 'você' : esc(lead.aniversariante);
+
+const ANIV_FLOW=[
+  {lbl:'HORA DE COMEMORAR', render(w){
+    lead.paraMim=null; introHead(w,['cake','party-popper'],'Vai ter <span class="gold">festa!</span>','Decidir comemorar já é o primeiro passo, por isso a barra começa em <b class="gold">20%</b>. De quem é a festa?');
+    const name=h(`<input class="field" id="an" placeholder="Nome de quem faz aniversário" maxlength="30" value="${esc(lead.aniversariante||'')}">`);
+    const b=NEXT('Vamos montar a festa');
+    const chk=()=>b.disabled=!(lead.paraMim!=null && name.value.trim());
+    optList(w,[{id:'A festa é minha',i:'user-round'},{id:'É para alguém especial',i:'gift'}],'g2',v=>{ lead.paraMim=v==='A festa é minha'; lead.surpresa=!lead.paraMim; name.placeholder=lead.paraMim?'Seu nome':'Nome de quem faz aniversário'; chk(); });
+    w.appendChild(name); w.appendChild(b); name.oninput=chk; chk();
+    b.onclick=()=>{ lead.aniversariante=name.value.trim(); save(); next(); };
+  }},
+  {lbl:'A IDADE', render(w){
+    if(!lead.idade) lead.idade=30;
+    head(w,'FASE 1 · A IDADE','cake',lead.paraMim?'Quantos anos você vai fazer?':`Quantos anos ${esc(lead.aniversariante)} vai fazer?`);
+    w.insertAdjacentHTML('beforeend',`<div class="couple" style="margin-top:18px"><span class="ring">${I('cake')}</span></div>
+      <div class="gnum"><span id="ia"></span><small id="fi"></small></div>
+      <input type="range" id="r" min="1" max="100" step="1" value="${lead.idade}" aria-label="Idade">`);
+    const upd=v=>{ lead.idade=+v; w.querySelector('#ia').textContent=v+(v==1?' ano':' anos'); w.querySelector('#fi').textContent=faseIdade(+v); };
+    const r=w.querySelector('#r'); r.oninput=()=>upd(r.value); upd(lead.idade);
+    tip(w,'Do infantil aos 90 anos, a Domi tem <b>equipe treinada</b> para ajudar nas dúvidas e soluções, com <b>reuniões</b> para alinhar cada detalhe.',[
+      ['Dá para fazer festa surpresa?','Dá sim! A Domi combina tudo com quem organiza e mantém o segredo até a hora certa.'],
+      ['Vocês fazem festa de 15 anos?','Fazemos! Valsa, entrada especial e homenagens são a nossa especialidade.']]);
+    const b=NEXT(); b.onclick=()=>{save();next();}; w.appendChild(b);
+  }},
+  S_swipe({lbl:'O TEMA DA FESTA',k:'FASE 2 · O TEMA',icon:'palette',title:'Deem match no clima da festa',sub:'Arraste para a direita o que fez o coração bater mais forte.',
+    items:TEMAS,key:'temas',yesTxt:'Deu match com:',noTxt:'Nenhum? A gente cria um tema exclusivo.',btn:'Amei! Próximo',
+    tip:'Com base no clima escolhido, a Domi <b>indica fornecedores adequados ao perfil</b>: decoração, buffet, música e doces.',
+    qa:[['Dá para misturar temas?','Dá! Um jantar elegante com pista de balada no fim é sucesso garantido.']]}),
+  S_opts({lbl:'ONDE VAI SER',k:'FASE 3 · O LUGAR',icon:'map-pin',title:'Onde a festa acontece?',list:LOCAIS_ANIV,key:'local',tipAfter:true,
+    tip:'Na equipe da Domi temos <b>advogados que analisam os contratos</b> do espaço e dos fornecedores antes da assinatura.',
+    qa:[['Vocês ajudam a escolher o espaço?','Ajudamos: indicamos opções adequadas ao estilo e ao número de convidados.'],['Atendem fora de BH?','Conversa com a gente pelo WhatsApp que a Domi avalia o seu local.']]}),
+  S_date({lbl:'A DATA',k:'FASE 4 · A DATA',title:'Quando vai ser a festa?',no:'Ainda estamos decidindo',vagueQ:'Qual época combina mais?',vaguePrefix:'Previsão: ',
+    tip:'Com a Domi, você recebe um <b>aplicativo com checklist</b> de tudo o que precisa ser feito até o dia da festa.',
+    qa:[['Com quanto tempo de antecedência devo chamar a Domi?','Quanto antes, melhor para garantir os fornecedores. Mas chama mesmo se a festa estiver perto!']]}),
+  S_count({k:'FASE 5 · CONVIDADOS',title:'Quantas pessoas vão cantar parabéns?',key:'convidados',def:60,min:10,max:300,
+    tip:'30 dias antes, a Domi inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
+    qa:[['E se for surpresa?','A Domi conduz a confirmação de presença com discrição para ninguém estragar a surpresa.']]}),
+  S_susto({k:'SUSTO DO PLANEJAMENTO',icon:'siren',titulo:'Cadê a decoração?',
+    texto:'A decoração chegou com as cores erradas, o DJ está preso no trânsito e o buffet pergunta onde montar a mesa!',
+    eu:'Resolver tudo pelo celular, ainda de pijama',
+    falha:'Dez ligações depois, a festa começou atrasada e quem faz aniversário nem conseguiu se arrumar com calma.',
+    heroi:'A equipe Domi já tinha conferido tudo',
+    servico:'A Domi faz a <b>conferência da montagem</b>: buffet, decoração, DJ, banda e demais fornecedores, com <b>no mínimo 4 profissionais</b> no dia.',
+    qa:[['E se a festa passar do horário?','Fazemos o controle de horas extras dos fornecedores contratados.'],['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.']]}),
+  S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolha 3 momentos que não podem faltar',list:MOMENTOS_ANIV.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,max:3,
+    tip:'A Domi <b>coordena todos os momentos especiais</b>: parabéns, brinde, homenagens, valsa e tudo o que estiver no roteiro.',
+    qa:[['Quem chama a hora do parabéns?','A gente! Cuidamos do cronograma e chamamos cada pessoa no tempo certo.']]}),
+  S_gate({kicker:'A FESTA ESTÁ MONTADA!',title:()=>`O convite da festa de ${quem()} está pronto`,
+    pTitle:()=>'Festa '+(lead.temas[0]||'do Seu Jeito'),pIcons:['cake','party-popper','music','gift','sparkles'],pLine:()=>`${lead.idade} anos · ${lead.convidados} convidados`,defName:()=>lead.paraMim?lead.aniversariante:'',
+    ask:'Para quem a gente entrega o convite?'}),
+  S_result({lbl:'FESTA 100% MONTADA!', data(){
+    const t=TEMAS.find(x=>x.id===lead.temas[0]);
+    return {names:lead.aniversariante,title:`${lead.idade} anos · Festa ${t?t.id:'do Seu Jeito'}`,
+      icons:['cake',t?t.i:'party-popper',...lead.momentos.map(m=>iconOf(MOMENTOS_ANIV,m,'sparkles'))],
+      pal:t?t.pal:BRAND_PAL,
+      rows:[['calendar-days','Quando',lead.data],['map-pin','Onde',lead.local],['users','Convidados',lead.convidados+' pessoas'],['party-popper','Momentos',lead.momentos.join(', ')]],
+      h2:'Essa festa vai ficar na memória.',p:'Deixa a Domi cuidar de tudo, para ninguém perder um segundo da comemoração. <b class="gold">Amor aos detalhes</b>.',
+      msg:`Oi, Domi! Sou ${lead.nome} e montei ${lead.paraMim?'a minha festa de aniversário':'a festa de aniversário de '+lead.aniversariante} no jogo da Domi.\n\n`+lines([['Aniversariante',`${lead.aniversariante} (${lead.idade} anos)`],['Surpresa',lead.surpresa?'sim':''],['Tema',lead.temas.join(', ')||'a descobrir'],['Local',lead.local],['Data',lead.data],['Convidados','cerca de '+lead.convidados],['Momentos',lead.momentos.join(', ')]])+'\n\nQuero conversar sobre a festa!'};
+  }}),
+];
+
+/* =====================================================================
+   FLUXO 4 · CORPORATIVO
+   ===================================================================== */
+const TIPOS_CORP=[{id:'Confraternização de fim de ano',i:'party-popper'},{id:'Lançamento de produto',i:'rocket'},{id:'Convenção ou palestra',i:'presentation'},{id:'Premiação',i:'trophy'},{id:'Aniversário da empresa',i:'cake'},{id:'Workshop ou treinamento',i:'graduation-cap'}];
+const OBJ_CORP=[{id:'Integrar a equipe',i:'users-round'},{id:'Encantar clientes e parceiros',i:'handshake'},{id:'Celebrar resultados',i:'award'},{id:'Apresentar uma novidade',i:'megaphone'}];
+const ESTR_CORP=[['speaker','Palco, som e telão'],['coffee','Coffee break'],['utensils-crossed','Jantar ou buffet'],['qr-code','Credenciamento com QR Code'],['gift','Brindes'],['music','Banda ou DJ'],['trophy','Premiação no palco'],['camera','Foto e vídeo']];
+
+const CORP_FLOW=[
+  {lbl:'O PRIMEIRO PASSO', render(w){
+    introHead(w,['briefcase-business','sparkles'],'Um evento que a sua equipe <span class="gold">não esquece</span>','Decidir fazer bem feito já é meio caminho, por isso a barra começa em <b class="gold">20%</b>. Para quem é o evento?');
+    w.insertAdjacentHTML('beforeend',`<input class="field" id="em" placeholder="Nome da empresa" autocomplete="organization" maxlength="40" value="${esc(lead.empresa||'')}">
+      <input class="field" id="nm1" placeholder="Seu nome" autocomplete="name" maxlength="30" value="${esc(lead.nome||'')}">`);
+    const b=NEXT('Começar o planejamento'); w.appendChild(b);
+    const em=w.querySelector('#em'), nm=w.querySelector('#nm1'), chk=()=>b.disabled=!(em.value.trim()&&nm.value.trim()); em.oninput=nm.oninput=chk; chk();
+    b.onclick=()=>{ lead.empresa=em.value.trim(); lead.nome=nm.value.trim(); save(); next(); };
+  }},
+  S_opts({lbl:'O TIPO DE EVENTO',k:'FASE 1 · O EVENTO',icon:'calendar-heart',title:()=>'Que evento a '+esc(lead.empresa)+' vai fazer?',list:TIPOS_CORP,cls:'g2',key:'evento',tipAfter:true,
+    tip:'Começamos com um <b>questionário</b>, seguido de uma <b>reunião de briefing</b> para entender a empresa, o público e o objetivo.',
+    qa:[['A Domi faz evento de qualquer porte?','Conta pra gente o formato pelo WhatsApp que a Domi monta a equipe ideal.']]}),
+  S_opts({lbl:'O OBJETIVO',k:'FASE 2 · O OBJETIVO',icon:'target',title:'Se o evento der muito certo, o que acontece?',list:OBJ_CORP,key:'objetivo',tipAfter:true,
+    tip:'Com o objetivo claro, a Domi <b>indica fornecedores adequados ao perfil</b> do evento e do público.',
+    qa:[['E se a empresa já tiver fornecedores?','Sem problema: a Domi coordena todos eles no dia.']]}),
+  S_susto({k:'SUSTO DO PLANEJAMENTO #1',icon:'scroll-text',titulo:'Taxa surpresa no contrato!',
+    texto:'O contrato do espaço cobra uma taxa enorme por hora depois das 23h, e ninguém do financeiro viu…',
+    eu:'Assinar, depois a gente negocia',
+    falha:'O evento atrasou meia hora e a conta veio em dobro. Agora o financeiro quer explicações!',
+    heroi:'Os advogados da Domi pegaram a cláusula',
+    servico:'Na equipe da Domi temos <b>advogados que analisam os contratos dos fornecedores</b> e, no dia, fazemos o <b>controle de horas extras</b>.',
+    qa:[['A Domi negocia com os fornecedores?','A Domi analisa os contratos e alinha as condições com os fornecedores indicados.']]}),
+  S_count({lbl:'QUEM VAI PARTICIPAR',k:'FASE 3 · PARTICIPANTES',title:'Quantas pessoas vão participar?',key:'participantes',def:150,min:20,max:1000,unit:'participantes',btn:'Próximo',
+    tip:'A Domi disponibiliza <b>QR Code</b> para os convidados e orienta <b>portaria e seguranças</b> conforme a lista de presença.',
+    qa:[['E a confirmação de presença?','Fazemos o RSVP e, no fim, fechamos o número de participantes presentes com a portaria.']]}),
+  S_opts({lbl:'A ESTRUTURA',k:'FASE 4 · ESTRUTURA',icon:'layout-grid',title:'Escolha até 4 itens que não podem faltar',list:ESTR_CORP.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'estrutura',multi:true,max:4,
+    tip:'Seja qual for a estrutura, a Domi faz a <b>conferência da montagem</b>: buffet, decoração, som, banda e demais fornecedores.'}),
+  S_susto({k:'SUSTO DO PLANEJAMENTO #2',icon:'mic-off',titulo:'Microfone mudo!',
+    texto:'A diretoria sobe ao palco em 5 minutos, o microfone não funciona e o coffee break acabou antes da hora!',
+    eu:'Mandar mensagem no grupo e torcer',
+    falha:'O discurso começou no grito e metade da plateia nem ouviu. Não era essa a imagem que a empresa queria passar.',
+    heroi:'A equipe Domi já tinha testado tudo',
+    servico:'No dia, trabalhamos com <b>no mínimo 4 profissionais</b>: conferimos a montagem, coordenamos o buffet e <b>cada momento do roteiro</b>.',
+    qa:[['E as homenagens e premiações?','A Domi coordena todos os momentos especiais e chama cada pessoa no tempo certo.']]}),
+  S_date({lbl:'A DATA',k:'FASE 5 · A DATA',title:'Para quando é o evento?',no:'Ainda estamos definindo',vagueQ:'Qual a previsão?',vaguePrefix:'Previsão: ',
+    vague:[{id:'1º semestre',i:'sun'},{id:'2º semestre',i:'leaf'},{id:'Fim de ano',i:'party-popper'},{id:'Sem previsão',i:'cloud'}],
+    tip:'A empresa recebe um <b>aplicativo com checklist</b> de tudo o que precisa ser feito, e quando, até o evento.'}),
+  S_gate({kicker:'O EVENTO ESTÁ MONTADO!',title:()=>`O plano do evento da ${esc(lead.empresa)} está pronto`,
+    pTitle:()=>lead.evento,pIcons:['briefcase-business','presentation','users','trophy','sparkles'],pLine:()=>`${lead.participantes} participantes · ${lead.objetivo}`,
+    ask:'Para quem a gente envia o plano?',btn:'Abrir o plano do evento'}),
+  S_result({lbl:'EVENTO 100% MONTADO!', data(){
+    return {names:lead.empresa,title:lead.evento,
+      icons:[iconOf(TIPOS_CORP,lead.evento,'briefcase-business'),iconOf(OBJ_CORP,lead.objetivo,'target'),...lead.estrutura.map(m=>iconOf(ESTR_CORP,m,'sparkles'))].slice(0,6),
+      pal:BRAND_PAL,
+      rows:[['target','Objetivo',lead.objetivo],['calendar-days','Quando',lead.data],['users','Público',lead.participantes+' participantes'],['layout-grid','Estrutura',lead.estrutura.join(', ')]],
+      h2:'Um evento assim fala muito sobre a sua empresa.',p:'Deixa a Domi cuidar dos bastidores, para a equipe só aproveitar. <b class="gold">Amor aos detalhes</b>.',
+      msg:`Oi, Domi! Sou ${lead.nome}, da ${lead.empresa}, e montei nosso evento no jogo da Domi.\n\n`+lines([['Evento',lead.evento],['Objetivo',lead.objetivo],['Data',lead.data],['Participantes','cerca de '+lead.participantes],['Estrutura',lead.estrutura.join(', ')]])+'\n\nQuero conversar sobre o evento!'};
+  }}),
+];
+
+const FLOWS={casamento:CASAMENTO,bodas:BODAS_FLOW,aniversario:ANIV_FLOW,corporativo:CORP_FLOW};
+
+/* =====================================================================
+   IMAGEM PARA STORIES (1080×1920)
+   ===================================================================== */
+function svgImg(name,color,size){
+  return new Promise(res=>{
+    const s=I(name).replace('class="ic "','').replace('stroke="currentColor"',`stroke="${color}"`).replace('<svg ',`<svg width="${size}" height="${size}" `);
+    const img=new Image(); img.onload=()=>res(img); img.onerror=()=>res(null);
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+  });
+}
+function loadImg(src){ return new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; }); }
+function wrap(ctx,text,x,y,maxW,lh){ const words=String(text).split(' '); let line='',yy=y; for(const wd of words){ const t=line?line+' '+wd:wd; if(ctx.measureText(t).width>maxW&&line){ ctx.fillText(line,x,yy); line=wd; yy+=lh; } else line=t; } ctx.fillText(line,x,yy); return yy; }
+
+async function drawStory(r, withLogo){
+  const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const ctx=c.getContext('2d');
+  const g=ctx.createRadialGradient(W/2,0,50,W/2,500,1500); g.addColorStop(0,'#5b2a8f'); g.addColorStop(.5,'#431c6d'); g.addColorStop(1,'#1d0a33');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(242,219,160,.5)'; for(let i=0;i<90;i++){ ctx.globalAlpha=Math.random()*.6+.1; ctx.beginPath(); ctx.arc(Math.random()*W,Math.random()*H,Math.random()*3+1,0,7); ctx.fill(); } ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(214,173,85,.6)'; ctx.lineWidth=3; ctx.strokeRect(50,50,W-100,H-100); ctx.lineWidth=1; ctx.strokeRect(66,66,W-132,H-132);
+  if(withLogo){ const lg=await loadImg(CONFIG.LOGO); if(lg){ ctx.save(); ctx.beginPath(); ctx.roundRect?ctx.roundRect(W/2-200,110,400,400,60):ctx.rect(W/2-200,110,400,400); ctx.clip(); ctx.drawImage(lg,W/2-200,110,400,400); ctx.restore(); } }
+  ctx.textAlign='center';
+  ctx.font='italic 600 100px "Cormorant Garamond", serif'; const ny=wrap(ctx,r.names,W/2,736,900,104);
+  ctx.fillStyle='#fff'; ctx.font='600 80px "Cormorant Garamond", serif'; const yy=wrap(ctx,r.title,W/2,ny+144,900,86);
+  const ics=r.icons.slice(0,6), n=ics.length, gap=150, x0=W/2-(n-1)*gap/2, iy=yy+130;
+  for(let k=0;k<n;k++){ ctx.fillStyle='rgba(255,255,255,.1)'; ctx.strokeStyle='#d6ad55'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(x0+k*gap,iy,58,0,7); ctx.fill(); ctx.stroke();
+    const im=await svgImg(ics[k],'#f2dba0',60); if(im) ctx.drawImage(im,x0+k*gap-30,iy-30,60,60); }
+  r.pal.forEach((col,k)=>{ ctx.fillStyle=col; ctx.strokeStyle='#fff'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(W/2-120+k*80,iy+120,30,0,7); ctx.fill(); ctx.stroke(); });
+  ctx.textAlign='left'; let ry=iy+230;
+  r.rows.filter(x=>!x[3]&&x[2]).slice(0,4).forEach(([,k,v])=>{
+    if(ry>H-330) return;
+    ctx.fillStyle='#f2dba0'; ctx.font='800 34px "Nunito Sans", sans-serif'; ctx.fillText(k,150,ry);
+    ctx.fillStyle='#fff'; ctx.font='400 36px "Nunito Sans", sans-serif'; ry=wrap(ctx,String(v),390,ry,560,46)+76; });
+  ctx.textAlign='center'; ctx.fillStyle='#f2dba0'; ctx.font='italic 600 54px "Cormorant Garamond", serif'; ctx.fillText('Amor aos detalhes',W/2,H-215);
+  ctx.fillStyle='#cdbde6'; ctx.font='700 34px "Nunito Sans", sans-serif'; ctx.fillText('Monte o seu também  ·  @domicerimonial',W/2,H-150);
+  return c;
+}
+async function storyImage(r){
+  try{ await document.fonts.ready; }catch(e){}
+  let c=await drawStory(r,true), blob;
+  try{ blob=await new Promise((res,rej)=>{ try{ c.toBlob(b=>b?res(b):rej(),'image/png'); }catch(e){ rej(e); } }); }
+  catch(e){ c=await drawStory(r,false); blob=await new Promise(res=>c.toBlob(res,'image/png')); } // arquivo local: logo pode "sujar" o canvas
+  const file=new File([blob],'domi-'+lead.tipo.toLowerCase()+'.png',{type:'image/png'});
+  track(lead.tipo+'_imagem_stories');
+  if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Montei com a Domi',text:'Montei a minha celebração com a @domicerimonial'}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+/* =====================================================================
+   EFEITOS
+   ===================================================================== */
+function confetti(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; const cols=['#f2dba0','#d6ad55','#fff','#c9a0ff','#ff9ec4']; for(let i=0;i<70;i++){ const c=document.createElement('i'); c.className='confetti'; c.style.left=Math.random()*100+'%'; c.style.background=cols[i%cols.length]; c.style.animationDuration=(2+Math.random()*2.5)+'s'; c.style.animationDelay=Math.random()*.8+'s'; c.style.borderRadius=i%3?'2px':'50%'; $('#app').appendChild(c); setTimeout(()=>c.remove(),5200); } }
+(function sparkles(){ const cv=$('#sparkles'), ctx=cv.getContext('2d'); let W,H,P=[];
+  const rs=()=>{ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; P=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,s:Math.random()*.3+.08,t:Math.random()*6})); };
+  rs(); addEventListener('resize',rs);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  (function loop(){ ctx.clearRect(0,0,W,H); P.forEach(p=>{ p.y-=p.s; p.t+=.03; if(p.y<-5){p.y=H+5;p.x=Math.random()*W;} ctx.globalAlpha=.4+.4*Math.sin(p.t); ctx.fillStyle='#f2dba0'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); }); requestAnimationFrame(loop); })();
+})();
+
+$('#back').innerHTML=I('chevron-left'); $('#back').onclick=back;
+steps=[DOOR]; go(0);
+</script>
+</body>
+</html>
