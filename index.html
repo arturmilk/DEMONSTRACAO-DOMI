@@ -13,7 +13,7 @@
 <!-- Lucide Icons (versão fixada) -->
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <style>
-/* ===== Identidade Domi (cores tiradas do PDF de apresentação) ===== */
+/* ===== Identidade Domi Cerimonial (cores tiradas do PDF de apresentação) ===== */
 :root{
   --roxo:#431c6d;--roxo2:#5b2a8f;--roxo3:#2a1046;--roxo4:#1d0a33;
   --ouro:#d6ad55;--ouro2:#f2dba0;--ouro3:#a97b28;
@@ -110,7 +110,7 @@ select.field option{color:#222}
 .opt .chk{margin-left:auto;font-size:18px;color:var(--ouro2);opacity:0;transition:.2s}
 .opt.sel .chk{opacity:1}
 
-/* Dica da Domi */
+/* Dica da Domi Cerimonial */
 .tip{margin-top:10px;display:flex;flex-direction:column-reverse;align-items:center;animation:in .5s var(--ease) both}
 .tip .carla{position:relative;margin-top:2px;height:244px;width:100%;display:flex;justify-content:center}
 .tip .carla::before{content:'';position:absolute;left:50%;top:10%;height:82%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,219,160,.3),transparent)}
@@ -149,7 +149,16 @@ select.field option{color:#222}
 .qa details p{color:var(--suave);font-size:13px;margin:4px 0 0 24px}
 
 /* Swipe */
-.deck{position:relative;height:340px;margin-top:10px}
+.deckwrap{position:relative;display:flex;align-items:flex-end;margin-top:10px}
+.deck{position:relative;z-index:1;flex:1;height:340px}
+.presenter{position:relative;z-index:2;flex:none;width:112px;height:340px;pointer-events:none}
+.presenter img{position:absolute;right:-14px;bottom:-6px;width:176px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);animation:carlaIn .55s var(--ease) both,carlaBob 3.2s ease-in-out infinite .55s}
+.dmy{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:8px}
+.dmy .field{padding:12px 10px}
+.dmy.bad .field{border-color:var(--no)}
+.outros{margin-top:8px}
+.outros textarea{resize:none;height:76px;line-height:1.4;font-size:15px;margin-top:0}
+.outros .cnt{font-size:11px;color:var(--suave);text-align:right;margin-top:3px}
 .card{position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.45);touch-action:none;cursor:grab;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid rgba(255,255,255,.3)}
 .card .art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:96px}
 .card .art::before{content:"";position:absolute;inset:0;opacity:.25;background:radial-gradient(circle at 20% 15%,#fff 0 2px,transparent 3px) 0 0/38px 38px}
@@ -172,20 +181,16 @@ select.field option{color:#222}
 @keyframes shake{20%,60%{transform:translateX(-8px) rotate(-1deg)}40%,80%{transform:translateX(8px) rotate(1deg)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,112,136,.55)}70%{box-shadow:0 0 0 16px rgba(255,112,136,0)}}
 .alarm .big{width:60px;height:60px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);font-size:30px}
-.alarm h3{font-family:'Cormorant Garamond',serif;font-size:30px;margin:4px 0 2px}
+.alarm h3{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.05;margin:6px 0 4px}
 .alarm.done{padding:8px 14px;animation:none;opacity:.75}
 .alarm.done .big,.alarm.done p{display:none}
 .alarm.done h3{font-size:22px;margin:0;text-decoration:line-through;text-decoration-thickness:2px}
-.alarm p{font-size:15px;line-height:1.45}
+.alarm p{font-size:17px;line-height:1.45}
 .fail{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.45;animation:in .4s both;display:flex;gap:10px}
 .fail .ic{font-size:22px;color:var(--no);margin-top:1px}
 .hero{text-align:center;margin-top:10px;animation:in .5s both}
-.team{display:flex;justify-content:center}
-.team span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:var(--roxo3);font-size:18px;border:2px solid var(--roxo);margin-left:-10px;animation:pop .45s var(--ease) both}
-.team span:first-child{margin-left:0}
-.team span:nth-child(2){animation-delay:.08s}.team span:nth-child(3){animation-delay:.16s}.team span:nth-child(4){animation-delay:.24s}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.hero h3{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.1;color:var(--ouro2);margin-top:4px}
+.hero h3{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.08;color:var(--ouro2);margin-top:4px}
+.susto .bubble p{font-size:16px}
 
 /* Convidados */
 .hall{position:relative;height:118px;margin-top:10px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(214,173,85,.4);overflow:hidden}
@@ -193,7 +198,7 @@ select.field option{color:#222}
 .hall .lights .ic{animation:twinkle 1.8s ease-in-out infinite}
 .hall .lights .ic:nth-child(even){animation-delay:.9s}
 @keyframes twinkle{50%{opacity:.3}}
-.guest{position:absolute;font-size:17px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform:scale(0)}
+.guest{position:absolute;font-size:17px;margin:-8.5px 0 0 -8.5px;line-height:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform:scale(0)}
 .guest.on{transform:scale(1)}
 .gnum{text-align:center;font-family:'Cormorant Garamond',serif;font-size:50px;color:var(--ouro2);margin-top:6px;line-height:1;font-weight:600}
 .gnum small{display:block;font-family:'Nunito Sans',sans-serif;font-size:15px;line-height:1.5;color:var(--suave);font-weight:400;margin-top:2px}
@@ -254,7 +259,7 @@ const CONFIG = {
   LEAD_ENDPOINT: '',
   LOGO: 'assets/logo-domi.jpg',
   MONO: 'assets/monograma.jpg',
-  // Carla, dona da Domi, fala as dicas. Troque a ilustração por uma foto real (quadrada) quando tiver.
+  // Carla, dona da Domi Cerimonial, fala as dicas. Troque a ilustração por uma foto real (quadrada) quando tiver.
   CARLA: { nome: 'Carla', sprites: {
     'boas-vindas':  'assets/carla/boas-vindas.webp',
     'planejamento': 'assets/carla/planejamento.webp',
@@ -305,7 +310,7 @@ const FORMATOS = [
   {id:'Mini wedding',             i:'wine'},
   {id:'Destination / praia',      i:'tree-palm'},
 ];
-const MOMENTOS = [['music','Valsa'],['wine','Brinde'],['flower-2','Buquê'],['clapperboard','Clipe'],['mic','Homenagens'],['guitar','Show ao vivo'],['flower','Chuva de pétalas'],['cake-slice','Corte do bolo']];
+const MOMENTOS = [['music','Valsa'],['wine','Brinde'],['flower-2','Buquê'],['mic','Homenagens'],['guitar','Show ao vivo'],['flower','Chuva de pétalas'],['cake-slice','Corte do bolo'],['clapperboard','Making Of'],['shirt','Assessoria de vestir'],['smartphone','Trend']];
 const PREOC = [['handshake','Escolher fornecedores certos'],['hourglass','Falta de tempo para organizar'],['zap','Imprevistos no grande dia'],['users-round','Palpites da família'],['clipboard-list','Controlar convidados e confirmações']];
 
 /* =====================================================================
@@ -354,7 +359,8 @@ function track(ev){ (window.dataLayer=window.dataLayer||[]).push({event:'domi_jo
 
 /* Envia o lead ao servidor ANTES de abrir o WhatsApp (o navegador do Instagram pode perder o estado) */
 async function sendLead(){
-  save(); console.log('[Domi lead]', lead);
+  for(const k in lead) if(/Outros$/.test(k)){ const r=textoNatural(lead[k]); if(r.ok) lead[k]=r.t; else delete lead[k]; }
+  save(); console.log('[Domi Cerimonial lead]', lead);
   if(!CONFIG.LEAD_ENDPOINT) return true;
   try{
     await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)});
@@ -362,10 +368,10 @@ async function sendLead(){
   }catch(e){ console.warn('Falha ao enviar lead',e); return false; }
 }
 
-/* Dica da Domi: a Carla fala em um balão, com "Saber mais" */
+/* Dica da Domi Cerimonial: a Carla fala em um balão, com "Saber mais" */
 const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* pose: boas-vindas | planejamento | escolhas | celebracao (sprites em assets/carla/) */
-function tip(parent, texto, qas, pose='planejamento', titulo='Dica da Domi'){
+function tip(parent, texto, qas, pose='planejamento', titulo='Dica da Domi Cerimonial'){
   const C = CONFIG.CARLA;
   const el = h(`<div class="tip pose-${pose}">
     <div class="carla"><img src="${C.sprites[pose]||C.sprites.planejamento}" alt="${C.nome}, da Domi Cerimonial"></div>
@@ -384,7 +390,8 @@ function tip(parent, texto, qas, pose='planejamento', titulo='Dica da Domi'){
 
 /* Swipe estilo "match" */
 function swipeDeck(parent, items, onDone){
-  const deck = h('<div class="deck"></div>'); parent.appendChild(deck);
+  const wrapD = h(`<div class="deckwrap"><div class="deck"></div><div class="presenter" aria-hidden="true"><img src="${CONFIG.CARLA.sprites.escolhas}" alt=""></div></div>`);
+  parent.appendChild(wrapD); const deck = wrapD.querySelector('.deck');
   const btns = h(`<div class="sw-btns"><button class="no" aria-label="Não é a gente">${I('x')}</button><button class="yes" aria-label="Amei">${I('heart')}</button></div>`);
   parent.appendChild(btns);
   const yes=[], no=[];
@@ -403,7 +410,7 @@ function swipeDeck(parent, items, onDone){
     (dir>0?yes:no).push(c._it.id);
     c.style.transition='transform .45s ease, opacity .45s'; c.style.transform=`translate(${dir*520}px,-40px) rotate(${dir*28}deg)`; c.style.opacity=0;
     idx++; restack();
-    if(idx>=cards.length) setTimeout(()=>{ deck.remove(); btns.remove(); onDone(yes,no); },380);
+    if(idx>=cards.length) setTimeout(()=>{ wrapD.remove(); btns.remove(); onDone(yes,no); },380);
   }
   btns.querySelector('.yes').onclick=()=>fly(1); btns.querySelector('.no').onclick=()=>fly(-1);
   cards.forEach(c=>{
@@ -422,18 +429,33 @@ function susto(w, cfg){
   w.innerHTML = `<div class="step-k">${I('triangle-alert')}${cfg.k}</div>
     <div class="alarm"><div class="big">${I(cfg.icon)}</div><h3>${cfg.titulo}</h3><p>${cfg.texto}</p></div>
     <div class="opts" id="so"><button class="opt" data-a="eu"><span class="e">${I('frown')}</span><span>${cfg.eu}</span></button>
-    <button class="opt" data-a="domi"><span class="e">${I('phone-call')}</span><span>Chamar a Domi!</span></button></div><div id="sr"></div>`;
+    <button class="opt" data-a="domi"><span class="e">${I('history')}</span><span>Voltar no tempo e contratar a Domi Cerimonial</span></button></div><div id="sr"></div>`;
   w.querySelectorAll('#so .opt').forEach(b=>b.onclick=()=>{
     track('susto_'+b.dataset.a);
     w.querySelector('#so').remove(); w.querySelector('.alarm').classList.add('done'); const r=w.querySelector('#sr');
     if(b.dataset.a==='eu') r.appendChild(h(`<div class="fail">${I('circle-x')}<span>${cfg.falha}</span></div>`));
     setTimeout(()=>{
-      r.appendChild(h(`<div class="hero"><div class="team">${['user-round','user-round','user-round','user-round'].map(x=>`<span>${I(x)}</span>`).join('')}</div><h3>${cfg.heroi}</h3></div>`));
+      r.appendChild(h(`<div class="hero"><h3>${cfg.heroi}</h3></div>`));
       tip(r, cfg.servico, cfg.qa);
       const bt=h(`<button class="btn">Ufa! Continuar ${I('arrow-right')}</button>`); bt.onclick=next; r.appendChild(bt);
       r.scrollIntoView({behavior:'smooth',block:'start'});
     }, b.dataset.a==='eu'?1100:200);
   });
+}
+
+/* Texto livre ("Outros"): só frases em linguagem natural, até 150 caracteres.
+   A mesma regra roda de novo em sendLead() antes de qualquer envio;
+   quem receber o lead no servidor (LEAD_ENDPOINT) deve repetir esta checagem. */
+const TXT_MAX=150;
+function textoNatural(raw){
+  const t=String(raw||'').normalize('NFC').replace(/\s+/g,' ').trim();
+  if(!t) return {ok:false,t,msg:'Conta pra gente com as suas palavras.'};
+  if(t.length>TXT_MAX) return {ok:false,t,msg:'Use até 150 caracteres.'};
+  if(!/^[\p{L}\p{M}\p{N} .,!?:'"()%\-–—\/]+$/u.test(t)) return {ok:false,t,msg:'Use só letras, números e pontuação simples.'};
+  const letras=(t.match(/\p{L}/gu)||[]).length, semEspaco=t.replace(/ /g,'').length;
+  const codigo=/(https?:|www\.|\/\/|--|[\p{L}\p{N}_]\(|\)\s*\{|\)\.\p{L}|\.[a-z]{2,4}\b(?!\s)|\b(function|return|const|var|let|eval|script|select|insert|update|delete|drop|from|where|null|undefined|true|false)\b)/iu;
+  if(letras<3 || letras/semEspaco<.6 || codigo.test(t) || /(\S)\1{4,}/u.test(t)) return {ok:false,t,msg:'Escreva uma frase normal, sem códigos ou links.'};
+  return {ok:true,t};
 }
 
 function optList(w, list, cls, onPick, multi, max){
@@ -471,9 +493,17 @@ function S_date(c){ return {lbl:c.lbl||'A DATA', render(w){
   optList(w,[{id:yes,i:'calendar-days'},{id:c.no||'Ainda estamos sonhando',i:'cloud'}],'g2',v=>{
     area.innerHTML='';
     if(v===yes){
-      const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'], y=new Date().getFullYear();
-      area.innerHTML=`<div style="display:flex;gap:10px"><select class="field" id="m" aria-label="Mês">${meses.map(m=>`<option>${m}</option>`).join('')}</select>
-        <select class="field" id="y" aria-label="Ano">${[y,y+1,y+2,y+3].map(a=>`<option${a===y+1?' selected':''}>${a}</option>`).join('')}</select></div>`;
+      const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+      const hoje=new Date(), y=hoje.getFullYear(), def=lead._dmy||[hoje.getDate(),hoje.getMonth()+1,y+1];
+      area.innerHTML=`<div class="dmy"><select class="field" id="dd" aria-label="Dia">${Array.from({length:31},(_,k)=>`<option value="${k+1}"${k+1===def[0]?' selected':''}>${k+1}</option>`).join('')}</select>
+        <select class="field" id="mm" aria-label="Mês">${meses.map((m,k)=>`<option value="${k+1}"${k+1===def[1]?' selected':''}>${m}</option>`).join('')}</select>
+        <select class="field" id="yy" aria-label="Ano">${[0,1,2,3,4,5].map(k=>`<option${y+k===def[2]?' selected':''}>${y+k}</option>`).join('')}</select></div>`;
+      const dd=area.querySelector('#dd'), mm=area.querySelector('#mm'), yy=area.querySelector('#yy'), box=area.firstChild;
+      const chk=()=>{ const fim=new Date(+yy.value,+mm.value,0).getDate();
+        [...dd.options].forEach(o=>o.disabled=+o.value>fim); if(+dd.value>fim) dd.value=fim;
+        const d0=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()), passado=new Date(+yy.value,+mm.value-1,+dd.value)<d0;
+        box.classList.toggle('bad',passado); ok.disabled=passado; };
+      dd.onchange=mm.onchange=yy.onchange=chk; setTimeout(chk);
     } else {
       area.appendChild(h(`<p class="lead" style="margin-top:14px">${c.vagueQ||'Qual estação combina com vocês?'}</p>`));
       optList(area,c.vague||SEASONS,'g2',s=>{ lead.data=(c.vaguePrefix||'Sonhando: ')+s; ok.disabled=false; });
@@ -483,7 +513,10 @@ function S_date(c){ return {lbl:c.lbl||'A DATA', render(w){
     w.appendChild(ok);
   });
   w.appendChild(area); w.appendChild(ok);
-  ok.onclick=()=>{ const m=w.querySelector('#m'); if(m) lead.data=m.value+'/'+w.querySelector('#y').value; save(); next(); };
+  ok.onclick=()=>{ const d=w.querySelector('#dd');
+    if(d){ const p=n=>String(n).padStart(2,'0'), m=w.querySelector('#mm').value, a=w.querySelector('#yy').value;
+      lead._dmy=[+d.value,+m,+a]; lead.data=`${p(d.value)}/${p(m)}/${a}`; }
+    save(); next(); };
 }}; }
 
 /* Swipe de cards */
@@ -503,32 +536,56 @@ function S_opts(c){ return {lbl:c.lbl, render(w){
   head(w,c.k,c.icon,call(c.title),c.sub);
   const b=NEXT(c.btn); b.disabled=true;
   if(c.multi) lead[c.key]=[];
-  optList(w,c.list,c.cls||'',v=>{
-    lead[c.key]=v; b.disabled = c.multi ? v.length<1 : false;
+  const OUT='Outros'; let txt=null, txtOk=false;
+  const list=c.outros?[...c.list,{id:OUT,i:'pencil-line'}]:c.list;
+  const estado=v=>{ const temOut=c.multi?v.includes(OUT):v===OUT;
+    b.disabled = (c.multi ? v.length<1 : false) || (temOut && !txtOk); };
+  optList(w,list,c.cls||'',v=>{
+    lead[c.key]=c.multi?v.filter(x=>x!==OUT):(v===OUT?'':v);
+    if(c.outros){ const temOut=c.multi?v.includes(OUT):v===OUT;
+      if(temOut && !txt){
+        txt=h(`<div class="outros"><textarea class="field" maxlength="${TXT_MAX}" placeholder="Conta pra gente com as suas palavras" aria-label="Outros"></textarea><div class="err"></div></div>`);
+        box.after(txt); const ta=txt.querySelector('textarea'), er=txt.querySelector('.err');
+        ta.oninput=()=>{ const r=textoNatural(ta.value); txtOk=r.ok; lead[c.key+'Outros']=r.ok?r.t:'';
+          er.innerHTML=(ta.value.trim()&&!r.ok)?I('circle-alert')+r.msg:`<span style="margin-left:auto">${ta.value.length}/${TXT_MAX}</span>`;
+          estado(c.multi?[...lead[c.key],...(txt?[OUT]:[])]:OUT); };
+        ta.oninput(); setTimeout(()=>ta.focus(),50);
+      } else if(!temOut && txt){ txt.remove(); txt=null; txtOk=false; delete lead[c.key+'Outros']; }
+    }
+    estado(v);
     if(c.tip && c.tipAfter && !w.querySelector('.tip')) tip(w,c.tip,c.qa,'escolhas');
     w.appendChild(b);
-  }, c.multi, c.max);
+  }, c.multi, c.max||Infinity);
+  const box=w.querySelector('.opts');
   if(c.tip && !c.tipAfter) tip(w,c.tip,c.qa,'escolhas');
   w.appendChild(b); b.onclick=()=>{save();next();};
 }}; }
 
 /* Contador de pessoas (salão que enche) */
 function S_count(c){ return {lbl:c.lbl||'QUEM VAI CELEBRAR', render(w){
+  const MIN=40, MAX=400, cap=v=>+v>=MAX?MAX+'+':+v;   // 40 a 400+ pessoas
   if(lead[c.key]==null) lead[c.key]=c.def;
+  const v0=Math.min(MAX,Math.max(MIN,parseInt(lead[c.key])||c.def));
   head(w,c.k,'users',c.title);
   w.insertAdjacentHTML('beforeend',`<div class="hall"><div class="lights">${I('sparkle').repeat(7)}</div></div>
-  <div class="gnum">${lead[c.key]}<small>${c.unit||'convidados'}</small></div>
-  <input type="range" min="${c.min}" max="${c.max}" step="${c.step||10}" value="${lead[c.key]}" aria-label="Quantidade de ${c.unit||'convidados'}">`);
+  <div class="gnum">${cap(v0)}<small>${c.unit||'convidados'}</small></div>
+  <input type="range" min="${MIN}" max="${MAX}" step="10" value="${v0}" aria-label="Quantidade de ${c.unit||'convidados'}">`);
   const hall=w.querySelector('.hall'), cols=['#f2dba0','#e7e4ee','#ff9ec4','#c9a0ff','#7ee2b8','#ffd08a'], ics=['user-round','user-round','user','user-round'];
-  const dots=[]; for(let i=0;i<60;i++){ const g=h(`<span class="guest">${I(ics[i%ics.length])}</span>`); g.style.color=cols[i%cols.length]; g.style.left=(5+Math.random()*88)+'%'; g.style.top=(22+Math.random()*66)+'%'; hall.appendChild(g); dots.push(g); }
-  const upd=v=>{ lead[c.key]=+v; w.querySelector('.gnum').firstChild.textContent=v; const n=Math.max(1,Math.round(v/c.max*60)); dots.forEach((d,i)=>d.classList.toggle('on',i<n)); };
-  const r=w.querySelector('input[type=range]'); r.oninput=()=>upd(r.value); setTimeout(()=>upd(lead[c.key]),100);
+  /* grade 15×4; a ordem de entrada pega sempre o lugar mais longe dos já ocupados,
+     então os bonequinhos se espalham pelo salão antes de apertar */
+  const COLS=15, ROWS=4, livres=[]; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) livres.push([x,y]);
+  const ordem=[livres.splice(Math.floor(Math.random()*livres.length),1)[0]];
+  while(livres.length){ let bi=0,bd=-1; livres.forEach((p,i)=>{ let d=Infinity; for(const q of ordem){ const e=((p[0]-q[0])*1.1)**2+(p[1]-q[1])**2; if(e<d) d=e; } d+=Math.random()*.01; if(d>bd){bd=d;bi=i;} }); ordem.push(livres.splice(bi,1)[0]); }
+  const dots=ordem.map(([x,y],i)=>{ const g=h(`<span class="guest">${I(ics[i%ics.length])}</span>`); g.style.color=cols[i%cols.length];
+    g.style.left=(3.5+(x+.5)/COLS*93+(Math.random()-.5)*2.4)+'%'; g.style.top=(30+(y+.5)/ROWS*62+(Math.random()-.5)*5)+'%'; hall.appendChild(g); return g; });
+  const upd=v=>{ lead[c.key]=cap(v); w.querySelector('.gnum').firstChild.textContent=cap(v); const n=Math.max(1,Math.round(+v/MAX*dots.length)); dots.forEach((d,i)=>d.classList.toggle('on',i<n)); };
+  const r=w.querySelector('input[type=range]'); r.oninput=()=>upd(r.value); setTimeout(()=>upd(v0),100);
   tip(w,c.tip,c.qa);
   const b=NEXT(c.btn||'Que festa! Próximo'); b.onclick=()=>{save();next();}; w.appendChild(b);
 }}; }
 
 /* Susto do planejamento */
-function S_susto(c){ return {lbl:'SUSTO DO PLANEJAMENTO!', render(w){ susto(w,c); }}; }
+function S_susto(c){ return {lbl:'SUSTO DO PLANEJAMENTO!', render(w){ w.classList.add('susto'); susto(w,c); }}; }
 
 /* Gate: pede nome + WhatsApp para liberar o resultado */
 function S_gate(c){ return {lbl:c.lbl||'SEU CONVITE ESTÁ PRONTO', render(w){
@@ -564,7 +621,7 @@ function S_result(c){ return {lbl:c.lbl, noBack:true, render(w){
   const a=h(`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATS}?text=${encodeURIComponent(r.msg)}">${I('message-circle')} Chamar no WhatsApp</a>`);
   a.onclick=()=>track(lead.tipo+'_clique_whatsapp');
   const fim={Casamento:'celebracao',Bodas:'celebracao'}[lead.tipo]||'escolhas';
-  tip(w, `<b>${r.h2}</b> Me chama no WhatsApp: as suas respostas já vão escritas e a gente continua daqui.`, null, fim, 'Recado da Carla');
+  tip(w, `<b>${r.h2}</b> Me chama no WhatsApp e a gente marca a nossa reunião inicial.`, null, fim, 'Recado da Carla');
   const row=h(`<div class="row2"><button class="btn silver icon" aria-label="Salvar imagem para os Stories" title="Imagem para os Stories">${I('download')}</button><button class="btn ghost icon" aria-label="Jogar de novo" title="Jogar de novo">${I('rotate-ccw')}</button></div>`);
   row.prepend(a); w.appendChild(row);
   const [st,ag]=row.querySelectorAll('button');
@@ -591,7 +648,7 @@ const DOOR={pct:0, render(w){
       <div class="em"><span>${I(d[1])}</span></div><div class="name">${d[2]}</div></button>`).join('')}
   </div>
   <p class="slogan">Transformamos sonhos em realidade...</p>`;
-  const oi=tip(w,'Oi, eu sou a <b>Carla</b>, da Domi! Escolha uma porta e monte a sua celebração em poucos minutos. Eu acompanho você em cada passo.',null,'boas-vindas','Boas-vindas');
+  const oi=tip(w,'Oi, eu sou a <b>Carla</b>, da Domi Cerimonial! Escolha uma porta e monte a sua celebração em poucos minutos. Eu acompanho você em cada passo.',null,'boas-vindas','Boas-vindas');
   oi.classList.add('hello'); w.insertBefore(oi, w.querySelector('.doors'));
   w.querySelectorAll('.door').forEach(d=>d.onclick=()=>{
     if(w._busy) return; w._busy=true;
@@ -621,54 +678,53 @@ const CASAMENTO=[
     b.onclick=()=>{ lead.nome1=n1.value.trim(); lead.nome2=n2.value.trim(); save(); next(); };
   }},
   S_date({lbl:'O GRANDE DIA',k:'FASE 1 · O DIA',title:()=>`${esc(lead.nome1)} &amp; ${esc(lead.nome2)}, quando vai ser?`,
-    tip:'Com a Domi, vocês recebem um <b>aplicativo com checklist</b> de tudo o que precisa ser feito, e quando, até a data do casamento.',
-    qa:[['Preciso já ter a data para chamar a Domi?','Não! Muitos casais chegam ainda escolhendo. A gente ajuda a pensar data, estação e espaço juntos.'],
+    tip:'Com a Domi Cerimonial, vocês recebem um <b>aplicativo com checklist</b> de tudo o que precisa ser feito, e quando, até a data do casamento.',
+    qa:[['Preciso já ter a data para chamar a Domi Cerimonial?','Não! Muitos casais chegam ainda escolhendo. A gente ajuda a pensar data, estação e espaço juntos.'],
         ['Como funciona o aplicativo?','Ele traz o passo a passo do planejamento com prazos, para vocês nunca se perderem no que vem a seguir.']]}),
   S_swipe({lbl:'O ESTILO DE VOCÊS',k:'FASE 2 · DECORAÇÃO',icon:'palette',title:'Deem match no estilo de vocês',sub:'Não precisa saber o nome de nada: é só sentir.',
-    items:ESTILOS,key:'estilos',keyNo:'estilosNao',yesTxt:'Vocês deram match com:',noTxt:'Exigentes, hein? A Domi adora um desafio.',btn:'Amei! Próximo',
-    tip:'Com base no estilo de vocês, a Domi <b>indica fornecedores adequados ao perfil</b> do casal: decoração, flores, buffet, música.',
+    items:ESTILOS,key:'estilos',keyNo:'estilosNao',yesTxt:'Vocês deram match com:',noTxt:'Exigentes, hein? A Domi Cerimonial adora um desafio.',btn:'Amei! Próximo',
+    tip:'Com base no estilo de vocês, a Domi Cerimonial <b>indica fornecedores adequados ao perfil</b> do casal: decoração, flores, buffet, música e muitos outros fornecedores para o planejamento do seu casamento.',
     qa:[['E se a gente não souber o estilo ainda?','Normal! Começamos com um questionário e uma reunião de briefing para descobrir juntos o que tem a cara de vocês.'],
         ['Posso misturar estilos?','Pode e deve. Os casamentos mais lindos costumam ter um pouco de cada sonho.']]}),
   S_susto({k:'SUSTO DO PLANEJAMENTO #1',icon:'scroll-text',titulo:'Cláusula escondida!',
     texto:'O contrato do espaço tem uma multa enorme escondida na página 7, em letra miudinha…',
     eu:'Assinar assim mesmo, deve estar tudo bem',
     falha:'Opa… vocês assinaram sem ler e a multa veio junto. Calma: vamos voltar no tempo e chamar quem entende.',
-    heroi:'Os advogados da Domi leram tudo antes!',
-    servico:'Na equipe da Domi temos <b>advogados que analisam os contratos dos fornecedores</b>, para vocês não caírem em armadilhas.',
-    qa:[['Vocês leem todos os contratos?','Sim, os contratos com fornecedores passam pela análise da nossa equipe antes da assinatura.'],['E as reuniões?','A Domi marca reuniões de suporte com o casal ao longo do planejamento: vocês nunca ficam sozinhos.']]}),
+    heroi:'Os advogados da Domi Cerimonial leram tudo antes!',
+    servico:'Na equipe da Domi Cerimonial temos <b>advogados que analisam os contratos dos fornecedores</b>, para vocês não caírem em armadilhas.',
+    qa:[['Vocês leem todos os contratos?','Sim, os contratos com fornecedores passam pela análise da nossa equipe antes da assinatura.'],['E as reuniões?','A Domi Cerimonial marca reuniões de suporte com o casal ao longo do planejamento: vocês nunca ficam sozinhos.']]}),
   S_swipe({lbl:'O LOOK DO SIM',k:'FASE 3 · O LOOK',icon:'sparkles',title:'Qual look faz o coração disparar?',sub:'Deslizem nos looks: vale para os dois!',
     items:TRAJES,key:'trajes',yesTxt:'Looks favoritos:',noTxt:'Ainda procurando o look perfeito? A gente ajuda!',
-    tip:'No grande dia, a Domi <b>recebe quem vai entrar</b>, ajuda a descer do carro e cuida do <b>vestido, véu e buquê</b> antes da entrada.',
-    qa:[['Quem arruma a cauda na hora da entrada?','A equipe Domi: posicionamos vestido e véu e orientamos sobre o buquê para a entrada ficar perfeita.'],
+    tip:'No grande dia, a Domi Cerimonial <b>recebe quem vai entrar</b>, ajuda a descer do carro e cuida do <b>vestido, véu e buquê</b> antes da entrada.',
+    qa:[['Quem arruma a cauda na hora da entrada?','A equipe Domi Cerimonial: posicionamos vestido e véu e orientamos sobre o buquê para a entrada ficar perfeita.'],
         ['E os padrinhos e pajens?','Orientamos pais, padrinhos, damas e pajens sobre o cortejo e o lugar de cada um.']]}),
   S_opts({lbl:'ONDE VAI SER',k:'FASE 4 · O LUGAR',icon:'map-pin',title:'Onde vocês se imaginam dizendo SIM?',list:FORMATOS,key:'formato',tipAfter:true,
-    tip:'Seja onde for, a Domi faz a <b>conferência da montagem</b>: buffet, decoração, DJ, banda e todos os fornecedores.',
-    qa:[['Vocês atendem fora de BH?','Conversa com a gente pelo WhatsApp que a Domi avalia o seu local e formato.'],['E a cerimônia religiosa?','Orientamos todos conforme as normas e o protocolo da celebração.']]}),
-  S_count({k:'FASE 5 · CONVIDADOS',title:'Quantas pessoas vão celebrar com vocês?',key:'convidados',def:120,min:20,max:300,
-    tip:'30 dias antes, a Domi inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
+    tip:'Seja onde for, a Domi Cerimonial faz a <b>conferência da montagem</b>: buffet, decoração, DJ, banda e todos os fornecedores.',
+    qa:[['Vocês atendem fora de BH?','Conversa com a gente pelo WhatsApp que a Domi Cerimonial avalia o seu local e formato.'],['E a cerimônia religiosa?','Orientamos todos conforme as normas e o protocolo da celebração.']]}),
+  S_count({k:'FASE 5 · CONVIDADOS',title:'Quantas pessoas vão celebrar com vocês?',key:'convidados',def:120,
+    tip:'30 dias antes, a Domi Cerimonial inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
     qa:[['E na porta da festa?','Orientamos manobristas, seguranças e portaria conforme a lista de presença ou convite individual.'],['E o site do casamento?','O casal ganha 3 sites de casamento com um ano grátis e melhores taxas.']]}),
   S_susto({k:'SUSTO DO PLANEJAMENTO #2',icon:'siren',titulo:'Pânico na festa!',
     texto:'O bem-casado não chegou, o fotógrafo sumiu na hora das fotos com a família e a banda quer cobrar hora extra!',
     eu:'Resolver eu mesmo(a), de roupa de festa',
     falha:'Correndo de salto pelo salão… e perdendo a própria festa. Não foi pra isso que vocês sonharam tanto!',
-    heroi:'A equipe Domi já estava no controle',
+    heroi:'A equipe Domi Cerimonial já estava no controle',
     servico:'No grande dia trabalhamos com <b>no mínimo 4 profissionais</b>: conferimos itens dos fornecedores, auxiliamos o fotógrafo e fazemos o <b>controle de horas extras</b>.',
-    qa:[['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.'],['Quem cuida do buffet?','A Domi coordena o serviço de buffet para os convidados serem bem atendidos, além da supervisão de toalete.'],['E no fim da festa?','Fechamos o número de convidados presentes e conferimos quebras e sobras, guardando tudo para vocês.']]}),
-  S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolham 3 momentos que não podem faltar',list:MOMENTOS.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,max:3,
-    tip:'A Domi <b>coordena todos os momentos especiais</b>: corte do bolo, brinde, valsa, clipe, homenagens, jogada do buquê e mais.',
+    qa:[['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.'],['Quem cuida do buffet?','A Domi Cerimonial coordena o serviço de buffet para os convidados serem bem atendidos, além da supervisão de toalete.'],['E no fim da festa?','Fechamos o número de convidados presentes e conferimos quebras e sobras, guardando tudo para vocês.']]}),
+  S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolham 3 momentos que não podem faltar',list:MOMENTOS.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,
+    tip:'A Domi Cerimonial <b>coordena todos os momentos especiais</b>: corte do bolo, brinde, valsa, homenagens, jogada do buquê, making of e mais.',
     qa:[['Quem avisa a hora de cada momento?','A gente! Cuidamos do cronograma e chamamos cada pessoa no tempo certo.'],['E a saída da igreja?','Organizamos o cortejo de saída, a distribuição de bombons ou lembrancinhas e levamos o casal até o carro.']]}),
-  S_opts({lbl:'QUASE LÁ',k:'FASE 7 · CORAÇÃO',icon:'moon',title:'Sendo sinceros… o que mais tira o sono de vocês?',sub:'Prometemos: nenhuma resposta é errada.',list:PREOC.map(p=>({i:p[0],id:p[1]})),key:'preocupacao',btn:'Ver nosso casamento'}),
+  S_opts({lbl:'QUASE LÁ',k:'FASE 7 · CORAÇÃO',icon:'moon',title:'Sendo sinceros… o que mais tira o sono de vocês?',sub:'Prometemos: nenhuma resposta é errada.',list:PREOC.map(p=>({i:p[0],id:p[1]})),key:'preocupacao',multi:true,outros:true,btn:'Ver nosso casamento'}),
   S_gate({kicker:'O CASAMENTO ESTÁ MONTADO!',title:()=>`O convite de ${esc(lead.nome1)} &amp; ${esc(lead.nome2)} está pronto`,
     pTitle:()=>'Casamento '+(lead.estilos[0]||'Do Jeitinho de Vocês'),pIcons:['gem','flower-2','wine','music','sparkles'],pLine:()=>`${lead.convidados} convidados · ${lead.formato}`,defName:()=>lead.nome1}),
   S_result({lbl:'CASAMENTO 100% MONTADO!', data(){
     const e=ESTILOS.find(s=>s.id===lead.estilos[0]), est=e?e.id:'Do Jeitinho de Vocês';
-    const outro=lead.nome1===lead.nome?lead.nome2:lead.nome1;
     return {names:`${lead.nome1} & ${lead.nome2}`,title:'Casamento '+est,
       icons:[e?e.i:'gem',iconOf(FORMATOS,lead.formato,'church'),...lead.momentos.map(m=>iconOf(MOMENTOS,m,'sparkles'))],
       pal:e?e.pal:['#f2dba0','#5b2a8f','#ffffff','#e7e4ee'],
       rows:[['calendar-days','Quando',lead.data],['map-pin','Onde',lead.formato],['users','Convidados',lead.convidados+' pessoas'],['sparkles','Look',lead.trajes.join(', ')||'A descobrir juntos',true],['party-popper','Momentos',lead.momentos.join(', ')]],
-      h2:'Esse casamento já existe no coração de vocês.',p:'Agora deixa a Domi transformar ele em realidade, com leveza, diversão e <b class="gold">amor aos detalhes</b>.',
-      msg:`Oi, Domi! Sou ${lead.nome} e joguei o "Monte o Seu Grande Dia" com ${outro}.\n\n`+lines([['Estilo',lead.estilos.join(', ')||'a descobrir'],['Look',lead.trajes.join(', ')||'a descobrir'],['Data',lead.data],['Formato',lead.formato],['Convidados','cerca de '+lead.convidados],['Momentos',lead.momentos.join(', ')],['O que mais nos preocupa',lead.preocupacao]])+'\n\nQuero conversar sobre o nosso casamento!'};
+      h2:'Esse casamento já existe no coração de vocês.',p:'Agora deixa a Domi Cerimonial transformar ele em realidade, com leveza, diversão e <b class="gold">amor aos detalhes</b>.',
+      msg:`Olá, somos ${lead.nome1} e ${lead.nome2}, quero uma reunião inicial`};
   }}),
 ];
 
@@ -679,9 +735,9 @@ const BODAS={1:'Papel',2:'Algodão',3:'Couro',4:'Flores',5:'Madeira',6:'Açúcar
 const BODAS_PAL={Prata:['#e7e4ee','#b6b0c6','#ffffff','#5b2a8f'],Ouro:['#f2dba0','#d6ad55','#a97b28','#fffaf0'],Pérola:['#fbf7f0','#eae2d6','#cfc6b8','#ffffff'],Rubi:['#9b1b30','#d9485f','#f7e1e6','#f2dba0'],Esmeralda:['#0f6b4f','#5fb08f','#e4f3df','#f2dba0'],Diamante:['#ffffff','#dfe7f2','#a9b8cc','#5b2a8f'],Cristal:['#eef6ff','#cfe3f7','#ffffff','#9fb6d3'],Porcelana:['#ffffff','#e8edf5','#3c5a9a','#f2dba0'],Safira:['#1f3b8a','#5b7fd6','#e6ecff','#f2dba0'],Coral:['#ff8a73','#ffc2b3','#fff2ee','#d6ad55']};
 const bodaTitle = () => lead.boda ? `Bodas de ${lead.boda}` : `${lead.anos} anos de amor`;
 const CELEBRA_BODAS=[
-  {id:'Renovação de votos com cerimônia',i:'heart-handshake'},
+  {id:'Renovação de votos com ou sem cerimônia',i:'heart-handshake'},
   {id:'Festa para família e amigos',i:'party-popper'},
-  {id:'Jantar íntimo',i:'utensils-crossed'},
+  {id:'Almoço ou jantar intimista',i:'utensils-crossed'},
   {id:'Viagem + celebração',i:'plane'},
 ];
 const MOMENTOS_BODAS=[['heart','Renovação dos votos'],['gem','Troca de novas alianças'],['clapperboard','Retrospectiva em vídeo'],['users-round','Homenagem dos filhos e netos'],['music','Valsa'],['wine','Brinde'],['cake-slice','Corte do bolo'],['guitar','Show ao vivo']];
@@ -703,33 +759,33 @@ const BODAS_FLOW=[
       <input type="range" id="r" min="1" max="70" step="1" value="${lead.anos}" aria-label="Anos juntos">`);
     const upd=v=>{ lead.anos=+v; lead.boda=BODAS[v]||''; w.querySelector('#an').textContent=v+(v==1?' ano':' anos'); w.querySelector('#bn').textContent=lead.boda?'Bodas de '+lead.boda:'de muita história juntos'; };
     const r=w.querySelector('#r'); r.oninput=()=>upd(r.value); upd(lead.anos);
-    tip(w,'Celebrar bodas também merece cuidado: a Domi tem <b>equipe treinada</b> para ajudar nas dúvidas e soluções, com <b>reuniões de suporte</b> ao longo do planejamento.',[
-      ['A Domi faz bodas de qualquer ano?','Sim! De bodas de papel a bodas de diamante, toda história merece ser celebrada.'],
-      ['Dá para fazer surpresa para os pais?','Dá sim. Muitos filhos organizam as bodas dos pais com a Domi. Conta pra gente no WhatsApp.']]);
+    tip(w,'Celebrar bodas também merece cuidado: a Domi Cerimonial tem <b>equipe treinada</b> para ajudar nas dúvidas e soluções, com <b>reuniões de suporte</b> ao longo do planejamento.',[
+      ['A Domi Cerimonial faz bodas de qualquer ano?','Sim! De bodas de papel a bodas de diamante, toda história merece ser celebrada.'],
+      ['Dá para fazer surpresa para os pais?','Dá sim. Muitos filhos organizam as bodas dos pais com a Domi Cerimonial. Conta pra gente no WhatsApp.']]);
     const b=NEXT(); b.onclick=()=>{save();next();}; w.appendChild(b);
   }},
   S_opts({lbl:'COMO CELEBRAR',k:'FASE 2 · A CELEBRAÇÃO',icon:'sparkles',title:'Como vocês querem celebrar?',list:CELEBRA_BODAS,key:'formato',tipAfter:true,
-    tip:'Na renovação de votos, a Domi organiza o <b>cortejo de entrada</b>, orienta filhos, netos e padrinhos e segue as <b>normas e o protocolo</b> da celebração.',
-    qa:[['Os filhos e netos podem entrar no cortejo?','Claro! Orientamos cada um sobre a entrada e o lugar no altar ou no salão.'],['E se for um jantar pequeno?','A Domi cuida do mesmo jeito: fornecedores certos, cronograma e cada detalhe no lugar.']]}),
+    tip:'Na renovação de votos, a Domi Cerimonial organiza o <b>cortejo de entrada</b>, orienta filhos, netos e padrinhos e segue as <b>normas e o protocolo</b> da celebração.',
+    qa:[['Os filhos e netos podem entrar no cortejo?','Claro! Orientamos cada um sobre a entrada e o lugar no altar ou no salão.'],['E se for um jantar pequeno?','A Domi Cerimonial cuida do mesmo jeito: fornecedores certos, cronograma e cada detalhe no lugar.']]}),
   S_swipe({lbl:'O ESTILO DE AGORA',k:'FASE 3 · DECORAÇÃO',icon:'palette',title:'Qual estilo tem a cara de vocês hoje?',sub:'Os anos mudam o gosto, e isso é lindo. Deem match!',
-    items:ESTILOS,key:'estilos',yesTxt:'Vocês deram match com:',noTxt:'Nenhum? A Domi descobre junto com vocês.',
-    tip:'A Domi <b>indica fornecedores adequados ao perfil</b> do casal, e na equipe temos <b>advogados que analisam os contratos</b> antes da assinatura.',
-    qa:[['Podemos repetir o estilo do nosso casamento?','Podem! Recriar a decoração do primeiro SIM é uma homenagem linda.'],['E se a gente já tiver fornecedores?','Sem problema. A Domi conversa com eles e coordena tudo no dia.']]}),
+    items:ESTILOS,key:'estilos',yesTxt:'Vocês deram match com:',noTxt:'Nenhum? A Domi Cerimonial descobre junto com vocês.',
+    tip:'A Domi Cerimonial <b>indica fornecedores adequados ao perfil</b> do casal, e na equipe temos <b>advogados que analisam os contratos</b> antes da assinatura.',
+    qa:[['Podemos repetir o estilo do nosso casamento?','Podem! Recriar a decoração do primeiro SIM é uma homenagem linda.'],['E se a gente já tiver fornecedores?','Sem problema. A Domi Cerimonial conversa com eles e coordena tudo no dia.']]}),
   S_date({lbl:'A DATA',k:'FASE 4 · A DATA',title:'Quando vai ser a celebração?',no:'Ainda estamos pensando',
-    tip:'Com a Domi, vocês recebem um <b>aplicativo com checklist</b> com tudo o que precisa ser feito até a data.',
+    tip:'Com a Domi Cerimonial, vocês recebem um <b>aplicativo com checklist</b> com tudo o que precisa ser feito até a data.',
     qa:[['Precisa ser na data exata do casamento?','Não. Muitos casais escolhem o fim de semana mais próximo ou uma estação especial.']]}),
-  S_count({k:'FASE 5 · CONVIDADOS',title:'Quem vai celebrar essa história com vocês?',key:'convidados',def:80,min:10,max:300,
-    tip:'30 dias antes, a Domi inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
+  S_count({k:'FASE 5 · CONVIDADOS',title:'Quem vai celebrar essa história com vocês?',key:'convidados',def:80,
+    tip:'30 dias antes, a Domi Cerimonial inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
     qa:[['E a lista na portaria?','Orientamos manobristas, seguranças e portaria conforme a lista de presença ou convite individual.']]}),
   S_susto({k:'SUSTO DO PLANEJAMENTO',icon:'cake',titulo:'O bolo chegou errado!',
     texto:'O bolo veio com o nome errado, o telão da retrospectiva não liga e os primeiros convidados já estão chegando!',
     eu:'Correr atrás de tudo antes de me arrumar',
     falha:'Ufa, de cabelo molhado e celular na mão… Não era assim que vocês queriam lembrar desse dia!',
-    heroi:'A equipe Domi conferiu tudo antes',
-    servico:'A Domi faz a <b>conferência da montagem e dos itens entregues pelos fornecedores</b>, com <b>no mínimo 4 profissionais</b> no dia.',
+    heroi:'A equipe Domi Cerimonial conferiu tudo antes',
+    servico:'A Domi Cerimonial faz a <b>conferência da montagem e dos itens entregues pelos fornecedores</b>, com <b>no mínimo 4 profissionais</b> no dia.',
     qa:[['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.'],['E se um fornecedor passar do horário?','Fazemos o controle de horas extras dos fornecedores contratados.']]}),
   S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolham 3 momentos que não podem faltar',list:MOMENTOS_BODAS.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,max:3,
-    tip:'A Domi <b>coordena todos os momentos especiais</b>: votos, brinde, valsa, homenagens, corte do bolo e mais.',
+    tip:'A Domi Cerimonial <b>coordena todos os momentos especiais</b>: votos, brinde, valsa, homenagens, corte do bolo e mais.',
     qa:[['Quem avisa a hora de cada momento?','A gente! Cuidamos do cronograma e chamamos cada pessoa no tempo certo.']]}),
   S_gate({kicker:'AS BODAS ESTÃO MONTADAS!',title:()=>`O convite de ${esc(lead.nome1)} &amp; ${esc(lead.nome2)} está pronto`,
     pTitle:bodaTitle,pIcons:['gem','heart','wine','music','sparkles'],pLine:()=>`${lead.convidados} convidados · ${lead.formato}`,defName:()=>lead.nome1}),
@@ -739,8 +795,8 @@ const BODAS_FLOW=[
       icons:['gem',iconOf(CELEBRA_BODAS,lead.formato,'heart-handshake'),...lead.momentos.map(m=>iconOf(MOMENTOS_BODAS,m,'sparkles'))],
       pal:BODAS_PAL[lead.boda]||(e?e.pal:BRAND_PAL),
       rows:[['heart-handshake','Celebração',lead.formato],['calendar-days','Quando',lead.data],['users','Convidados',lead.convidados+' pessoas'],['palette','Estilo',lead.estilos.join(', ')||'A descobrir juntos',true],['party-popper','Momentos',lead.momentos.join(', ')]],
-      h2:'Uma história assim merece ser celebrada.',p:'Deixa a Domi cuidar de cada detalhe, para vocês só reviverem o amor, com <b class="gold">amor aos detalhes</b>.',
-      msg:`Oi, Domi! Sou ${lead.nome} e montei as bodas de ${lead.nome1} e ${lead.nome2} no jogo da Domi.\n\n`+lines([['Bodas',bodaTitle()+` (${lead.anos} anos)`],['Celebração',lead.formato],['Estilo',lead.estilos.join(', ')||'a descobrir'],['Data',lead.data],['Convidados','cerca de '+lead.convidados],['Momentos',lead.momentos.join(', ')]])+'\n\nQuero conversar sobre a nossa celebração!'};
+      h2:'Uma história assim merece ser celebrada.',p:'Deixa a Domi Cerimonial cuidar de cada detalhe, para vocês só reviverem o amor, com <b class="gold">amor aos detalhes</b>.',
+      msg:`Olá, somos ${lead.nome1} e ${lead.nome2}, quero uma reunião inicial`};
   }}),
 ];
 
@@ -778,33 +834,33 @@ const ANIV_FLOW=[
       <input type="range" id="r" min="1" max="100" step="1" value="${lead.idade}" aria-label="Idade">`);
     const upd=v=>{ lead.idade=+v; w.querySelector('#ia').textContent=v+(v==1?' ano':' anos'); w.querySelector('#fi').textContent=faseIdade(+v); };
     const r=w.querySelector('#r'); r.oninput=()=>upd(r.value); upd(lead.idade);
-    tip(w,'Do infantil aos 90 anos, a Domi tem <b>equipe treinada</b> para ajudar nas dúvidas e soluções, com <b>reuniões</b> para alinhar cada detalhe.',[
-      ['Dá para fazer festa surpresa?','Dá sim! A Domi combina tudo com quem organiza e mantém o segredo até a hora certa.'],
+    tip(w,'Do infantil aos 90 anos, a Domi Cerimonial tem <b>equipe treinada</b> para ajudar nas dúvidas e soluções, com <b>reuniões</b> para alinhar cada detalhe.',[
+      ['Dá para fazer festa surpresa?','Dá sim! A Domi Cerimonial combina tudo com quem organiza e mantém o segredo até a hora certa.'],
       ['Vocês fazem festa de 15 anos?','Fazemos! Valsa, entrada especial e homenagens são a nossa especialidade.']]);
     const b=NEXT(); b.onclick=()=>{save();next();}; w.appendChild(b);
   }},
   S_swipe({lbl:'O TEMA DA FESTA',k:'FASE 2 · O TEMA',icon:'palette',title:'Deem match no clima da festa',sub:'Arraste para a direita o que fez o coração bater mais forte.',
     items:TEMAS,key:'temas',yesTxt:'Deu match com:',noTxt:'Nenhum? A gente cria um tema exclusivo.',btn:'Amei! Próximo',
-    tip:'Com base no clima escolhido, a Domi <b>indica fornecedores adequados ao perfil</b>: decoração, buffet, música e doces.',
+    tip:'Com base no clima escolhido, a Domi Cerimonial <b>indica fornecedores adequados ao perfil</b>: decoração, buffet, música e doces.',
     qa:[['Dá para misturar temas?','Dá! Um jantar elegante com pista de balada no fim é sucesso garantido.']]}),
   S_opts({lbl:'ONDE VAI SER',k:'FASE 3 · O LUGAR',icon:'map-pin',title:'Onde a festa acontece?',list:LOCAIS_ANIV,key:'local',tipAfter:true,
-    tip:'Na equipe da Domi temos <b>advogados que analisam os contratos</b> do espaço e dos fornecedores antes da assinatura.',
-    qa:[['Vocês ajudam a escolher o espaço?','Ajudamos: indicamos opções adequadas ao estilo e ao número de convidados.'],['Atendem fora de BH?','Conversa com a gente pelo WhatsApp que a Domi avalia o seu local.']]}),
+    tip:'Na equipe da Domi Cerimonial temos <b>advogados que analisam os contratos</b> do espaço e dos fornecedores antes da assinatura.',
+    qa:[['Vocês ajudam a escolher o espaço?','Ajudamos: indicamos opções adequadas ao estilo e ao número de convidados.'],['Atendem fora de BH?','Conversa com a gente pelo WhatsApp que a Domi Cerimonial avalia o seu local.']]}),
   S_date({lbl:'A DATA',k:'FASE 4 · A DATA',title:'Quando vai ser a festa?',no:'Ainda estamos decidindo',vagueQ:'Qual época combina mais?',vaguePrefix:'Previsão: ',
-    tip:'Com a Domi, você recebe um <b>aplicativo com checklist</b> de tudo o que precisa ser feito até o dia da festa.',
-    qa:[['Com quanto tempo de antecedência devo chamar a Domi?','Quanto antes, melhor para garantir os fornecedores. Mas chama mesmo se a festa estiver perto!']]}),
-  S_count({k:'FASE 5 · CONVIDADOS',title:'Quantas pessoas vão cantar parabéns?',key:'convidados',def:60,min:10,max:300,
-    tip:'30 dias antes, a Domi inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
-    qa:[['E se for surpresa?','A Domi conduz a confirmação de presença com discrição para ninguém estragar a surpresa.']]}),
+    tip:'Com a Domi Cerimonial, você recebe um <b>aplicativo com checklist</b> de tudo o que precisa ser feito até o dia da festa.',
+    qa:[['Com quanto tempo de antecedência devo chamar a Domi Cerimonial?','Quanto antes, melhor para garantir os fornecedores. Mas chama mesmo se a festa estiver perto!']]}),
+  S_count({k:'FASE 5 · CONVIDADOS',title:'Quantas pessoas vão cantar parabéns?',key:'convidados',def:60,
+    tip:'30 dias antes, a Domi Cerimonial inicia o <b>RSVP</b> (confirmação de presença) e disponibiliza <b>QR Code</b> para os convidados.',
+    qa:[['E se for surpresa?','A Domi Cerimonial conduz a confirmação de presença com discrição para ninguém estragar a surpresa.']]}),
   S_susto({k:'SUSTO DO PLANEJAMENTO',icon:'siren',titulo:'Cadê a decoração?',
     texto:'A decoração chegou com as cores erradas, o DJ está preso no trânsito e o buffet pergunta onde montar a mesa!',
     eu:'Resolver tudo pelo celular, ainda de pijama',
     falha:'Dez ligações depois, a festa começou atrasada e quem faz aniversário nem conseguiu se arrumar com calma.',
-    heroi:'A equipe Domi já tinha conferido tudo',
-    servico:'A Domi faz a <b>conferência da montagem</b>: buffet, decoração, DJ, banda e demais fornecedores, com <b>no mínimo 4 profissionais</b> no dia.',
+    heroi:'A equipe Domi Cerimonial já tinha conferido tudo',
+    servico:'A Domi Cerimonial faz a <b>conferência da montagem</b>: buffet, decoração, DJ, banda e demais fornecedores, com <b>no mínimo 4 profissionais</b> no dia.',
     qa:[['E se a festa passar do horário?','Fazemos o controle de horas extras dos fornecedores contratados.'],['E os presentes?','Recebemos, etiquetamos e guardamos os presentes entregues ao cerimonial.']]}),
   S_opts({lbl:'MOMENTOS MÁGICOS',k:'FASE 6 · MOMENTOS',icon:'party-popper',title:'Escolha 3 momentos que não podem faltar',list:MOMENTOS_ANIV.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'momentos',multi:true,max:3,
-    tip:'A Domi <b>coordena todos os momentos especiais</b>: parabéns, brinde, homenagens, valsa e tudo o que estiver no roteiro.',
+    tip:'A Domi Cerimonial <b>coordena todos os momentos especiais</b>: parabéns, brinde, homenagens, valsa e tudo o que estiver no roteiro.',
     qa:[['Quem chama a hora do parabéns?','A gente! Cuidamos do cronograma e chamamos cada pessoa no tempo certo.']]}),
   S_gate({kicker:'A FESTA ESTÁ MONTADA!',title:()=>`O convite da festa de ${quem()} está pronto`,
     pTitle:()=>'Festa '+(lead.temas[0]||'do Seu Jeito'),pIcons:['cake','party-popper','music','gift','sparkles'],pLine:()=>`${lead.idade} anos · ${lead.convidados} convidados`,defName:()=>lead.paraMim?lead.aniversariante:'',
@@ -815,8 +871,8 @@ const ANIV_FLOW=[
       icons:['cake',t?t.i:'party-popper',...lead.momentos.map(m=>iconOf(MOMENTOS_ANIV,m,'sparkles'))],
       pal:t?t.pal:BRAND_PAL,
       rows:[['calendar-days','Quando',lead.data],['map-pin','Onde',lead.local],['users','Convidados',lead.convidados+' pessoas'],['party-popper','Momentos',lead.momentos.join(', ')]],
-      h2:'Essa festa vai ficar na memória.',p:'Deixa a Domi cuidar de tudo, para ninguém perder um segundo da comemoração. <b class="gold">Amor aos detalhes</b>.',
-      msg:`Oi, Domi! Sou ${lead.nome} e montei ${lead.paraMim?'a minha festa de aniversário':'a festa de aniversário de '+lead.aniversariante} no jogo da Domi.\n\n`+lines([['Aniversariante',`${lead.aniversariante} (${lead.idade} anos)`],['Surpresa',lead.surpresa?'sim':''],['Tema',lead.temas.join(', ')||'a descobrir'],['Local',lead.local],['Data',lead.data],['Convidados','cerca de '+lead.convidados],['Momentos',lead.momentos.join(', ')]])+'\n\nQuero conversar sobre a festa!'};
+      h2:'Essa festa vai ficar na memória.',p:'Deixa a Domi Cerimonial cuidar de tudo, para ninguém perder um segundo da comemoração. <b class="gold">Amor aos detalhes</b>.',
+      msg:`Olá, sou ${lead.nome}, quero uma reunião inicial`};
   }}),
 ];
 
@@ -838,29 +894,29 @@ const CORP_FLOW=[
   }},
   S_opts({lbl:'O TIPO DE EVENTO',k:'FASE 1 · O EVENTO',icon:'calendar-heart',title:()=>'Que evento a '+esc(lead.empresa)+' vai fazer?',list:TIPOS_CORP,cls:'g2',key:'evento',tipAfter:true,
     tip:'Começamos com um <b>questionário</b>, seguido de uma <b>reunião de briefing</b> para entender a empresa, o público e o objetivo.',
-    qa:[['A Domi faz evento de qualquer porte?','Conta pra gente o formato pelo WhatsApp que a Domi monta a equipe ideal.']]}),
+    qa:[['A Domi Cerimonial faz evento de qualquer porte?','Conta pra gente o formato pelo WhatsApp que a Domi Cerimonial monta a equipe ideal.']]}),
   S_opts({lbl:'O OBJETIVO',k:'FASE 2 · O OBJETIVO',icon:'target',title:'Se o evento der muito certo, o que acontece?',list:OBJ_CORP,key:'objetivo',tipAfter:true,
-    tip:'Com o objetivo claro, a Domi <b>indica fornecedores adequados ao perfil</b> do evento e do público.',
-    qa:[['E se a empresa já tiver fornecedores?','Sem problema: a Domi coordena todos eles no dia.']]}),
+    tip:'Com o objetivo claro, a Domi Cerimonial <b>indica fornecedores adequados ao perfil</b> do evento e do público.',
+    qa:[['E se a empresa já tiver fornecedores?','Sem problema: a Domi Cerimonial coordena todos eles no dia.']]}),
   S_susto({k:'SUSTO DO PLANEJAMENTO #1',icon:'scroll-text',titulo:'Taxa surpresa no contrato!',
     texto:'O contrato do espaço cobra uma taxa enorme por hora depois das 23h, e ninguém do financeiro viu…',
     eu:'Assinar, depois a gente negocia',
     falha:'O evento atrasou meia hora e a conta veio em dobro. Agora o financeiro quer explicações!',
-    heroi:'Os advogados da Domi pegaram a cláusula',
-    servico:'Na equipe da Domi temos <b>advogados que analisam os contratos dos fornecedores</b> e, no dia, fazemos o <b>controle de horas extras</b>.',
-    qa:[['A Domi negocia com os fornecedores?','A Domi analisa os contratos e alinha as condições com os fornecedores indicados.']]}),
-  S_count({lbl:'QUEM VAI PARTICIPAR',k:'FASE 3 · PARTICIPANTES',title:'Quantas pessoas vão participar?',key:'participantes',def:150,min:20,max:1000,unit:'participantes',btn:'Próximo',
-    tip:'A Domi disponibiliza <b>QR Code</b> para os convidados e orienta <b>portaria e seguranças</b> conforme a lista de presença.',
+    heroi:'Os advogados da Domi Cerimonial pegaram a cláusula',
+    servico:'Na equipe da Domi Cerimonial temos <b>advogados que analisam os contratos dos fornecedores</b> e, no dia, fazemos o <b>controle de horas extras</b>.',
+    qa:[['A Domi Cerimonial negocia com os fornecedores?','A Domi Cerimonial analisa os contratos e alinha as condições com os fornecedores indicados.']]}),
+  S_count({lbl:'QUEM VAI PARTICIPAR',k:'FASE 3 · PARTICIPANTES',title:'Quantas pessoas vão participar?',key:'participantes',def:150,unit:'participantes',btn:'Próximo',
+    tip:'A Domi Cerimonial disponibiliza <b>QR Code</b> para os convidados e orienta <b>portaria e seguranças</b> conforme a lista de presença.',
     qa:[['E a confirmação de presença?','Fazemos o RSVP e, no fim, fechamos o número de participantes presentes com a portaria.']]}),
   S_opts({lbl:'A ESTRUTURA',k:'FASE 4 · ESTRUTURA',icon:'layout-grid',title:'Escolha até 4 itens que não podem faltar',list:ESTR_CORP.map(m=>({i:m[0],id:m[1]})),cls:'g2',key:'estrutura',multi:true,max:4,
-    tip:'Seja qual for a estrutura, a Domi faz a <b>conferência da montagem</b>: buffet, decoração, som, banda e demais fornecedores.'}),
+    tip:'Seja qual for a estrutura, a Domi Cerimonial faz a <b>conferência da montagem</b>: buffet, decoração, som, banda e demais fornecedores.'}),
   S_susto({k:'SUSTO DO PLANEJAMENTO #2',icon:'mic-off',titulo:'Microfone mudo!',
     texto:'A diretoria sobe ao palco em 5 minutos, o microfone não funciona e o coffee break acabou antes da hora!',
     eu:'Mandar mensagem no grupo e torcer',
     falha:'O discurso começou no grito e metade da plateia nem ouviu. Não era essa a imagem que a empresa queria passar.',
-    heroi:'A equipe Domi já tinha testado tudo',
+    heroi:'A equipe Domi Cerimonial já tinha testado tudo',
     servico:'No dia, trabalhamos com <b>no mínimo 4 profissionais</b>: conferimos a montagem, coordenamos o buffet e <b>cada momento do roteiro</b>.',
-    qa:[['E as homenagens e premiações?','A Domi coordena todos os momentos especiais e chama cada pessoa no tempo certo.']]}),
+    qa:[['E as homenagens e premiações?','A Domi Cerimonial coordena todos os momentos especiais e chama cada pessoa no tempo certo.']]}),
   S_date({lbl:'A DATA',k:'FASE 5 · A DATA',title:'Para quando é o evento?',no:'Ainda estamos definindo',vagueQ:'Qual a previsão?',vaguePrefix:'Previsão: ',
     vague:[{id:'1º semestre',i:'sun'},{id:'2º semestre',i:'leaf'},{id:'Fim de ano',i:'party-popper'},{id:'Sem previsão',i:'cloud'}],
     tip:'A empresa recebe um <b>aplicativo com checklist</b> de tudo o que precisa ser feito, e quando, até o evento.'}),
@@ -872,8 +928,8 @@ const CORP_FLOW=[
       icons:[iconOf(TIPOS_CORP,lead.evento,'briefcase-business'),iconOf(OBJ_CORP,lead.objetivo,'target'),...lead.estrutura.map(m=>iconOf(ESTR_CORP,m,'sparkles'))].slice(0,6),
       pal:BRAND_PAL,
       rows:[['target','Objetivo',lead.objetivo],['calendar-days','Quando',lead.data],['users','Público',lead.participantes+' participantes'],['layout-grid','Estrutura',lead.estrutura.join(', ')]],
-      h2:'Um evento assim fala muito sobre a sua empresa.',p:'Deixa a Domi cuidar dos bastidores, para a equipe só aproveitar. <b class="gold">Amor aos detalhes</b>.',
-      msg:`Oi, Domi! Sou ${lead.nome}, da ${lead.empresa}, e montei nosso evento no jogo da Domi.\n\n`+lines([['Evento',lead.evento],['Objetivo',lead.objetivo],['Data',lead.data],['Participantes','cerca de '+lead.participantes],['Estrutura',lead.estrutura.join(', ')]])+'\n\nQuero conversar sobre o evento!'};
+      h2:'Um evento assim fala muito sobre a sua empresa.',p:'Deixa a Domi Cerimonial cuidar dos bastidores, para a equipe só aproveitar. <b class="gold">Amor aos detalhes</b>.',
+      msg:`Olá, somos ${lead.empresa}, quero uma reunião inicial`};
   }}),
 ];
 
@@ -922,7 +978,7 @@ async function storyImage(r){
   catch(e){ c=await drawStory(r,false); blob=await new Promise(res=>c.toBlob(res,'image/png')); } // arquivo local: logo pode "sujar" o canvas
   const file=new File([blob],'domi-'+lead.tipo.toLowerCase()+'.png',{type:'image/png'});
   track(lead.tipo+'_imagem_stories');
-  if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Montei com a Domi',text:'Montei a minha celebração com a @domicerimonial'}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Montei com a Domi Cerimonial',text:'Montei a minha celebração com a @domicerimonial'}); return; }catch(e){ if(e.name==='AbortError') return; } }
   const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
