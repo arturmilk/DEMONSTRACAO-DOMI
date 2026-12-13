@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1046">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de respostas · Domi Cerimonial</title>
+<link rel="icon" href="../assets/monograma.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ===== Mesmo design system do jogo (roxo, ouro, prata · Cormorant + Nunito Sans) ===== */
+:root{
+  --roxo:#431c6d;--roxo2:#5b2a8f;--roxo3:#2a1046;--roxo4:#1d0a33;
+  --ouro:#d6ad55;--ouro2:#f2dba0;--ouro3:#a97b28;
+  --prata:#e7e4ee;--prata2:#b6b0c6;--creme:#fbf4ea;
+  --txt:#fff;--suave:#cdbde6;--apagado:#a998c6;--ok:#7ee2b8;--no:#ff8fa0;
+  --card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.085);--linha:rgba(214,173,85,.2);--linha2:rgba(255,255,255,.09);
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--roxo4)}
+body{min-height:100vh;color:var(--txt);font-family:'Nunito Sans',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 70% at 50% -10%,var(--roxo2) 0%,var(--roxo) 35%,var(--roxo3) 70%,var(--roxo4) 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:22px 22px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+a{color:inherit}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.num{font-variant-numeric:lining-nums tabular-nums}
+:focus-visible{outline:2px solid var(--ouro2);outline-offset:2px;border-radius:10px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Pressionáveis: resposta imediata ao toque */
+.press{transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,opacity 160ms ease}
+.press:active{transform:scale(.97)}
+
+/* ===== Cabeçalho ===== */
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:calc(14px + env(safe-area-inset-top)) 28px 14px;
+  background:linear-gradient(180deg,rgba(29,10,51,.92),rgba(29,10,51,.78));border-bottom:1px solid var(--linha);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ouro);flex:none}
+.brand h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;line-height:1}
+.brand p{font-size:13px;color:var(--suave);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sync{font-size:13px;color:var(--apagado);margin-right:4px;white-space:nowrap}
+.icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ouro2);border:1px solid var(--linha);font-size:18px}
+.icon-btn.spin .ic{animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mtag{display:inline-flex;align-items:center;gap:8px;margin-left:6px;padding:7px 12px 7px 11px;border-radius:99px;text-decoration:none;
+  background:rgba(251,244,234,.07);border:1px solid rgba(251,244,234,.22)}
+.mtag span{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--apagado)}
+.mtag img{height:13px;width:auto;display:block}
+
+.demo{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:rgba(242,219,160,.12);border-bottom:1px solid var(--linha);color:var(--ouro2);font-size:13px;font-weight:700}
+
+/* ===== Página ===== */
+main{position:relative;max-width:1280px;margin:0 auto;padding:22px 28px 110px}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--linha2);max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{padding:7px 14px;border-radius:10px;font-size:14px;font-weight:700;color:var(--suave);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ouro2);color:var(--roxo3)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;min-width:0;max-width:100%}   /* min-width:0: rola dentro da fileira, não a página */
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;border:1px solid var(--linha2);background:var(--card);font-size:14px;font-weight:700;color:var(--suave);white-space:nowrap}
+.chip .ic{font-size:15px;color:var(--ouro2)}
+.chip b{font-weight:800;color:var(--txt);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--ouro);background:rgba(214,173,85,.16);color:var(--txt)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.span2{grid-column:span 2}.span3{grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:20px;min-width:0}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-h h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;line-height:1.1}
+.card-h .sub{font-size:13px;color:var(--apagado)}
+.card-h .act{margin-left:auto}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;color:var(--ouro2);font-weight:800;text-transform:uppercase}
+.kicker .ic{font-size:14px}
+.link{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--ouro2);padding:4px 2px;border-radius:8px}
+
+/* Entrada só no primeiro carregamento (atualizações trocam os números no lugar) */
+.enter>*{animation:rise 360ms var(--ease-out) both}
+.enter>*:nth-child(2){animation-delay:40ms}.enter>*:nth-child(3){animation-delay:80ms}.enter>*:nth-child(4){animation-delay:120ms}
+.enter>*:nth-child(5){animation-delay:160ms}.enter>*:nth-child(6){animation-delay:200ms}.enter>*:nth-child(7){animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== Indicadores ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kpi{position:relative;overflow:hidden}
+.kpi.main{background:linear-gradient(160deg,rgba(242,219,160,.2),rgba(214,173,85,.07));border-color:rgba(214,173,85,.55)}
+.kpi .v{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:48px;line-height:1;margin-top:10px;font-variant-numeric:lining-nums tabular-nums}
+.kpi.main .v{color:var(--ouro2)}
+.kpi .v small{font-size:28px;margin-left:2px}
+.kpi .f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--suave)}
+.delta{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:99px;font-weight:800;font-size:12px;background:rgba(255,255,255,.08)}
+.delta.up{color:var(--ok)}.delta.down{color:var(--no)}
+.kpi button.f{cursor:pointer;text-align:left}
+.kpi button.f b{color:var(--ouro2)}
+
+/* ===== Para chamar agora ===== */
+.queue{display:flex;flex-direction:column}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 6px;border-top:1px solid var(--linha2)}
+.q:first-child{border-top:0}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:19px;color:var(--roxo3);
+  background:radial-gradient(circle at 35% 30%,var(--ouro2),var(--ouro) 70%);box-shadow:0 0 0 3px rgba(214,173,85,.15)}
+.who{min-width:0;cursor:pointer;border-radius:10px}
+.who .n{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .m{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:3px;font-size:13px;color:var(--suave)}
+.who .m span{display:inline-flex;align-items:center;gap:5px}
+.who .m .ic{color:var(--ouro2);font-size:14px}
+.acts{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn .ic{font-size:17px}
+.btn.wa{background:linear-gradient(180deg,#62e391,#25d366);color:#05351a;box-shadow:0 6px 16px rgba(37,211,102,.25)}
+.btn.gold{background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:var(--roxo3);box-shadow:0 8px 22px rgba(214,173,85,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.ghost{border:1px solid var(--linha2);color:var(--prata);background:rgba(255,255,255,.04)}
+.btn.check{width:40px;height:40px;padding:0;border-radius:12px;border:1px solid var(--linha2);color:var(--suave);font-size:18px}
+.btn.check[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:var(--roxo3)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 12px;color:var(--suave)}
+.empty .ic{font-size:30px;color:var(--ok)}
+.empty b{color:var(--txt);font-size:16px}
+
+/* ===== Gráficos (barras de uma cor, rótulos em tinta de texto) ===== */
+.funnel{display:flex;flex-direction:column;gap:14px}
+.fs .row{display:flex;align-items:baseline;gap:8px;font-size:14px}
+.fs .row b{font-weight:800}
+.fs .row .c{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.fs .row .p{color:var(--apagado);font-size:13px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:12px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+.fill{height:100%;border-radius:4px;background:var(--ouro);transform-origin:left;transition:width 400ms var(--ease-out)}
+.fs .drop{font-size:12px;color:var(--apagado);margin-top:4px}
+
+.cols{position:relative;height:190px;display:flex;align-items:flex-end;gap:2px;padding-top:18px;border-bottom:1px solid rgba(255,255,255,.18)}
+.cols .gl{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.08);pointer-events:none}
+.cols .gl span{position:absolute;right:0;top:-17px;font-size:11px;color:var(--apagado)}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:default;border-radius:6px}
+.col i{display:block;width:100%;max-width:26px;min-height:2px;border-radius:4px 4px 0 0;background:var(--ouro);transition:height 400ms var(--ease-out)}
+.col.zero i{background:rgba(255,255,255,.12)}
+@media (hover:hover) and (pointer:fine){.col:hover{background:rgba(255,255,255,.05)}.col:hover i{background:var(--ouro2)}}
+.xlab{display:flex;gap:2px;margin-top:6px}
+.xlab span{flex:1;text-align:center;font-size:11px;color:var(--apagado);white-space:nowrap;overflow:visible}
+
+.tabs{display:flex;gap:4px;margin-bottom:14px}
+.tabs button{padding:6px 12px;border-radius:10px;font-size:13px;font-weight:800;color:var(--suave);border:1px solid transparent}
+.tabs button[aria-selected=true]{color:var(--txt);border-color:var(--linha);background:var(--card2)}
+.hbars{display:flex;flex-direction:column;gap:11px}
+.hb .row{display:flex;gap:8px;font-size:14px}
+.hb .row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .row b{margin-left:auto;font-variant-numeric:tabular-nums}
+.hb .track{height:8px;margin-top:5px}
+.quotes{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.quotes p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.35;color:var(--prata);padding-left:12px;border-left:2px solid var(--ouro)}
+.quotes .lb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);font-weight:800}
+
+/* ===== Tabela ===== */
+.tbl-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search{position:relative;flex:1;min-width:200px;max-width:340px}
+.search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--apagado);font-size:16px}
+.search input{width:100%;padding:10px 12px 10px 36px;border-radius:12px;border:1px solid var(--linha2);background:rgba(255,255,255,.05);outline:none;font-size:14px}
+.search input:focus{border-color:var(--ouro)}
+.search input::placeholder{color:var(--apagado)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro2);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--linha)}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--linha2);vertical-align:middle}
+.tbl tbody tr{cursor:pointer;transition:background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){.tbl tbody tr:hover{background:rgba(255,255,255,.04)}}
+.tbl .n{font-weight:800}
+.tbl .s{font-size:13px;color:var(--suave);margin-top:1px}
+.tbl .chev{color:var(--apagado);text-align:right}
+.ty{display:inline-flex;align-items:center;gap:6px;color:var(--suave)}
+.ty .ic{color:var(--ouro2)}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid currentColor}
+.st .ic{font-size:13px}
+.st.whats{color:var(--ok);background:rgba(126,226,184,.08)}
+.st.contato{color:var(--ouro2);background:rgba(242,219,160,.08)}
+.st.jogando{color:var(--prata);background:rgba(231,228,238,.06)}
+.st.convite,.st.meio{color:var(--no);background:rgba(255,143,160,.07)}
+.done-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ouro2)}
+.more-row{display:flex;justify-content:center;margin-top:14px}
+
+/* ===== Gaveta de detalhes ===== */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(15,5,28,.55);opacity:0;pointer-events:none;transition:opacity 200ms ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(460px,100vw);overflow-y:auto;padding:22px 22px calc(28px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#34155a,#24103f);border-left:1px solid var(--linha);box-shadow:-20px 0 50px rgba(0,0,0,.4);
+  transform:translateX(100%);visibility:hidden;transition:transform 220ms var(--ease-out),visibility 0s linear 220ms}
+.drawer.on{transform:none;visibility:visible;transition:transform 300ms var(--ease-drawer),visibility 0s}
+.dr-top{display:flex;align-items:flex-start;gap:12px}
+.dr-top .x{margin-left:auto}
+.dr-top h3{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.05;font-weight:600}
+.dr-top .s{color:var(--suave);font-size:14px;margin-top:4px}
+.dr-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.box{margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--linha2)}
+.box h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 12px;font-size:14px}
+.kv dt{color:var(--suave);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.kv dt .ic{color:var(--ouro2)}
+.kv dd{font-weight:700;overflow-wrap:anywhere}
+.dr-acts{display:flex;gap:8px;margin-top:14px}
+.dr-acts .btn{flex:1}
+.quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.35;color:var(--creme);padding-left:12px;border-left:2px solid var(--ouro)}
+.journey .track{height:10px}
+.journey p{font-size:13px;color:var(--suave);margin-top:8px}
+.consent{font-size:12px;color:var(--apagado);margin-top:10px;line-height:1.5}
+
+/* ===== Suporte (canto) ===== */
+.support{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 12px;border-radius:99px;
+  text-decoration:none;font-weight:800;font-size:14px;color:var(--roxo3);background:var(--creme);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.support .bub{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--roxo);color:var(--ouro2);font-size:16px}
+.support small{display:block;font-size:11px;font-weight:700;color:#6d5a86;line-height:1.1}
+.support span{line-height:1.15}
+
+/* ===== Toast ===== */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:12px;padding:11px 12px 11px 16px;border-radius:14px;
+  background:var(--creme);color:var(--roxo3);font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.45);
+  transform:translate(-50%,calc(100% + 40px));opacity:0;transition:transform 260ms var(--ease-out),opacity 200ms ease}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast .ic{color:var(--ouro3);font-size:18px}
+.toast button{font-weight:800;color:var(--roxo2);padding:4px 8px;border-radius:8px}
+
+/* ===== Tooltip dos gráficos ===== */
+.tt{position:fixed;z-index:60;pointer-events:none;padding:8px 11px;border-radius:10px;background:var(--creme);color:var(--roxo3);font-size:13px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.4);
+  opacity:0;transform:translate(-50%,calc(-100% - 10px)) scale(.97);transition:opacity 120ms ease,transform 120ms var(--ease-out);white-space:nowrap}
+.tt.on{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
+.tt b{font-weight:800}
+
+/* ===== Entrada (chave) ===== */
+.login{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:20px 20px 96px}   /* 96px: o botão de suporte nunca cobre o "Entrar" */.lg{width:min(420px,100%);text-align:center}
+.lg .carla{height:190px;display:block;margin:0 auto -6px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.lg .card{padding:26px 24px;text-align:left}
+.lg h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;line-height:1.05;text-align:center}
+.lg p.lead{color:var(--suave);text-align:center;margin-top:6px;font-size:14px}
+.field{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);outline:none;font-size:16px;margin-top:18px;transition:border-color 160ms ease}
+.field:focus{border-color:var(--ouro)}
+.remember{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--suave)}
+.remember input{width:18px;height:18px;accent-color:var(--ouro)}
+.lg .btn{width:100%;margin-top:16px;padding:14px;font-size:16px}
+@media (max-height:780px){ .lg .carla{height:130px} .login{place-items:start center} }
+.err{display:flex;align-items:center;gap:6px;min-height:20px;margin-top:10px;font-size:13px;color:var(--no)}
+.skel{height:120px;border-radius:var(--r);background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.08),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.vazio{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.vazio img{height:170px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.vazio h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1.1}
+.vazio p{color:var(--suave);margin-top:6px;max-width:480px}
+.vazio .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* ===== Responsivo ===== */
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .span2{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .hd{padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:10px}
+  .brand img{width:36px;height:36px}.brand h1{font-size:21px}.brand p{display:none}
+  .sync{display:none}
+  .mtag{padding:6px 9px;margin-left:2px}.mtag span{display:none}.mtag img{height:11px}
+  .icon-btn{width:34px;height:34px}
+  main{padding:14px 14px 110px}
+  .toolbar{gap:10px}.toolbar .seg{width:100%}.toolbar .seg button{flex:1}
+  .tbl-tools .seg{width:100%}.tbl-tools .seg button{flex:none}
+  .chips{width:100%;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}   /* esmaece a borda: sinal de que dá para rolar */
+  .kpis{gap:10px}.card{padding:16px}
+  .kpi .v{font-size:38px}
+  .kpi .kicker{letter-spacing:.06em;font-size:10px;gap:5px}
+  .kpi .f{font-size:12px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .q{grid-template-columns:auto minmax(0,1fr);gap:10px 12px}
+  .q .acts{grid-column:1/-1}.q .acts .btn.wa{flex:1}
+  .tbl thead{display:none}
+  .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 4px;border-bottom:1px solid var(--linha2)}
+  .tbl td{padding:0;border:0}
+  .tbl td.c-tipo,.tbl td.c-data,.tbl td.c-conv{display:none}
+  .tbl td.c-ini{grid-column:1;font-size:12px;color:var(--apagado)}
+  .tbl td.chev{display:none}
+  .drawer{top:auto;left:0;width:100%;max-height:88vh;border-left:0;border-top:1px solid var(--linha);border-radius:22px 22px 0 0;transform:translateY(100%)}
+  .support{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 14px 10px 10px}
+  .support small{display:none}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100% - 28px)}   /* acima do botão de suporte */
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .drawer,.toast,.tt,.fill,.col i{transition:opacity 160ms ease!important}
+  .press:active{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="brand"><img src="../assets/monograma.jpg" alt="Domi Cerimonial">
+    <div><h1>Painel de respostas</h1><p>Domi Cerimonial · Monte o Seu Grande Dia</p></div></div>
+  <div class="hd-right">
+    <span class="sync" id="sync" aria-live="polite"></span>
+    <button class="icon-btn press" id="refresh" aria-label="Atualizar agora" title="Atualizar agora" hidden></button>
+    <button class="icon-btn press" id="logout" aria-label="Sair do painel" title="Sair do painel" hidden></button>
+    <a class="mtag press" href="https://tuzihd.com.br" target="_blank" rel="noopener" aria-label="Feito por Montaggio"><span>feito por</span><img src="montaggio.svg" alt="Montaggio"></a>
+  </div>
+</header>
+<div class="demo" id="demo" hidden></div>
+<main id="main"></main>
+
+<a class="support press" id="support" target="_blank" rel="noopener"><span class="bub"></span><span>Contato ou suporte<small>Fale com a Montaggio</small></span></a>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle"></aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="tt" id="tt" role="tooltip"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO
+   ===================================================================== */
+const CONFIG = {
+  // URL /exec do Apps Script (a mesma do jogo, CONFIG.LEAD_ENDPOINT)
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbwpsRVaHsTBlG_nCi0GcZU9p0XS5RFa0pDkJtcIVrAHofo0FMS0LjE6nmpBle46q_bBbQ/exec',
+  JOGO: '../',
+  SUPORTE: { whatsapp: '556993630689', msg: 'Olá! Preciso de ajuda com o painel da Domi Cerimonial.' },
+  CARLA_MSG: (n, tipo) => tipo === 'Aniversário'
+    ? `Olá, ${n}! Aqui é a Carla, da Domi Cerimonial. Vi o que você montou no Monte o Seu Grande Dia e quero marcar a nossa reunião inicial. Quando fica bom para você?`
+    : `Olá, ${n}! Aqui é a Carla, da Domi Cerimonial. Vi o que vocês montaram no Monte o Seu Grande Dia e quero marcar a nossa reunião inicial. Quando fica bom para vocês?`,
+  ATUALIZAR_SEG: 60,
+  PAROU_MIN: 30   // sem resposta por 30 min = parou no meio
+};
+const CHAVE_LS = 'domi_painel_chave';
+
+/* ===================================================================== utilitários */
+const pascal = n => n.replace(/(^|-)([a-z0-9])/g,(_,__,c)=>c.toUpperCase());
+function I(name){
+  const L = window.lucide && lucide.icons && lucide.icons[pascal(name)];
+  if(!L){ console.warn('[ícone ausente]', name); return '<svg class="ic" viewBox="0 0 24 24"></svg>'; }
+  const kids = Array.isArray(L[0]) ? L : L[2];
+  return `<svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kids.map(([t,a])=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('')}</svg>`;
+}
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN = n => n.toLocaleString('pt-BR');
+const pctOf = (a,b) => b ? Math.round(a/b*100) : 0;
+const DIA = 864e5;
+function ago(t){
+  const d=new Date(t), s=(Date.now()-d)/1000;
+  if(s<60) return 'agora'; if(s<3600) return `há ${Math.floor(s/60)} min`; if(s<86400) return `há ${Math.floor(s/3600)} h`;
+  if(s<172800) return 'ontem'; if(s<604800) return `há ${Math.floor(s/86400)} dias`;
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+}
+const fone = d => { d=String(d||''); return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d; };
+const waNum = d => { d=String(d||'').replace(/\D/g,''); return d.length<=11 ? '55'+d : d; };
+const primeiro = s => String(s||'').trim().split(/\s+/)[0] || '';
+const iniciais = s => { const p=String(s||'?').replace(/&/g,' ').trim().split(/\s+/).filter(Boolean); return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase(); };
+
+/* ===================================================================== dados */
+const TIPOS = [['Casamento','gem'],['Bodas','heart-handshake'],['Aniversário','cake'],['Corporativo','briefcase-business']];
+const TIPO_IC = Object.fromEntries(TIPOS);
+const STATUS = ['Jogando','Viu o convite','Deixou contato','Chamou no WhatsApp'];
+const ESTADO = {
+  whats:   {t:'Chamou no WhatsApp', i:'message-circle'},
+  contato: {t:'Deixou contato',     i:'user-check'},
+  jogando: {t:'Jogando agora',      i:'gamepad-2'},
+  convite: {t:'Parou no convite',   i:'mail-x'},
+  meio:    {t:'Parou no meio',      i:'circle-pause'},
+};
+let ITENS = [], AGORA = Date.now(), CHAVE = '', DEMO = false;
+const UI = { periodo: 30, tipo: 'Todos', aba: 'estilo', filtro: 'todos', busca: '', limite: 25, primeira: true };
+
+function enrich(it){
+  const r = it.respostas || {};
+  it.r = r; it.rank = STATUS.indexOf(it.status);
+  it.ini = new Date(it.inicio).getTime(); it.upd = new Date(it.atualizado).getTime();
+  it.lead = it.rank >= 2 && !!r.whatsapp;
+  it.quem = it.tipo==='Corporativo' ? (r.empresa||'') : it.tipo==='Aniversário' ? [r.aniversariante, r.idade?r.idade+' anos':''].filter(Boolean).join(' · ') : [r.nome1,r.nome2].filter(Boolean).join(' & ');
+  it.nome = r.nome || '';
+  it.titulo = it.nome || it.quem || 'Visitante sem contato';
+  it.conv = r.convidados || r.participantes || '';
+  const parado = (AGORA - it.upd) > CONFIG.PAROU_MIN*60e3;
+  it.estado = it.rank===3 ? 'whats' : it.rank===2 ? 'contato' : !parado ? 'jogando' : it.rank===1 ? 'convite' : 'meio';
+  return it;
+}
+
+/* ===================================================================== API */
+async function api(body){
+  const res = await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return res.json();
+}
+async function carregar(manual){
+  const rb = $('#refresh'); rb.classList.add('spin');
+  try{
+    let d;
+    if(DEMO) d = demoDados();
+    else { d = await api({acao:'listar', chave:CHAVE}); if(!d.ok){ if(d.erro==='chave'){ sair('A chave mudou. Entre de novo.'); return; } throw new Error(d.erro); } }
+    AGORA = new Date(d.agora||Date.now()).getTime();
+    ITENS = d.itens.map(enrich).sort((a,b)=>b.upd-a.upd);
+    render();
+    ultima = Date.now(); marcarSync();
+    if(manual) toast(I('check')+'Dados atualizados');
+  }catch(e){
+    console.warn(e);
+    if(!ITENS.length) $('#main').innerHTML = erroTela();
+    else toast(I('wifi-off')+'Não deu para atualizar agora. Tentamos de novo em instantes.');
+  }finally{ rb.classList.remove('spin'); }
+}
+let ultima = 0;
+function marcarSync(){ $('#sync').textContent = ultima ? 'Atualizado '+ago(ultima) : ''; }
+setInterval(marcarSync, 20e3);
+setInterval(()=>{ if(CHAVE||DEMO) if(document.visibilityState==='visible' && Date.now()-ultima > CONFIG.ATUALIZAR_SEG*1e3) carregar(); }, 15e3);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && (CHAVE||DEMO) && Date.now()-ultima > CONFIG.ATUALIZAR_SEG*1e3) carregar(); });
+
+/* ===================================================================== filtros */
+function noPeriodo(){ const ini = UI.periodo ? AGORA - UI.periodo*DIA : -Infinity; return ITENS.filter(x=>x.ini>=ini); }
+function filtrados(){ const p=noPeriodo(); return UI.tipo==='Todos' ? p : p.filter(x=>x.tipo===UI.tipo); }
+function anteriores(){ if(!UI.periodo) return null; const a=AGORA-2*UI.periodo*DIA, b=AGORA-UI.periodo*DIA; return ITENS.filter(x=>x.ini>=a && x.ini<b && (UI.tipo==='Todos'||x.tipo===UI.tipo)); }
+
+/* ===================================================================== render */
+function render(){
+  const main = $('#main');
+  if(!ITENS.length){ main.innerHTML = zeroTela(); ligarZero(); return; }
+  const L = filtrados(), leads = L.filter(x=>x.lead), prev = anteriores();
+  const aguardando = leads.filter(x=>!x.contatado);
+  const whats = L.filter(x=>x.rank===3).length;
+  const anim = UI.primeira ? ' enter' : ''; UI.primeira = false;
+  const contTipo = t => noPeriodo().filter(x=>t==='Todos'||x.tipo===t).length;
+  const per = {7:'7 dias',30:'30 dias',0:'Tudo'};
+
+  main.innerHTML = `
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Período">${[7,30,0].map(p=>`<button class="press" data-per="${p}" aria-pressed="${UI.periodo===p}">${per[p]}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Tipo de evento">
+      ${[['Todos','layout-grid'],...TIPOS].map(([t,ic])=>`<button class="chip press" data-tipo="${t}" aria-pressed="${UI.tipo===t}">${I(ic)}${t}<b class="num">${contTipo(t)}</b></button>`).join('')}
+    </div>
+  </div>
+
+  <section class="kpis${anim}" aria-label="Resumo">
+    ${kpi('main','user-plus','Novos contatos',fmtN(leads.length),
+      `${delta(leads.length, prev && prev.filter(x=>x.lead).length)}`,
+      aguardando.length ? `<button class="f press" data-ir="fila"><b>${aguardando.length}</b> aguardando retorno ${I('arrow-down')}</button>` : `<div class="f">${I('check')} todos já contatados</div>`)}
+    ${kpi('','gamepad-2','Pessoas que jogaram',fmtN(L.length),delta(L.length, prev && prev.length),
+      `<div class="f">${fmtN(L.filter(x=>x.rank>=1).length)} chegaram ao convite</div>`)}
+    ${kpi('','trending-up','Viraram contato',pctOf(leads.length,L.length)+'<small>%</small>','',
+      `<div class="f">de quem jogou deixou o WhatsApp</div>`)}
+    ${kpi('','message-circle','Chamaram no WhatsApp',fmtN(whats),'',
+      `<div class="f">${pctOf(whats,leads.length)}% dos contatos já chamaram a Domi Cerimonial</div>`)}
+  </section>
+
+  <div class="grid${anim}">
+    <section class="card span2" id="fila">
+      <div class="card-h"><div><div class="kicker">${I('bell-ring')}Prioridade</div><h2>Para chamar agora</h2></div>
+        ${aguardando.length>5?`<button class="link press act" data-ir="todas" data-filtro="aguardando">Ver todos (${aguardando.length}) ${I('arrow-right')}</button>`:''}</div>
+      ${aguardando.length ? `<div class="queue">${aguardando.slice(0,5).map(filaItem).join('')}</div>`
+        : `<div class="empty">${I('circle-check')}<b>Tudo em dia</b><span>Ninguém esperando retorno ${UI.periodo?`nos últimos ${per[UI.periodo]}`:''}.</span></div>`}
+    </section>
+
+    <section class="card" aria-labelledby="fnT">
+      <div class="card-h"><div><div class="kicker">${I('filter')}Jornada</div><h2 id="fnT">Funil do jogo</h2></div></div>
+      ${funil(L)}
+    </section>
+
+    <section class="card span2">
+      <div class="card-h"><div><div class="kicker">${I('activity')}Movimento</div><h2>Pessoas que jogaram por dia</h2></div>
+        <span class="sub act">${UI.periodo===7?'últimos 7 dias':'últimos 30 dias'}</span></div>
+      ${colunas(L)}
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><div class="kicker">${I('sparkles')}Gostos</div><h2>O que mais pedem</h2></div></div>
+      ${gostos(L)}
+    </section>
+
+    <section class="card span3" id="todas">
+      <div class="card-h"><div><div class="kicker">${I('list')}Respostas</div><h2>Todas as respostas</h2></div></div>
+      <div class="tbl-tools">
+        <label class="search">${I('search')}<span class="sr">Buscar</span><input id="busca" type="search" placeholder="Buscar por nome ou telefone" value="${esc(UI.busca)}"></label>
+        <div class="seg" role="group" aria-label="Situação">
+          ${[['todos','Todas'],['aguardando','Aguardando retorno'],['contatados','Contatados'],['parou','Pararam no meio']].map(([k,t])=>`<button class="press" data-filtro="${k}" aria-pressed="${UI.filtro===k}">${t}</button>`).join('')}
+        </div>
+      </div>
+      <div id="tabela">${tabela(L)}</div>
+    </section>
+  </div>`;
+  ligar();
+}
+
+function kpi(cls, ic, rot, val, d, foot){
+  return `<div class="card kpi ${cls}"><div class="kicker">${I(ic)}${rot}</div><div class="v">${val}</div>${d?`<div class="f">${d}</div>`:''}${foot}</div>`;
+}
+function delta(a, b){
+  if(b==null) return '';
+  const per = UI.periodo===7?'7':'30';
+  if(b===0 && a===0) return `<span class="delta">=</span> igual aos ${per} dias anteriores`;
+  const d = a-b, cls = d>0?'up':d<0?'down':'';
+  return `<span class="delta ${cls}">${d>0?I('arrow-up'):d<0?I('arrow-down'):''}${d>0?'+':''}${fmtN(d)}</span> vs ${per} dias anteriores`;
+}
+
+function filaItem(x){
+  const r=x.r;
+  return `<div class="q">
+    <div class="av" aria-hidden="true">${esc(iniciais(x.nome||x.quem))}</div>
+    <div class="who press" data-abrir="${esc(x.id)}" role="button" tabindex="0" aria-label="Ver respostas de ${esc(x.titulo)}">
+      <div class="n">${esc(x.nome)}${x.quem && x.quem!==x.nome?` <span style="font-weight:600;color:var(--suave)">· ${esc(x.quem)}</span>`:''}</div>
+      <div class="m"><span>${I(TIPO_IC[x.tipo]||'sparkles')}${esc(x.tipo)}</span>${r.data?`<span>${I('calendar-days')}${esc(r.data)}</span>`:''}${x.conv?`<span>${I('users')}${esc(x.conv)}</span>`:''}<span>${I('clock')}${ago(x.upd)}</span></div>
+    </div>
+    <div class="acts">
+      <a class="btn wa press" href="${waLink(x)}" target="_blank" rel="noopener">${I('message-circle')}Chamar no WhatsApp</a>
+      <button class="btn check press" data-contato="${esc(x.id)}" aria-pressed="false" aria-label="Já falei com ${esc(x.nome)}" title="Já falei com essa pessoa">${I('check')}</button>
+    </div></div>`;
+}
+const waLink = x => `https://wa.me/${waNum(x.r.whatsapp)}?text=${encodeURIComponent(CONFIG.CARLA_MSG(primeiro(x.nome), x.tipo))}`;
+
+function funil(L){
+  const etapas = [['Jogaram', L.length],['Chegaram ao convite', L.filter(x=>x.rank>=1).length],['Deixaram contato', L.filter(x=>x.lead).length],['Chamaram no WhatsApp', L.filter(x=>x.rank===3).length]];
+  const topo = etapas[0][1] || 1;
+  return `<div class="funnel">${etapas.map(([t,n],k)=>{
+    const ant = k ? etapas[k-1][1] : null;
+    return `<div class="fs" data-tt="<b>${t}</b><br>${fmtN(n)} ${n===1?'pessoa':'pessoas'} · ${pctOf(n,topo)}% de quem jogou${ant!=null?`<br>${pctOf(n,ant)}% da etapa anterior`:''}">
+      <div class="row"><b>${t}</b><span class="c">${fmtN(n)}</span><span class="p">${pctOf(n,topo)}%</span></div>
+      <div class="track"><div class="fill" style="width:${n?Math.max(2,n/topo*100):0}%"></div></div>
+      ${ant!=null && ant>n ? `<div class="drop">${fmtN(ant-n)} ficaram pelo caminho</div>`:''}</div>`; }).join('')}</div>`;
+}
+
+function colunas(L){
+  const dias = UI.periodo===7 ? 7 : 30, hoje = new Date(AGORA); hoje.setHours(0,0,0,0);
+  const base = hoje.getTime() - (dias-1)*DIA, cont = Array(dias).fill(0), leads = Array(dias).fill(0);
+  L.forEach(x=>{ const k=Math.floor((x.ini-base)/DIA); if(k>=0&&k<dias){ cont[k]++; if(x.lead) leads[k]++; } });
+  const max = Math.max(1,...cont), passo = dias===7?1:5;
+  const topo = Math.max(2, Math.ceil(max/2)*2);
+  return `<div class="cols" role="img" aria-label="Pessoas que jogaram por dia nos últimos ${dias} dias">
+    <div class="gl" style="bottom:100%"><span>${topo}</span></div><div class="gl" style="bottom:50%"><span>${topo/2}</span></div>
+    ${cont.map((n,k)=>{ const d=new Date(base+k*DIA);
+      return `<div class="col${n?'':' zero'}" data-tt="<b>${d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}</b><br>${n} ${n===1?'jogou':'jogaram'} · ${leads[k]} ${leads[k]===1?'contato':'contatos'}"><i style="height:${n/topo*100}%"></i></div>`; }).join('')}
+  </div>
+  <div class="xlab" aria-hidden="true">${cont.map((_,k)=>{ const d=new Date(base+k*DIA); return `<span>${(dias-1-k)%passo===0?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}</span>`; }).join('')}</div>`;
+}
+
+function gostos(L){
+  const abas = [['estilo','Estilo'],['momentos','Momentos'],['preocupacoes','Preocupações']];
+  const campo = { estilo: r=>r.estilos||r.temas||(r.objetivo?[r.objetivo]:[]), momentos: r=>r.momentos||r.estrutura||[], preocupacoes: r=>r.preocupacao||[] }[UI.aba];
+  const c = {}; L.forEach(x=>{ [].concat(campo(x.r)||[]).forEach(v=>{ c[v]=(c[v]||0)+1; }); });
+  const top = Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6), max = top.length ? top[0][1] : 1;
+  const frases = UI.aba==='preocupacoes' ? L.filter(x=>x.r.preocupacaoOutros).slice(0,3) : [];
+  return `<div class="tabs" role="tablist">${abas.map(([k,t])=>`<button class="press" role="tab" data-aba="${k}" aria-selected="${UI.aba===k}">${t}</button>`).join('')}</div>
+    ${top.length ? `<div class="hbars">${top.map(([t,n])=>`<div class="hb" data-tt="<b>${esc(t)}</b><br>${n} ${n===1?'escolha':'escolhas'}"><div class="row"><span>${esc(t)}</span><b>${n}</b></div><div class="track"><div class="fill" style="width:${n/max*100}%"></div></div></div>`).join('')}</div>`
+      : `<div class="empty" style="padding:16px 0">${I('sparkles')}<span>Ainda sem escolhas neste filtro.</span></div>`}
+    ${frases.length?`<div class="quotes"><span class="lb">Nas palavras deles</span>${frases.map(x=>`<p>“${esc(x.r.preocupacaoOutros)}”</p>`).join('')}</div>`:''}`;
+}
+
+function tabela(L){
+  const q = UI.busca.trim().toLowerCase(), qd = q.replace(/\D/g,'');
+  let rows = L.filter(x=>{
+    if(UI.filtro==='aguardando' && !(x.lead && !x.contatado)) return false;
+    if(UI.filtro==='contatados' && !x.contatado) return false;
+    if(UI.filtro==='parou' && !(x.estado==='meio'||x.estado==='convite')) return false;
+    if(!q) return true;
+    return [x.nome,x.quem,x.tipo].join(' ').toLowerCase().includes(q) || (qd.length>=3 && String(x.r.whatsapp||'').includes(qd));
+  });
+  if(!rows.length) return `<div class="empty">${I('search-x')}<b>Nada por aqui</b><span>Nenhuma resposta com esse filtro.</span></div>`;
+  const total = rows.length; rows = rows.slice(0, UI.limite);
+  return `<table class="tbl"><thead><tr><th>Quem</th><th>Tipo</th><th>Situação</th><th>Data do evento</th><th>Convidados</th><th>Atualizado</th><th></th></tr></thead><tbody>
+    ${rows.map(x=>{ const e=ESTADO[x.estado];
+      return `<tr data-abrir="${esc(x.id)}" tabindex="0">
+        <td><div class="n">${esc(x.titulo)}</div>${x.nome&&x.quem&&x.quem!==x.nome?`<div class="s">${esc(x.quem)}</div>`:x.lead?'':`<div class="s">${esc(x.tipo)}</div>`}</td>
+        <td class="c-tipo"><span class="ty">${I(TIPO_IC[x.tipo]||'sparkles')}${esc(x.tipo)}</span></td>
+        <td><span class="st ${x.estado}">${I(e.i)}${e.t}${x.estado==='meio'?` · ${x.pct}%`:''}</span>${x.contatado?` <span class="done-tag">${I('check')}contatado</span>`:''}</td>
+        <td class="c-data">${esc(x.r.data||'—')}</td>
+        <td class="c-conv num">${esc(x.conv||'—')}</td>
+        <td class="c-ini">${ago(x.upd)}</td>
+        <td class="chev">${I('chevron-right')}</td></tr>`; }).join('')}
+  </tbody></table>
+  ${total>UI.limite?`<div class="more-row"><button class="btn ghost press" id="mais">Mostrar mais (${total-UI.limite})</button></div>`:''}`;
+}
+
+/* ===================================================================== interações */
+function ligar(){
+  const m = $('#main');
+  m.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{ UI.periodo=+b.dataset.per; UI.limite=25; render(); });
+  m.querySelectorAll('[data-tipo]').forEach(b=>b.onclick=()=>{ UI.tipo=b.dataset.tipo; UI.limite=25; render(); });
+  m.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{ UI.aba=b.dataset.aba; render(); });
+  m.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{ UI.filtro=b.dataset.filtro; UI.limite=25; render(); if(b.dataset.ir) document.getElementById(b.dataset.ir).scrollIntoView({behavior:'smooth',block:'start'}); });
+  m.querySelectorAll('[data-ir]:not([data-filtro])').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.ir).scrollIntoView({behavior:'smooth',block:'start'}));
+  const bx = $('#busca'); if(bx) bx.oninput=()=>{ UI.busca=bx.value; UI.limite=25; $('#tabela').innerHTML=tabela(filtrados()); ligarTabela(); };
+  m.querySelectorAll('[data-contato]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); marcar(b.dataset.contato, true); });
+  m.querySelectorAll('.who[data-abrir]').forEach(el=>{ el.onclick=()=>abrir(el.dataset.abrir); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrir(el.dataset.abrir); } }; });
+  ligarTabela(); ligarTT(m);
+}
+function ligarTabela(){
+  document.querySelectorAll('#tabela tr[data-abrir]').forEach(tr=>{ tr.onclick=()=>abrir(tr.dataset.abrir); tr.onkeydown=e=>{ if(e.key==='Enter'){ abrir(tr.dataset.abrir); } }; });
+  const mb=$('#mais'); if(mb) mb.onclick=()=>{ UI.limite+=25; $('#tabela').innerHTML=tabela(filtrados()); ligarTabela(); };
+}
+
+/* Tooltip: segue o ponteiro, sem atraso (é leitura de dado, não decoração) */
+const tt = $('#tt');
+function ligarTT(root){
+  root.querySelectorAll('[data-tt]').forEach(el=>{
+    el.onpointerenter = el.onpointermove = e=>{ if(e.pointerType==='touch') return; tt.innerHTML=el.dataset.tt; tt.style.left=e.clientX+'px'; tt.style.top=e.clientY+'px'; tt.classList.add('on'); };
+    el.onpointerleave = ()=>tt.classList.remove('on');
+  });
+}
+addEventListener('scroll',()=>tt.classList.remove('on'),{passive:true});
+
+async function marcar(id, valor){
+  const x = ITENS.find(i=>i.id===id); if(!x) return;
+  const antes = x.contatado; x.contatado = valor; render(); if(drAberto===id) abrir(id, true);
+  toast(I(valor?'circle-check':'rotate-ccw')+(valor?`Contato com ${esc(primeiro(x.nome)||'essa pessoa')} registrado`:'Voltou para “aguardando retorno”'), valor?()=>marcar(id,false):null);
+  if(DEMO) return;
+  try{ const d = await api({acao:'contatado', chave:CHAVE, id, valor}); if(!d.ok) throw new Error(d.erro); }
+  catch(e){ x.contatado = antes; render(); toast(I('wifi-off')+'Não deu para salvar. Tente de novo.'); }
+}
+
+/* ===================================================================== gaveta */
+let drAberto = null, drVoltar = null;
+const ROT = [
+  ['data','calendar-days','Data do evento'],['convidados','users','Convidados'],['participantes','users','Participantes'],
+  ['anos','hourglass','Anos juntos'],['boda','gem','Bodas'],['idade','cake','Idade'],
+  ['formato','map-pin','Formato'],['local','map-pin','Local'],['evento','briefcase-business','Evento'],['objetivo','target','Objetivo'],
+  ['estilos','palette','Estilos que amaram'],['temas','palette','Temas que amaram'],['estilosNao','x','Estilos descartados'],['trajes','shirt','Looks'],
+  ['momentos','party-popper','Momentos'],['estrutura','layout-grid','Estrutura'],['preocupacao','moon','Preocupações'],
+];
+function abrir(id, silencioso){
+  const x = ITENS.find(i=>i.id===id); if(!x) return;
+  const r = x.r, e = ESTADO[x.estado], dr = $('#drawer');
+  const linhas = ROT.filter(([k])=>r[k]!=null && r[k]!=='' && !(Array.isArray(r[k])&&!r[k].length))
+    .map(([k,ic,t])=>`<dt>${I(ic)}${t}</dt><dd>${esc(Array.isArray(r[k])?r[k].join(', '):r[k])}</dd>`);
+  if(x.tipo==='Aniversário' && r.surpresa) linhas.push(`<dt>${I('gift')}Surpresa</dt><dd>Sim</dd>`);
+  dr.innerHTML = `
+    <div class="dr-top"><div class="av" aria-hidden="true">${esc(iniciais(x.nome||x.quem))}</div>
+      <div style="min-width:0"><h3 id="drTitle">${esc(x.titulo)}</h3><div class="s">${x.quem&&x.quem!==x.titulo?esc(x.quem)+' · ':''}${esc(x.tipo)}</div></div>
+      <button class="icon-btn press x" id="drX" aria-label="Fechar">${I('x')}</button></div>
+    <div class="dr-badges"><span class="st ${x.estado}">${I(e.i)}${e.t}</span>${x.contatado?`<span class="done-tag">${I('check')}contatado</span>`:''}</div>
+    ${x.lead?`<div class="box"><h4>${I('phone')}Contato</h4>
+      <dl class="kv"><dt>${I('user')}Nome</dt><dd>${esc(x.nome)}</dd><dt>${I('phone')}WhatsApp</dt><dd class="num">${esc(fone(r.whatsapp))}</dd></dl>
+      <div class="dr-acts"><a class="btn wa press" href="${waLink(x)}" target="_blank" rel="noopener">${I('message-circle')}Chamar no WhatsApp</a>
+        <button class="btn ${x.contatado?'gold':'ghost'} press" id="drC" aria-pressed="${x.contatado}">${I('check')}${x.contatado?'Contatado':'Marcar contatado'}</button></div>
+      ${r.consentimento?`<p class="consent">${I('shield-check')} Aceitou receber contato pelo WhatsApp em ${esc(new Date(r.consentimento.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))}.</p>`:''}</div>`
+    :`<div class="box"><h4>${I('user-x')}Sem contato</h4><p style="color:var(--suave);font-size:14px">Essa pessoa ${x.estado==='jogando'?'ainda está jogando':'não chegou a deixar o WhatsApp'}. Sem consentimento, o nome e o telefone não são guardados.</p></div>`}
+    ${r.preocupacaoOutros?`<div class="box"><h4>${I('quote')}Nas palavras deles</h4><p class="quote">“${esc(r.preocupacaoOutros)}”</p></div>`:''}
+    <div class="box"><h4>${I('list-checks')}Respostas</h4>${linhas.length?`<dl class="kv">${linhas.join('')}</dl>`:'<p style="color:var(--suave);font-size:14px">Ainda sem respostas.</p>'}</div>
+    <div class="box journey"><h4>${I('route')}Jornada no jogo</h4>
+      <div class="track"><div class="fill" style="width:${Math.max(2,x.pct||0)}%"></div></div>
+      <p>${x.pct||0}% do jogo · começou ${ago(x.ini)} · última resposta ${ago(x.upd)}${r.origem&&r.origem!=='direto'?` · veio de ${esc(r.origem)}`:''}</p></div>`;
+  $('#drX').onclick = fechar;
+  const c = $('#drC'); if(c) c.onclick = ()=>marcar(x.id, !x.contatado);
+  if(!silencioso){ drVoltar = document.activeElement; dr.classList.add('on'); $('#scrim').classList.add('on'); dr.scrollTop=0; setTimeout(()=>$('#drX').focus(),50); }
+  drAberto = id;
+}
+function fechar(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); drAberto=null; if(drVoltar && drVoltar.focus) drVoltar.focus(); }
+$('#scrim').onclick = fechar;
+addEventListener('keydown',e=>{ if(e.key==='Escape' && drAberto) fechar(); });
+
+/* ===================================================================== toast */
+let tTimer;
+function toast(html, desfazer){
+  const t = $('#toast'); t.innerHTML = html + (desfazer?'<button>Desfazer</button>':'');
+  if(desfazer) t.querySelector('button').onclick=()=>{ t.classList.remove('on'); desfazer(); };
+  t.classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(()=>t.classList.remove('on'), desfazer?5000:2600);
+}
+
+/* ===================================================================== telas especiais */
+function zeroTela(){
+  return `<section class="card vazio enter"><img src="../assets/carla/boas-vindas.webp" alt="">
+    <div><div class="kicker">${I('sparkles')}Tudo pronto</div><h2>Ainda não chegou nenhuma resposta</h2>
+    <p>Assim que alguém jogar o Monte o Seu Grande Dia, as respostas aparecem aqui sozinhas, a cada minuto.</p>
+    <div class="row"><button class="btn gold press" id="copiar">${I('link')}Copiar link do jogo</button><a class="btn ghost press" href="${CONFIG.JOGO}" target="_blank" rel="noopener">${I('external-link')}Abrir o jogo</a></div></div></section>`;
+}
+function ligarZero(){ const c=$('#copiar'); if(c) c.onclick=async()=>{ try{ await navigator.clipboard.writeText(new URL(CONFIG.JOGO,location.href).href); toast(I('check')+'Link copiado'); }catch(e){ toast(I('circle-alert')+'Não deu para copiar'); } }; }
+function erroTela(){
+  setTimeout(()=>{ const b=$('#tentar'); if(b) b.onclick=()=>carregar(true); });
+  return `<section class="card vazio"><div><div class="kicker">${I('wifi-off')}Sem conexão</div><h2>Não conseguimos buscar as respostas</h2>
+    <p>Confira a internet e tente de novo. Se continuar, fale com o suporte no canto da tela.</p>
+    <div class="row"><button class="btn gold press" id="tentar">${I('rotate-cw')}Tentar de novo</button></div></div></section>`;
+}
+function telaEntrar(msg){
+  $('#refresh').hidden = $('#logout').hidden = true; $('#sync').textContent='';
+  $('#main').innerHTML = `<div class="login"><div class="lg">
+    <img class="carla" src="../assets/carla/boas-vindas.webp" alt="">
+    <form class="card" id="fEntrar" novalidate>
+      <h2>Painel de respostas</h2><p class="lead">Digite a chave de acesso para ver quem jogou e quem quer falar com a Domi Cerimonial.</p>
+      <label class="sr" for="chave">Chave de acesso</label>
+      <input class="field" id="chave" type="password" autocomplete="current-password" placeholder="Chave de acesso" required>
+      <label class="remember"><input type="checkbox" id="lembrar" checked>Lembrar neste aparelho</label>
+      <div class="err" id="erro" aria-live="assertive">${msg?I('circle-alert')+esc(msg):''}</div>
+      <button class="btn gold press" id="bEntrar">${I('lock-open')}Entrar</button>
+    </form></div></div>`;
+  const f=$('#fEntrar'), inp=$('#chave'), er=$('#erro'), bt=$('#bEntrar');
+  setTimeout(()=>inp.focus(),60);
+  f.onsubmit = async e=>{
+    e.preventDefault(); const k=inp.value.trim(); if(!k){ er.innerHTML=I('circle-alert')+'Digite a chave.'; return; }
+    if(!CONFIG.ENDPOINT){ er.innerHTML=I('circle-alert')+'O painel ainda não foi ligado à planilha.'; return; }
+    bt.disabled=true; bt.innerHTML=I('loader-circle')+'Entrando…'; bt.querySelector('.ic').style.animation='spin .6s linear infinite'; er.innerHTML='';
+    try{
+      const d = await api({acao:'listar', chave:k});
+      if(!d.ok){ er.innerHTML=I('circle-alert')+(d.erro==='chave'?'Chave incorreta. Confira e tente de novo.':'Algo deu errado. Tente de novo.'); return; }
+      CHAVE=k; ($('#lembrar').checked?localStorage:sessionStorage).setItem(CHAVE_LS,k);
+      iniciar(d);
+    }catch(err){ er.innerHTML=I('wifi-off')+'Sem conexão com a planilha. Tente de novo.'; }
+    finally{ bt.disabled=false; bt.innerHTML=I('lock-open')+'Entrar'; }
+  };
+}
+function iniciar(d){
+  $('#refresh').hidden = false; $('#logout').hidden = DEMO;
+  UI.primeira = true;
+  if(d){ AGORA=new Date(d.agora||Date.now()).getTime(); ITENS=d.itens.map(enrich).sort((a,b)=>b.upd-a.upd); ultima=Date.now(); marcarSync(); render(); }
+  else { $('#main').innerHTML='<div class="kpis">'+'<div class="skel"></div>'.repeat(4)+'</div><div class="skel" style="height:320px"></div>'; carregar(); }
+}
+function sair(msg){ CHAVE=''; localStorage.removeItem(CHAVE_LS); sessionStorage.removeItem(CHAVE_LS); ITENS=[]; fechar(); telaEntrar(msg); }
+
+/* ===================================================================== demonstração (?demo=1) */
+function demoDados(){
+  if(demoDados.c) return demoDados.c;
+  let s=7; const rnd=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }, pick=a=>a[Math.floor(rnd()*a.length)], some=(a,n)=>a.filter(()=>rnd()<n/a.length);
+  const N1=['Ana','Bruna','Camila','Daniela','Fernanda','Juliana','Larissa','Mariana','Patrícia','Renata','Gabriel','Lucas','Rafael','Thiago','Pedro','Marcos'];
+  const N2=['João','Felipe','André','Bruno','Diego','Gustavo','Helena','Isabela','Letícia','Paula','Carolina','Vitor'];
+  const EST=['Romântico Clássico','Minimalista Chic','Barroco com Pérolas','Boho no Campo','Jardim Secreto','Urbano Moderno'];
+  const MOM=['Valsa','Brinde','Buquê','Homenagens','Show ao vivo','Chuva de pétalas','Corte do bolo','Making Of','Assessoria de vestir','Trend'];
+  const PRE=['Escolher fornecedores certos','Falta de tempo para organizar','Imprevistos no grande dia','Palpites da família','Controlar convidados e confirmações'];
+  const OUT=['Medo de chover no dia da cerimônia ao ar livre.','Minha sogra quer opinar em tudo.','Queremos um casamento leve, sem correria.'];
+  const itens=[], agora=Date.now();
+  for(let i=0;i<86;i++){
+    const tipo=pick(['Casamento','Casamento','Casamento','Bodas','Aniversário','Corporativo']);
+    const ini=agora-Math.pow(rnd(),1.4)*32*DIA, upd=ini+rnd()*9*60e3;
+    const p=rnd(), status = p<.2?'Chamou no WhatsApp':p<.47?'Deixou contato':p<.62?'Viu o convite':'Jogando';
+    const st=STATUS.indexOf(status), r={convidados:String(Math.round(4+rnd()*36)*10), origem:pick(['direto','instagram / stories','instagram / bio'])};
+    const d=new Date(agora+(60+rnd()*500)*DIA); r.data=d.toLocaleDateString('pt-BR');
+    if(tipo==='Corporativo'){ r.empresa=pick(['Acme Engenharia','Grupo Horizonte','Vale Tech','Clínica Viva']); r.evento=pick(['Premiação','Confraternização de fim de ano','Lançamento de produto']); r.objetivo=pick(['Integrar a equipe','Celebrar resultados','Encantar clientes e parceiros']); r.participantes=r.convidados; delete r.convidados; r.estrutura=some(['Palco, som e telão','Coffee break','Jantar ou buffet','Brindes','Banda ou DJ'],3); }
+    else if(tipo==='Aniversário'){ r.idade=pick([15,18,30,40,50,60]); r.temas=some(['Tropical','Balada Neon','Jantar Elegante','Boteco Chique','Baile à Fantasia'],2); r.local=pick(['Salão de festas','Casa ou sítio','Restaurante ou bar']); r.momentos=some(['Parabéns','Entrada especial','Pista de dança','Brinde','Valsa'],3); r.surpresa=rnd()<.3; }
+    else { r.estilos=some(EST,2); r.momentos=some(tipo==='Bodas'?['Renovação dos votos','Valsa','Brinde','Corte do bolo','Homenagem dos filhos e netos']:MOM,4);
+      if(tipo==='Bodas'){ r.anos=pick([10,15,25,30,40,50]); r.boda={10:'Estanho',15:'Cristal',25:'Prata',30:'Pérola',40:'Rubi',50:'Ouro'}[r.anos]; r.formato=pick(['Renovação de votos com ou sem cerimônia','Almoço ou jantar intimista','Festa para família e amigos']); }
+      else { r.formato=pick(['Igreja + salão de festas','Tudo ao ar livre','Mini wedding','Destination / praia']); r.trajes=some(['Vestido Princesa','Vestido Sereia','Slip Dress Minimalista','Terno Clássico'],2); if(st>=1){ r.preocupacao=some(PRE,2); if(rnd()<.25) r.preocupacaoOutros=pick(OUT); } } }
+    if(st>=2){ const a=pick(N1), b=pick(N2); r.nome=a+' '+pick(['Souza','Lima','Alves','Costa','Rocha','Martins']); r.whatsapp='319'+String(Math.floor(1e7+rnd()*9e7)).slice(0,8);
+      if(tipo==='Casamento'||tipo==='Bodas'){ r.nome1=a; r.nome2=b; } if(tipo==='Aniversário') r.aniversariante=rnd()<.6?a:pick(N2);
+      r.consentimento={aceito:true,em:new Date(upd).toISOString()}; }
+    itens.push({id:'demo-'+i,inicio:new Date(ini).toISOString(),atualizado:new Date(upd).toISOString(),tipo,status,etapa:0,pct:st>=2?100:Math.round(20+rnd()*(st?60:55)),contatado:st>=2&&rnd()<.55,respostas:r});
+  }
+  return demoDados.c = {ok:true, agora:new Date().toISOString(), itens};
+}
+
+/* ===================================================================== início */
+$('#refresh').innerHTML = I('rotate-cw'); $('#refresh').onclick = ()=>carregar(true);
+$('#logout').innerHTML = I('log-out'); $('#logout').onclick = ()=>sair();
+const sup = $('#support'); sup.href = `https://wa.me/${CONFIG.SUPORTE.whatsapp}?text=${encodeURIComponent(CONFIG.SUPORTE.msg)}`; sup.querySelector('.bub').innerHTML = I('headset');
+
+DEMO = new URLSearchParams(location.search).has('demo');
+if(DEMO){ $('#demo').hidden=false; $('#demo').innerHTML=I('flask-conical')+'Dados de exemplo: nada aqui é real. Para ver as respostas de verdade, abra o painel sem “?demo=1”.'; iniciar(); }
+else { CHAVE = localStorage.getItem(CHAVE_LS) || sessionStorage.getItem(CHAVE_LS) || ''; if(CHAVE) iniciar(); else telaEntrar(); }
+</script>
+</body>
+</html>

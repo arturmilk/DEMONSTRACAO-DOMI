@@ -255,8 +255,8 @@ input[type=range]{width:100%;margin-top:6px;accent-color:var(--ouro);height:30px
 const CONFIG = {
   WHATS: '5531987592400',
   INSTAGRAM: 'https://instagram.com/domicerimonial',
-  // URL para salvar o lead (Google Apps Script, Supabase, CRM...). Vazio = só demo.
-  LEAD_ENDPOINT: '',
+  // Apps Script na conta da Montaggio (planilha "Domi Cerimonial — Respostas do jogo")
+  LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwpsRVaHsTBlG_nCi0GcZU9p0XS5RFa0pDkJtcIVrAHofo0FMS0LjE6nmpBle46q_bBbQ/exec',
   LOGO: 'assets/logo-domi.jpg',
   MONO: 'assets/monograma.jpg',
   // Carla, dona da Domi Cerimonial, fala as dicas. Troque a ilustração por uma foto real (quadrada) quando tiver.
@@ -286,7 +286,9 @@ function I(name, extra=''){
 const lead = {};
 let ORIGEM='direto';
 try{ const u=new URLSearchParams(location.search); ORIGEM=['utm_source','utm_medium','utm_campaign'].map(k=>u.get(k)).filter(Boolean).join(' / ')||'direto'; }catch(e){}
-function resetLead(tipo, extra){ for(const k in lead) delete lead[k]; Object.assign(lead,{tipo,data:'',nome:'',whatsapp:'',consentimento:null,origem:ORIGEM},extra||{}); }
+let SID='';   // uma sessão por partida: o painel junta tudo o que a pessoa respondeu numa linha só
+const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12));
+function resetLead(tipo, extra){ SID=novoId(); for(const k in lead) delete lead[k]; Object.assign(lead,{tipo,data:'',nome:'',whatsapp:'',consentimento:null,origem:ORIGEM},extra||{}); }
 
 const ESTILOS = [
   {id:'Romântico Clássico', i:'heart',     d:'Rosas, velas, candelabros e muito branco', bg:'linear-gradient(160deg,#ffd6e0,#c4708f)', pal:['#f7e1e6','#d98fa8','#ffffff','#c9a45c']},
@@ -332,6 +334,7 @@ function go(i, isBack){
   setBar(s.pct,s.lbl); $('#back').hidden = i<=1 || s.noBack; s.render(w);
   fitObs.disconnect(); fitObs.observe(w); fit();
   track((lead.tipo||'portas')+'_etapa_'+i);
+  if(i>0 && lead.tipo) progresso(i, s);
 }
 let lastGo=0;   // toque duplo rápido não pula etapa
 /* Cabe na tela sem scroll: a Carla ocupa o espaço que sobra (120 a 244px);
@@ -357,15 +360,23 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function save(){ try{ localStorage.setItem('domi_lead', JSON.stringify(lead)); }catch(e){} }
 function track(ev){ (window.dataLayer=window.dataLayer||[]).push({event:'domi_jogo',etapa:ev}); }
 
+/* Envio para a planilha (Apps Script). text/plain + no-cors: sem preflight, funciona no navegador do Instagram. */
+function enviar(evt, extra){
+  if(!CONFIG.LEAD_ENDPOINT || !SID || !lead.tipo) return Promise.resolve(true);
+  return fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({evt,sid:SID,tipo:lead.tipo},extra||{}))}).then(()=>true,e=>{ console.warn('Falha ao enviar',evt,e); return false; });
+}
+/* Progresso a cada tela, SEM dados pessoais: nome e WhatsApp só seguem com o consentimento (LGPD) */
+const PESSOAIS=['nome','whatsapp','nome1','nome2','aniversariante','consentimento'];
+function progresso(i, s){
+  const r={}; for(const k in lead) if(!PESSOAIS.includes(k) && k[0]!=='_') r[k]=lead[k];
+  enviar('progresso',{etapa:i,pct:s.pct,convite:!!s.gate,respostas:r});
+}
 /* Envia o lead ao servidor ANTES de abrir o WhatsApp (o navegador do Instagram pode perder o estado) */
 async function sendLead(){
   for(const k in lead) if(/Outros$/.test(k)){ const r=textoNatural(lead[k]); if(r.ok) lead[k]=r.t; else delete lead[k]; }
-  save(); console.log('[Domi Cerimonial lead]', lead);
-  if(!CONFIG.LEAD_ENDPOINT) return true;
-  try{
-    await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)});
-    return true;
-  }catch(e){ console.warn('Falha ao enviar lead',e); return false; }
+  save();
+  return enviar('lead',{respostas:lead});
 }
 
 /* Dica da Domi Cerimonial: a Carla fala em um balão, com "Saber mais" */
@@ -536,6 +547,7 @@ function S_opts(c){ return {lbl:c.lbl, render(w){
   head(w,c.k,c.icon,call(c.title),c.sub);
   const b=NEXT(c.btn); b.disabled=true;
   if(c.multi) lead[c.key]=[];
+  if(c.outros) delete lead[c.key+'Outros'];   // voltou na tela: texto antigo não vale mais
   const OUT='Outros'; let txt=null, txtOk=false;
   const list=c.outros?[...c.list,{id:OUT,i:'pencil-line'}]:c.list;
   const estado=v=>{ const temOut=c.multi?v.includes(OUT):v===OUT;
@@ -588,7 +600,7 @@ function S_count(c){ return {lbl:c.lbl||'QUEM VAI CELEBRAR', render(w){
 function S_susto(c){ return {lbl:'SUSTO DO PLANEJAMENTO!', render(w){ w.classList.add('susto'); susto(w,c); }}; }
 
 /* Gate: pede nome + WhatsApp para liberar o resultado */
-function S_gate(c){ return {lbl:c.lbl||'SEU CONVITE ESTÁ PRONTO', render(w){
+function S_gate(c){ return {lbl:c.lbl||'SEU CONVITE ESTÁ PRONTO', gate:true, render(w){
   w.innerHTML=`<div class="step-k">${I('mail-open')}${c.kicker}</div><h2>${call(c.title)}</h2>
   <div class="preview"><div class="blur"><div class="serif" style="font-size:26px">${esc(call(c.pTitle))}</div><div class="icons">${call(c.pIcons).map(x=>I(x)).join('')}</div><p>${esc(call(c.pLine))}</p></div><div class="lock"><span class="seal">${I('lock')}</span></div></div>
   <p class="lead" style="margin-top:14px">${c.ask||'Para quem a gente entrega o convite?'}</p>
@@ -619,7 +631,7 @@ function S_result(c){ return {lbl:c.lbl, noBack:true, render(w){
     <div class="palette">${r.pal.map(col=>`<i style="background:${col}"></i>`).join('')}</div>
     <div class="rows">${r.rows.map(x=>`<div>${I(x[0])}<b>${x[1]}</b><span>${esc(x[2])}</span></div>`).join('')}</div></div>`;
   const a=h(`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATS}?text=${encodeURIComponent(r.msg)}">${I('message-circle')} Chamar no WhatsApp</a>`);
-  a.onclick=()=>track(lead.tipo+'_clique_whatsapp');
+  a.onclick=()=>{ track(lead.tipo+'_clique_whatsapp'); enviar('whatsapp'); };
   const fim={Casamento:'celebracao',Bodas:'celebracao'}[lead.tipo]||'escolhas';
   tip(w, `<b>${r.h2}</b> Me chama no WhatsApp e a gente marca a nossa reunião inicial.`, null, fim, 'Recado da Carla');
   const row=h(`<div class="row2"><button class="btn silver icon" aria-label="Salvar imagem para os Stories" title="Imagem para os Stories">${I('download')}</button><button class="btn ghost icon" aria-label="Jogar de novo" title="Jogar de novo">${I('rotate-ccw')}</button></div>`);
