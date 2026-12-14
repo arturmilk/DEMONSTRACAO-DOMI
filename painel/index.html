@@ -58,7 +58,6 @@ a{color:inherit}
 .mtag span{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--apagado)}
 .mtag img{height:13px;width:auto;display:block}
 
-.demo{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:rgba(242,219,160,.12);border-bottom:1px solid var(--linha);color:var(--ouro2);font-size:13px;font-weight:700}
 
 /* ===== Página ===== */
 main{position:relative;max-width:1280px;margin:0 auto;padding:22px 28px 110px}
@@ -231,7 +230,7 @@ main{position:relative;max-width:1280px;margin:0 auto;padding:22px 28px 110px}
 .tt.on{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
 .tt b{font-weight:800}
 
-/* ===== Entrada (chave) ===== */
+/* ===== Entrada (senha) ===== */
 .login{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:20px 20px 96px}   /* 96px: o botão de suporte nunca cobre o "Entrar" */.lg{width:min(420px,100%);text-align:center}
 .lg .carla{height:190px;display:block;margin:0 auto -6px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 .lg .card{padding:26px 24px;text-align:left}
@@ -304,7 +303,6 @@ main{position:relative;max-width:1280px;margin:0 auto;padding:22px 28px 110px}
     <a class="mtag press" href="https://tuzihd.com.br" target="_blank" rel="noopener" aria-label="Feito por Montaggio"><span>feito por</span><img src="montaggio.svg" alt="Montaggio"></a>
   </div>
 </header>
-<div class="demo" id="demo" hidden></div>
 <main id="main"></main>
 
 <a class="support press" id="support" target="_blank" rel="noopener"><span class="bub"></span><span>Contato ou suporte<small>Fale com a Montaggio</small></span></a>
@@ -365,7 +363,7 @@ const ESTADO = {
   convite: {t:'Parou no convite',   i:'mail-x'},
   meio:    {t:'Parou no meio',      i:'circle-pause'},
 };
-let ITENS = [], AGORA = Date.now(), CHAVE = '', DEMO = false;
+let ITENS = [], AGORA = Date.now(), CHAVE = '';
 const UI = { periodo: 30, tipo: 'Todos', aba: 'estilo', filtro: 'todos', busca: '', limite: 25, primeira: true };
 
 function enrich(it){
@@ -391,9 +389,8 @@ async function api(body){
 async function carregar(manual){
   const rb = $('#refresh'); rb.classList.add('spin');
   try{
-    let d;
-    if(DEMO) d = demoDados();
-    else { d = await api({acao:'listar', chave:CHAVE}); if(!d.ok){ if(d.erro==='chave'){ sair('A chave mudou. Entre de novo.'); return; } throw new Error(d.erro); } }
+    const d = await api({acao:'listar', chave:CHAVE});
+    if(!d.ok){ if(d.erro==='chave'){ sair('A senha mudou. Entre de novo.'); return; } throw new Error(d.erro); }
     AGORA = new Date(d.agora||Date.now()).getTime();
     ITENS = d.itens.map(enrich).sort((a,b)=>b.upd-a.upd);
     render();
@@ -408,8 +405,8 @@ async function carregar(manual){
 let ultima = 0;
 function marcarSync(){ $('#sync').textContent = ultima ? 'Atualizado '+ago(ultima) : ''; }
 setInterval(marcarSync, 20e3);
-setInterval(()=>{ if(CHAVE||DEMO) if(document.visibilityState==='visible' && Date.now()-ultima > CONFIG.ATUALIZAR_SEG*1e3) carregar(); }, 15e3);
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && (CHAVE||DEMO) && Date.now()-ultima > CONFIG.ATUALIZAR_SEG*1e3) carregar(); });
+setInterval(()=>{ if(CHAVE && document.visibilityState==='visible' && Date.now()-ultima > CONFIG.ATUALIZAR_SEG*1e3) carregar(); }, 15e3);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && CHAVE && Date.now()-ultima > CONFIG.ATUALIZAR_SEG*1e3) carregar(); });
 
 /* ===================================================================== filtros */
 function noPeriodo(){ const ini = UI.periodo ? AGORA - UI.periodo*DIA : -Infinity; return ITENS.filter(x=>x.ini>=ini); }
@@ -605,7 +602,6 @@ async function marcar(id, valor){
   const x = ITENS.find(i=>i.id===id); if(!x) return;
   const antes = x.contatado; x.contatado = valor; render(); if(drAberto===id) abrir(id, true);
   toast(I(valor?'circle-check':'rotate-ccw')+(valor?`Contato com ${esc(primeiro(x.nome)||'essa pessoa')} registrado`:'Voltou para “aguardando retorno”'), valor?()=>marcar(id,false):null);
-  if(DEMO) return;
   try{ const d = await api({acao:'contatado', chave:CHAVE, id, valor}); if(!d.ok) throw new Error(d.erro); }
   catch(e){ x.contatado = antes; render(); toast(I('wifi-off')+'Não deu para salvar. Tente de novo.'); }
 }
@@ -660,7 +656,7 @@ function toast(html, desfazer){
 
 /* ===================================================================== telas especiais */
 function zeroTela(){
-  return `<section class="card vazio enter"><img src="../assets/carla/boas-vindas.webp" alt="">
+  return `<section class="card vazio enter"><img src="../assets/carla/boas-vindas.webp?v=2" alt="">
     <div><div class="kicker">${I('sparkles')}Tudo pronto</div><h2>Ainda não chegou nenhuma resposta</h2>
     <p>Assim que alguém jogar o Monte o Seu Grande Dia, as respostas aparecem aqui sozinhas, a cada minuto.</p>
     <div class="row"><button class="btn gold press" id="copiar">${I('link')}Copiar link do jogo</button><a class="btn ghost press" href="${CONFIG.JOGO}" target="_blank" rel="noopener">${I('external-link')}Abrir o jogo</a></div></div></section>`;
@@ -675,11 +671,11 @@ function erroTela(){
 function telaEntrar(msg){
   $('#refresh').hidden = $('#logout').hidden = true; $('#sync').textContent='';
   $('#main').innerHTML = `<div class="login"><div class="lg">
-    <img class="carla" src="../assets/carla/boas-vindas.webp" alt="">
+    <img class="carla" src="../assets/carla/boas-vindas.webp?v=2" alt="">
     <form class="card" id="fEntrar" novalidate>
-      <h2>Painel de respostas</h2><p class="lead">Digite a chave de acesso para ver quem jogou e quem quer falar com a Domi Cerimonial.</p>
-      <label class="sr" for="chave">Chave de acesso</label>
-      <input class="field" id="chave" type="password" autocomplete="current-password" placeholder="Chave de acesso" required>
+      <h2>Painel de respostas</h2><p class="lead">Digite a senha para ver quem jogou e quem quer falar com a Domi Cerimonial.</p>
+      <label class="sr" for="chave">Senha</label>
+      <input class="field" id="chave" type="password" autocomplete="current-password" placeholder="Senha" required>
       <label class="remember"><input type="checkbox" id="lembrar" checked>Lembrar neste aparelho</label>
       <div class="err" id="erro" aria-live="assertive">${msg?I('circle-alert')+esc(msg):''}</div>
       <button class="btn gold press" id="bEntrar">${I('lock-open')}Entrar</button>
@@ -687,12 +683,12 @@ function telaEntrar(msg){
   const f=$('#fEntrar'), inp=$('#chave'), er=$('#erro'), bt=$('#bEntrar');
   setTimeout(()=>inp.focus(),60);
   f.onsubmit = async e=>{
-    e.preventDefault(); const k=inp.value.trim(); if(!k){ er.innerHTML=I('circle-alert')+'Digite a chave.'; return; }
+    e.preventDefault(); const k=inp.value.trim(); if(!k){ er.innerHTML=I('circle-alert')+'Digite a senha.'; return; }
     if(!CONFIG.ENDPOINT){ er.innerHTML=I('circle-alert')+'O painel ainda não foi ligado à planilha.'; return; }
     bt.disabled=true; bt.innerHTML=I('loader-circle')+'Entrando…'; bt.querySelector('.ic').style.animation='spin .6s linear infinite'; er.innerHTML='';
     try{
       const d = await api({acao:'listar', chave:k});
-      if(!d.ok){ er.innerHTML=I('circle-alert')+(d.erro==='chave'?'Chave incorreta. Confira e tente de novo.':'Algo deu errado. Tente de novo.'); return; }
+      if(!d.ok){ er.innerHTML=I('circle-alert')+(d.erro==='chave'?'Senha incorreta. Confira maiúsculas e minúsculas e tente de novo.':'Algo deu errado. Tente de novo.'); return; }
       CHAVE=k; ($('#lembrar').checked?localStorage:sessionStorage).setItem(CHAVE_LS,k);
       iniciar(d);
     }catch(err){ er.innerHTML=I('wifi-off')+'Sem conexão com a planilha. Tente de novo.'; }
@@ -700,51 +696,20 @@ function telaEntrar(msg){
   };
 }
 function iniciar(d){
-  $('#refresh').hidden = false; $('#logout').hidden = DEMO;
+  $('#refresh').hidden = false; $('#logout').hidden = false;
   UI.primeira = true;
   if(d){ AGORA=new Date(d.agora||Date.now()).getTime(); ITENS=d.itens.map(enrich).sort((a,b)=>b.upd-a.upd); ultima=Date.now(); marcarSync(); render(); }
   else { $('#main').innerHTML='<div class="kpis">'+'<div class="skel"></div>'.repeat(4)+'</div><div class="skel" style="height:320px"></div>'; carregar(); }
 }
 function sair(msg){ CHAVE=''; localStorage.removeItem(CHAVE_LS); sessionStorage.removeItem(CHAVE_LS); ITENS=[]; fechar(); telaEntrar(msg); }
 
-/* ===================================================================== demonstração (?demo=1) */
-function demoDados(){
-  if(demoDados.c) return demoDados.c;
-  let s=7; const rnd=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }, pick=a=>a[Math.floor(rnd()*a.length)], some=(a,n)=>a.filter(()=>rnd()<n/a.length);
-  const N1=['Ana','Bruna','Camila','Daniela','Fernanda','Juliana','Larissa','Mariana','Patrícia','Renata','Gabriel','Lucas','Rafael','Thiago','Pedro','Marcos'];
-  const N2=['João','Felipe','André','Bruno','Diego','Gustavo','Helena','Isabela','Letícia','Paula','Carolina','Vitor'];
-  const EST=['Romântico Clássico','Minimalista Chic','Barroco com Pérolas','Boho no Campo','Jardim Secreto','Urbano Moderno'];
-  const MOM=['Valsa','Brinde','Buquê','Homenagens','Show ao vivo','Chuva de pétalas','Corte do bolo','Making Of','Assessoria de vestir','Trend'];
-  const PRE=['Escolher fornecedores certos','Falta de tempo para organizar','Imprevistos no grande dia','Palpites da família','Controlar convidados e confirmações'];
-  const OUT=['Medo de chover no dia da cerimônia ao ar livre.','Minha sogra quer opinar em tudo.','Queremos um casamento leve, sem correria.'];
-  const itens=[], agora=Date.now();
-  for(let i=0;i<86;i++){
-    const tipo=pick(['Casamento','Casamento','Casamento','Bodas','Aniversário','Corporativo']);
-    const ini=agora-Math.pow(rnd(),1.4)*32*DIA, upd=ini+rnd()*9*60e3;
-    const p=rnd(), status = p<.2?'Chamou no WhatsApp':p<.47?'Deixou contato':p<.62?'Viu o convite':'Jogando';
-    const st=STATUS.indexOf(status), r={convidados:String(Math.round(4+rnd()*36)*10), origem:pick(['direto','instagram / stories','instagram / bio'])};
-    const d=new Date(agora+(60+rnd()*500)*DIA); r.data=d.toLocaleDateString('pt-BR');
-    if(tipo==='Corporativo'){ r.empresa=pick(['Acme Engenharia','Grupo Horizonte','Vale Tech','Clínica Viva']); r.evento=pick(['Premiação','Confraternização de fim de ano','Lançamento de produto']); r.objetivo=pick(['Integrar a equipe','Celebrar resultados','Encantar clientes e parceiros']); r.participantes=r.convidados; delete r.convidados; r.estrutura=some(['Palco, som e telão','Coffee break','Jantar ou buffet','Brindes','Banda ou DJ'],3); }
-    else if(tipo==='Aniversário'){ r.idade=pick([15,18,30,40,50,60]); r.temas=some(['Tropical','Balada Neon','Jantar Elegante','Boteco Chique','Baile à Fantasia'],2); r.local=pick(['Salão de festas','Casa ou sítio','Restaurante ou bar']); r.momentos=some(['Parabéns','Entrada especial','Pista de dança','Brinde','Valsa'],3); r.surpresa=rnd()<.3; }
-    else { r.estilos=some(EST,2); r.momentos=some(tipo==='Bodas'?['Renovação dos votos','Valsa','Brinde','Corte do bolo','Homenagem dos filhos e netos']:MOM,4);
-      if(tipo==='Bodas'){ r.anos=pick([10,15,25,30,40,50]); r.boda={10:'Estanho',15:'Cristal',25:'Prata',30:'Pérola',40:'Rubi',50:'Ouro'}[r.anos]; r.formato=pick(['Renovação de votos com ou sem cerimônia','Almoço ou jantar intimista','Festa para família e amigos']); }
-      else { r.formato=pick(['Igreja + salão de festas','Tudo ao ar livre','Mini wedding','Destination / praia']); r.trajes=some(['Vestido Princesa','Vestido Sereia','Slip Dress Minimalista','Terno Clássico'],2); if(st>=1){ r.preocupacao=some(PRE,2); if(rnd()<.25) r.preocupacaoOutros=pick(OUT); } } }
-    if(st>=2){ const a=pick(N1), b=pick(N2); r.nome=a+' '+pick(['Souza','Lima','Alves','Costa','Rocha','Martins']); r.whatsapp='319'+String(Math.floor(1e7+rnd()*9e7)).slice(0,8);
-      if(tipo==='Casamento'||tipo==='Bodas'){ r.nome1=a; r.nome2=b; } if(tipo==='Aniversário') r.aniversariante=rnd()<.6?a:pick(N2);
-      r.consentimento={aceito:true,em:new Date(upd).toISOString()}; }
-    itens.push({id:'demo-'+i,inicio:new Date(ini).toISOString(),atualizado:new Date(upd).toISOString(),tipo,status,etapa:0,pct:st>=2?100:Math.round(20+rnd()*(st?60:55)),contatado:st>=2&&rnd()<.55,respostas:r});
-  }
-  return demoDados.c = {ok:true, agora:new Date().toISOString(), itens};
-}
-
 /* ===================================================================== início */
 $('#refresh').innerHTML = I('rotate-cw'); $('#refresh').onclick = ()=>carregar(true);
 $('#logout').innerHTML = I('log-out'); $('#logout').onclick = ()=>sair();
 const sup = $('#support'); sup.href = `https://wa.me/${CONFIG.SUPORTE.whatsapp}?text=${encodeURIComponent(CONFIG.SUPORTE.msg)}`; sup.querySelector('.bub').innerHTML = I('headset');
 
-DEMO = new URLSearchParams(location.search).has('demo');
-if(DEMO){ $('#demo').hidden=false; $('#demo').innerHTML=I('flask-conical')+'Dados de exemplo: nada aqui é real. Para ver as respostas de verdade, abra o painel sem “?demo=1”.'; iniciar(); }
-else { CHAVE = localStorage.getItem(CHAVE_LS) || sessionStorage.getItem(CHAVE_LS) || ''; if(CHAVE) iniciar(); else telaEntrar(); }
+CHAVE = localStorage.getItem(CHAVE_LS) || sessionStorage.getItem(CHAVE_LS) || '';
+if(CHAVE) iniciar(); else telaEntrar();
 </script>
 </body>
 </html>
