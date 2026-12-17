@@ -357,7 +357,7 @@ const TIPOS = [['Casamento','gem'],['Bodas','heart-handshake'],['Aniversário','
 const TIPO_IC = Object.fromEntries(TIPOS);
 const STATUS = ['Jogando','Viu o convite','Deixou contato','Chamou no WhatsApp'];
 const ESTADO = {
-  whats:   {t:'Chamou no WhatsApp', i:'message-circle'},
+  whats:   {t:'Tentou entrar em contato', i:'message-circle'},
   contato: {t:'Deixou contato',     i:'user-check'},
   jogando: {t:'Jogando agora',      i:'gamepad-2'},
   convite: {t:'Parou no convite',   i:'mail-x'},
@@ -440,8 +440,8 @@ function render(){
       `<div class="f">${fmtN(L.filter(x=>x.rank>=1).length)} chegaram ao convite</div>`)}
     ${kpi('','trending-up','Viraram contato',pctOf(leads.length,L.length)+'<small>%</small>','',
       `<div class="f">de quem jogou deixou o WhatsApp</div>`)}
-    ${kpi('','message-circle','Chamaram no WhatsApp',fmtN(whats),'',
-      `<div class="f">${pctOf(whats,leads.length)}% dos contatos já chamaram a Domi Cerimonial</div>`)}
+    ${kpi('','message-circle','Tentaram entrar em contato',fmtN(whats),'',
+      `<div class="f">${pctOf(whats,leads.length)}% dos contatos já tentaram falar com a Domi Cerimonial</div>`)}
   </section>
 
   <div class="grid${anim}">
@@ -509,7 +509,7 @@ function filaItem(x){
 const waLink = x => `https://wa.me/${waNum(x.r.whatsapp)}?text=${encodeURIComponent(CONFIG.CARLA_MSG(primeiro(x.nome), x.tipo))}`;
 
 function funil(L){
-  const etapas = [['Jogaram', L.length],['Chegaram ao convite', L.filter(x=>x.rank>=1).length],['Deixaram contato', L.filter(x=>x.lead).length],['Chamaram no WhatsApp', L.filter(x=>x.rank===3).length]];
+  const etapas = [['Jogaram', L.length],['Chegaram ao convite', L.filter(x=>x.rank>=1).length],['Deixaram contato', L.filter(x=>x.lead).length],['Tentaram entrar em contato', L.filter(x=>x.rank===3).length]];
   const topo = etapas[0][1] || 1;
   return `<div class="funnel">${etapas.map(([t,n],k)=>{
     const ant = k ? etapas[k-1][1] : null;

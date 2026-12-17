@@ -575,7 +575,7 @@ function S_opts(c){ return {lbl:c.lbl, render(w){
 
 /* Contador de pessoas (salão que enche) */
 function S_count(c){ return {lbl:c.lbl||'QUEM VAI CELEBRAR', render(w){
-  const MIN=40, MAX=400, cap=v=>+v>=MAX?MAX+'+':+v;   // 40 a 400+ pessoas
+  const MIN=40, MAX=400, cap=v=>+v>=MAX?MAX+'+':+v<=MIN?MIN+'-':+v;   // 40- a 400+ pessoas
   if(lead[c.key]==null) lead[c.key]=c.def;
   const v0=Math.min(MAX,Math.max(MIN,parseInt(lead[c.key])||c.def));
   head(w,c.k,'users',c.title);
